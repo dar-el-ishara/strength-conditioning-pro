@@ -1,0 +1,1421 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A1226"><title>Strength & Conditioning Pro</title><link rel="stylesheet" href="fonts.css"><style>:root{--bg:#0A1226;--c:#121C38;--c2:#1A2646;--tx:#E9EDF8;--mu:#8B95B3;--or:#FB923C;--gd:#F59E0B;--gr:#22C55E;--rd:#EF4444}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,system-ui,sans-serif;font-size:15px;line-height:1.7;padding-bottom:76px}
+a{color:var(--gd);text-decoration:none}
+.top{position:sticky;top:0;background:var(--bg);padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #1f2b4d;z-index:5}
+.top h1{font-size:18px;margin:0;font-weight:800}.back{font-size:26px;color:var(--or);padding:0 6px}
+main{padding:12px 14px;max-width:720px;margin:auto}
+h3{margin:18px 0 6px;font-size:16px;color:var(--gd)}h3 small{color:var(--mu)}
+.hero{background:linear-gradient(135deg,#1A2646,#2a1d12);border:1px solid #3a3020;border-radius:16px;padding:16px;margin-bottom:12px}.hero small{display:block;color:var(--gd);font-size:11px;letter-spacing:.5px;direction:ltr}.hero b{font-size:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kpis div{background:var(--c);border-radius:12px;padding:8px 4px;text-align:center;font-size:11px;color:var(--mu)}.kpis b{display:block;font-size:20px;color:var(--tx)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.quick a{background:var(--or);color:#1a0f00;text-align:center;border-radius:12px;padding:10px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{background:var(--c);border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;color:var(--tx)}.card b{display:block;font-size:14px}.card small{color:var(--mu);font-size:11px}.ic{width:36px;height:36px;border-radius:10px;background:var(--c2);color:var(--gd);display:grid;place-items:center;font-size:18px;flex:none}
+.row{display:flex;justify-content:space-between;align-items:center;background:var(--c);border-radius:12px;padding:10px 12px;margin:6px 0;color:var(--tx);gap:8px}.row small{display:block;color:var(--mu);font-size:11px}.row b{color:var(--gd)}
+.note{background:var(--c);border-right:3px solid var(--gd);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px}.note.warn{border-color:var(--or);background:#24190f}.note.en{color:var(--mu)}
+.pcard{background:var(--c);border-radius:14px;padding:12px;margin:10px 0}.pcard p{margin:6px 0}
+.tb{width:100%;border-collapse:collapse;font-size:13px;background:var(--c);border-radius:10px;overflow:hidden}.tb th,.tb td{padding:6px 8px;border-bottom:1px solid #1f2b4d;text-align:right;vertical-align:top}.tb th{color:var(--gd);white-space:nowrap}
+.tb.v th{width:34%}
+input,select,textarea{width:100%;background:var(--c);border:1px solid #26345c;color:var(--tx);border-radius:10px;padding:10px;margin:5px 0;font:inherit}textarea{min-height:70px}label{display:block;font-size:13px;color:var(--mu)}
+.btn{display:block;width:100%;background:var(--or);color:#1a0f00;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:800;text-align:center;margin:10px 0}.btn.danger{background:#3a1515;color:#ffb4b4}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 0}.chips a{white-space:nowrap;background:var(--c);padding:5px 12px;border-radius:99px;font-size:13px;color:var(--tx)}.chips a.on{background:var(--gd);color:#1a0f00}
+#nav{position:fixed;bottom:0;left:0;right:0;background:#0d1730;border-top:1px solid #1f2b4d;display:grid;grid-template-columns:repeat(5,1fr);padding:4px 0 max(6px,env(safe-area-inset-bottom));z-index:9}#nav a{text-align:center;color:var(--mu);font-size:11px}#nav a span{display:block;font-size:20px}#nav a.on{color:var(--gd)}
+.opt{display:block;width:100%;text-align:right;background:var(--c);color:var(--tx);border:1px solid #26345c;border-radius:10px;padding:8px 10px;margin:4px 0;font:inherit}.opt.ok{background:#12351f;border-color:var(--gr)}.opt.bad{background:#3a1515;border-color:var(--rd)}
+.refs{padding-right:18px;font-size:13px}.refs li{margin:6px 0}.refs small{color:var(--mu)}
+.pic{background:var(--c);border-radius:14px;text-align:center;font-size:44px;color:var(--gd);padding:10px}.pic small{display:block;font-size:12px;color:var(--mu)}
+.chart{width:100%;background:#0d1730;border-radius:10px}
+.bars{display:flex;gap:6px;align-items:flex-end;height:130px;background:var(--c);padding:8px;border-radius:10px}.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}.bar .fill{width:70%;background:linear-gradient(var(--gd),var(--or));border-radius:4px 4px 0 0}.bar b{font-size:10px}.bar small{font-size:9px;color:var(--mu)}
+.prow{display:grid;gap:3px;border-bottom:1px solid #1f2b4d;padding:6px 0}.prow small{color:var(--mu)}.x{background:#3a1515;color:#ffb4b4;border:0;border-radius:8px;padding:4px;font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.three{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rv{color:var(--or);font-size:11px;font-style:normal}.q{margin:10px 0}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--gd);color:#1a0f00;padding:8px 18px;border-radius:99px;font-weight:700;z-index:99}
+.lock{text-align:center;padding-top:30vh}.sw{display:flex;gap:8px;align-items:center;color:var(--tx)}.sw input{width:auto}
+@media print{body{background:#fff;color:#000}#nav,.top .back,.btn,.x,select{display:none!important}.pcard,.note,.tb{background:#fff;color:#000;border:1px solid #ccc}a{color:#000}.top{position:static;background:#fff;color:#000}h3{color:#000}}
+</style></head><body><div id="view"></div><nav id="nav"></nav>
+<script>window.REFS=[
+ {
+  "id": "lloyd2014",
+  "authors": "Lloyd RS, Faigenbaum AD, Stone MH وآخرون",
+  "year": 2013,
+  "title": "Position statement on youth resistance training: the 2014 International Consensus",
+  "journal": "British Journal of Sports Medicine",
+  "doi": "10.1136/bjsports-2013-092952",
+  "url": "https://doi.org/10.1136/bjsports-2013-092952",
+  "type": "بيان موقف (إجماع خبراء دولي)",
+  "limits": "إجماع خبراء مبني على أدلة متاحة وقت النشر؛ لا يعطي برنامجاً جاهزاً لكل طفل.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "faig2009",
+  "authors": "Faigenbaum AD, Kraemer WJ, Blimkie CJR وآخرون",
+  "year": 2009,
+  "title": "Youth Resistance Training: Updated Position Statement Paper From the National Strength and Conditioning Association",
+  "journal": "Journal of Strength and Conditioning Research",
+  "doi": "10.1519/JSC.0b013e31819df407",
+  "url": "https://doi.org/10.1519/JSC.0b013e31819df407",
+  "type": "بيان موقف (NSCA)",
+  "limits": "يعرض مبادئ عامة للإشراف والجرعة؛ يحتاج تكييفاً حسب الطفل.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "lloyd2012",
+  "authors": "Lloyd RS, Oliver JL",
+  "year": 2012,
+  "title": "The Youth Physical Development Model",
+  "journal": "Strength & Conditioning Journal",
+  "doi": "10.1519/ssc.0b013e31825760ea",
+  "url": "https://doi.org/10.1519/ssc.0b013e31825760ea",
+  "type": "نموذج مفاهيمي",
+  "limits": "نموذج نظري للتطور الحركي للشباب؛ ليس نتيجة تجربة تدخلية.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "markovic2007",
+  "authors": "Markovic G",
+  "year": 2007,
+  "title": "Does plyometric training improve vertical jump height? A meta-analytical review",
+  "journal": "British Journal of Sports Medicine",
+  "doi": "10.1136/bjsm.2007.035113",
+  "url": "https://doi.org/10.1136/bjsm.2007.035113",
+  "type": "مراجعة منهجية وتحليل تجميعي",
+  "limits": "نتائج متوسطة عبر دراسات مختلفة الجودة؛ لا تنطبق بالضرورة على كل فرد.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "lesinski2020",
+  "authors": "Lesinski M, Herz M, Schmelcher A وآخرون",
+  "year": 2020,
+  "title": "Effects of Resistance Training on Physical Fitness in Healthy Children and Adolescents: An Umbrella Review",
+  "journal": "Sports Medicine",
+  "doi": "10.1007/s40279-020-01327-3",
+  "url": "https://doi.org/10.1007/s40279-020-01327-3",
+  "type": "مراجعة شاملة لمراجعات (Umbrella)",
+  "limits": "تعتمد على مراجعات مختلفة في الجودة؛ تفاصيل الجرعة متباينة.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "ramirez2020",
+  "authors": "Ramirez-Campillo R, Castillo D, Raya-González J وآخرون",
+  "year": 2020,
+  "title": "Effects of Plyometric Jump Training on Jump and Sprint Performance in Young Male Soccer Players: A Systematic Review and Meta-analysis",
+  "journal": "Sports Medicine",
+  "doi": "10.1007/s40279-020-01337-1",
+  "url": "https://doi.org/10.1007/s40279-020-01337-1",
+  "type": "مراجعة منهجية وتحليل تجميعي",
+  "limits": "دراسات على ناشئين ذكور في كرة القدم؛ تفاوت في أحجام العينات.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "bishop2011",
+  "authors": "Bishop D, Girard O, Mendez-Villanueva A",
+  "year": 2011,
+  "title": "Repeated-Sprint Ability – Part II",
+  "journal": "Sports Medicine",
+  "doi": "10.2165/11590560-000000000-00000",
+  "url": "https://doi.org/10.2165/11590560-000000000-00000",
+  "type": "مراجعة سردية",
+  "limits": "توصيات تدريبية من مراجعة وليست تجربة واحدة.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "girard2011",
+  "authors": "Girard O, Mendez-Villanueva A, Bishop D",
+  "year": 2011,
+  "title": "Repeated-Sprint Ability – Part I",
+  "journal": "Sports Medicine",
+  "doi": "10.2165/11590550-000000000-00000",
+  "url": "https://doi.org/10.2165/11590550-000000000-00000",
+  "type": "مراجعة سردية",
+  "limits": "يصف المفهوم والعوامل المؤثرة؛ تفاصيل التطبيق تتغير بالمستوى.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "buchheit2013",
+  "authors": "Buchheit M, Laursen PB",
+  "year": 2013,
+  "title": "High-Intensity Interval Training, Solutions to the Programming Puzzle",
+  "journal": "Sports Medicine",
+  "doi": "10.1007/s40279-013-0029-x",
+  "url": "https://doi.org/10.1007/s40279-013-0029-x",
+  "type": "مراجعة سردية",
+  "limits": "توصيات برمجة عامة؛ تحتاج ضبطاً حسب اللاعب.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "imp2005",
+  "authors": "Impellizzeri FM, Rampinini E, Marcora SM",
+  "year": 2005,
+  "title": "Physiological assessment of aerobic training in soccer",
+  "journal": "Journal of Sports Sciences",
+  "doi": "10.1080/02640410400021278",
+  "url": "https://doi.org/10.1080/02640410400021278",
+  "type": "مراجعة / إطار علمي",
+  "limits": "يركز على التقييم الفسيولوجي للتدريب الهوائي في كرة القدم.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "dossantos2019",
+  "authors": "Dos'Santos T, Thomas C, Jones PA وآخرون",
+  "year": 2019,
+  "title": "Assessing Asymmetries in Change of Direction Speed Performance: Application of Change of Direction Deficit",
+  "journal": "Journal of Strength and Conditioning Research",
+  "doi": "10.1519/jsc.0000000000002438",
+  "url": "https://doi.org/10.1519/jsc.0000000000002438",
+  "type": "دراسة قياسية (تطبيقية)",
+  "limits": "ركزت على مؤشر عجز تغيير الاتجاه لدى رياضيي الفرق؛ لا يغني عن تقييم الفرد.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "haff2012",
+  "authors": "Haff GG, Nimphius S",
+  "year": 2012,
+  "title": "Training Principles for Power",
+  "journal": "Strength & Conditioning Journal",
+  "doi": "10.1519/ssc.0b013e31826db467",
+  "url": "https://doi.org/10.1519/ssc.0b013e31826db467",
+  "type": "مقال مبادئ تطبيقية (NSCA)",
+  "limits": "رأي خبراء مبني على أدبيات؛ ليس تجربة تدخلية.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "faig2009b",
+  "authors": "Faigenbaum AD, Myer GD",
+  "year": 2009,
+  "title": "Resistance training among young athletes: safety, efficacy and injury prevention effects",
+  "journal": "British Journal of Sports Medicine",
+  "doi": "10.1136/bjsm.2009.068098",
+  "url": "https://doi.org/10.1136/bjsm.2009.068098",
+  "type": "مراجعة",
+  "limits": "يتناول سلامة وفعالية تدريب المقاومة للشباب الرياضيين.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "bangsbo2008",
+  "authors": "Bangsbo J, Iaia FM, Krustrup P",
+  "year": 2008,
+  "title": "The Yo-Yo Intermittent Recovery Test",
+  "journal": "Sports Medicine",
+  "doi": "10.2165/00007256-200838010-00004",
+  "url": "https://doi.org/10.2165/00007256-200838010-00004",
+  "type": "مراجعة ومرجع اختبار",
+  "limits": "يصف الاختبار وصلاحيته وبيانات مرجعية؛ لا يلغي الحاجة لمقارنة اللاعب بنفسه.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "foster2001",
+  "authors": "FOSTER C, FLORHAUG JA, FRANKLIN J وآخرون",
+  "year": 2001,
+  "title": "A New Approach to Monitoring Exercise Training",
+  "journal": "Journal of Strength and Conditioning Research",
+  "doi": "10.1519/00124278-200102000-00019",
+  "url": "https://doi.org/10.1519/00124278-200102000-00019",
+  "type": "دراسة أصلية (طريقة sRPE)",
+  "limits": "عينة محدودة في بدايتها؛ الطريقة تقيس الحمل الداخلي المدرك.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "foster2017",
+  "authors": "Foster C, Rodriguez-Marroyo JA, de Koning JJ",
+  "year": 2017,
+  "title": "Monitoring Training Loads: The Past, the Present, and the Future",
+  "journal": "International Journal of Sports Physiology and Performance",
+  "doi": "10.1123/ijspp.2016-0388",
+  "url": "https://doi.org/10.1123/ijspp.2016-0388",
+  "type": "مراجعة سردية",
+  "limits": "يلخص تطور مراقبة الحمل؛ لا يثبت مؤشراً واحداً للتنبؤ بالإصابة.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "gabbett2016",
+  "authors": "Gabbett TJ",
+  "year": 2016,
+  "title": "The training—injury prevention paradox: should athletes be training smarter <i>and</i> harder?",
+  "journal": "British Journal of Sports Medicine",
+  "doi": "10.1136/bjsports-2015-095788",
+  "url": "https://doi.org/10.1136/bjsports-2015-095788",
+  "type": "مقال رأي / مراجعة",
+  "limits": "فكرة مفتوحة للنقاش؛ العلاقة بين الحمل والإصابة ليست حتمية.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "imp2019",
+  "authors": "Impellizzeri FM, Marcora SM, Coutts AJ",
+  "year": 2019,
+  "title": "Internal and External Training Load: 15 Years On",
+  "journal": "International Journal of Sports Physiology and Performance",
+  "doi": "10.1123/ijspp.2018-0935",
+  "url": "https://doi.org/10.1123/ijspp.2018-0935",
+  "type": "مراجعة سردية",
+  "limits": "يناقش الحمل الداخلي والخارجي ولا يعطي قيماً عمرية جاهزة.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "imp2020",
+  "authors": "Impellizzeri FM, Tenan MS, Kempton T وآخرون",
+  "year": 2020,
+  "title": "Acute:Chronic Workload Ratio: Conceptual Issues and Fundamental Pitfalls",
+  "journal": "International Journal of Sports Physiology and Performance",
+  "doi": "10.1123/ijspp.2019-0864",
+  "url": "https://doi.org/10.1123/ijspp.2019-0864",
+  "type": "مقال نقدي منهجي",
+  "limits": "ينتقد استخدام نسبة الحمل الحاد إلى المزمن؛ يدعو لحذر شديد عند تفسيرها.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "soligard2008",
+  "authors": "Soligard T, Myklebust G, Steffen K وآخرون",
+  "year": 2008,
+  "title": "Comprehensive warm-up programme to prevent injuries in young female footballers: cluster randomised controlled trial",
+  "journal": "BMJ",
+  "doi": "10.1136/bmj.a2469",
+  "url": "https://doi.org/10.1136/bmj.a2469",
+  "type": "تجربة عشوائية عنقودية",
+  "limits": "على لاعبات ناشئات؛ نتائج الإصابة تختلف بالسياق والالتزام.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "steffen2013",
+  "authors": "Steffen K, Emery CA, Romiti M وآخرون",
+  "year": 2013,
+  "title": "High adherence to a neuromuscular injury prevention programme (FIFA 11+) improves functional balance and reduces injury risk in Canadian youth female football players: a cluster randomised trial",
+  "journal": "British Journal of Sports Medicine",
+  "doi": "10.1136/bjsports-2012-091886",
+  "url": "https://doi.org/10.1136/bjsports-2012-091886",
+  "type": "دراسة تجريبية",
+  "limits": "تتناول الالتزام ببرنامج FIFA 11+ وتحسن اختبارات التوازن/الوظيفة؛ لا تضمن منع الإصابة.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "grimm2014",
+  "authors": "Grimm NL, Jacobs JC, Kim J وآخرون",
+  "year": 2014,
+  "title": "Anterior Cruciate Ligament and Knee Injury Prevention Programs for Soccer Players",
+  "journal": "The American Journal of Sports Medicine",
+  "doi": "10.1177/0363546514556737",
+  "url": "https://doi.org/10.1177/0363546514556737",
+  "type": "مراجعة منهجية",
+  "limits": "تقيّم برامج الوقاية من إصابات الرباط الصليبي؛ تفاوت في جودة الدراسات.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "petersen2011",
+  "authors": "Petersen J, Thorborg K, Nielsen MB وآخرون",
+  "year": 2011,
+  "title": "Preventive Effect of Eccentric Training on Acute Hamstring Injuries in Men’s Soccer",
+  "journal": "The American Journal of Sports Medicine",
+  "doi": "10.1177/0363546511419277",
+  "url": "https://doi.org/10.1177/0363546511419277",
+  "type": "تجربة عشوائية عنقودية",
+  "limits": "على لاعبي كرة قدم رجال محترفين وهواة بالدنمارك؛ لا تنطبق تلقائياً على الأطفال.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "alattar2017",
+  "authors": "Al Attar WSA, Soomro N, Sinclair PJ وآخرون",
+  "year": 2016,
+  "title": "Effect of Injury Prevention Programs that Include the Nordic Hamstring Exercise on Hamstring Injury Rates in Soccer Players: A Systematic Review and Meta-Analysis",
+  "journal": "Sports Medicine",
+  "doi": "10.1007/s40279-016-0638-2",
+  "url": "https://doi.org/10.1007/s40279-016-0638-2",
+  "type": "مراجعة منهجية وتحليل تجميعي",
+  "limits": "برامج تتضمن تمرين Nordic؛ يصعب فصل أثر التمرين وحده.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "stolen2005",
+  "authors": "Stølen T, Chamari K, Castagna C وآخرون",
+  "year": 2005,
+  "title": "Physiology of Soccer",
+  "journal": "Sports Medicine",
+  "doi": "10.2165/00007256-200535060-00004",
+  "url": "https://doi.org/10.2165/00007256-200535060-00004",
+  "type": "مراجعة سردية",
+  "limits": "وصف عام لفسيولوجيا كرة القدم؛ بيانات مصدرها دراسات متفاوتة المستوى.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "turner2014",
+  "authors": "Turner AN, Stewart PF",
+  "year": 2014,
+  "title": "Strength and Conditioning for Soccer Players",
+  "journal": "Strength & Conditioning Journal",
+  "doi": "10.1519/SSC.0000000000000054",
+  "url": "https://doi.org/10.1519/SSC.0000000000000054",
+  "type": "مقال تطبيقي (UKSCA)",
+  "limits": "توصيات عملية لمدربي كرة القدم؛ رأي خبراء مدعوم بالأدبيات.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "haugen2014",
+  "authors": "Haugen TA, Tønnessen E, Hisdal J وآخرون",
+  "year": 2014,
+  "title": "The Role and Development of Sprinting Speed in Soccer",
+  "journal": "International Journal of Sports Physiology and Performance",
+  "doi": "10.1123/ijspp.2013-0121",
+  "url": "https://doi.org/10.1123/ijspp.2013-0121",
+  "type": "مراجعة سردية",
+  "limits": "ملخص دور السرعة وتطويرها؛ بعض الدراسات على نخبة فقط.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "rumpf2016",
+  "authors": "Rumpf MC, Lockie RG, Cronin JB وآخرون",
+  "year": 2016,
+  "title": "Effect of Different Sprint Training Methods on Sprint Performance Over Various Distances",
+  "journal": "Journal of Strength and Conditioning Research",
+  "doi": "10.1519/jsc.0000000000001245",
+  "url": "https://doi.org/10.1519/jsc.0000000000001245",
+  "type": "مراجعة موجزة",
+  "limits": "تقارن طرق تدريب السرعة؛ نتائج على مستويات متنوعة.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "beato2018",
+  "authors": "Beato M, Bianchi M, Coratella G وآخرون",
+  "year": 2018,
+  "title": "Effects of Plyometric and Directional Training on Speed and Jump Performance in Elite Youth Soccer Players",
+  "journal": "Journal of Strength and Conditioning Research",
+  "doi": "10.1519/jsc.0000000000002371",
+  "url": "https://doi.org/10.1519/jsc.0000000000002371",
+  "type": "دراسة تدخلية",
+  "limits": "على ناشئين نخبة؛ حجم عينة صغير نسبياً.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "suchomel2016",
+  "authors": "Suchomel TJ, Nimphius S, Stone MH",
+  "year": 2016,
+  "title": "The Importance of Muscular Strength in Athletic Performance",
+  "journal": "Sports Medicine",
+  "doi": "10.1007/s40279-016-0486-0",
+  "url": "https://doi.org/10.1007/s40279-016-0486-0",
+  "type": "مراجعة سردية",
+  "limits": "توضح علاقة القوة بالأداء الرياضي؛ ليست جرعة لبرنامج بعينه.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "suchomel2018",
+  "authors": "Suchomel TJ, Nimphius S, Bellon CR وآخرون",
+  "year": 2018,
+  "title": "The Importance of Muscular Strength: Training Considerations",
+  "journal": "Sports Medicine",
+  "doi": "10.1007/s40279-018-0862-z",
+  "url": "https://doi.org/10.1007/s40279-018-0862-z",
+  "type": "مراجعة سردية",
+  "limits": "اعتبارات تدريب القوة؛ تحتاج تفسيراً حسب سياق اللاعب.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "garber2011",
+  "authors": "Garber CE, Blissmer B, Deschenes MR وآخرون",
+  "year": 2011,
+  "title": "Quantity and Quality of Exercise for Developing and Maintaining Cardiorespiratory, Musculoskeletal, and Neuromotor Fitness in Apparently Healthy Adults",
+  "journal": "Medicine & Science in Sports & Exercise",
+  "doi": "10.1249/MSS.0b013e318213fefb",
+  "url": "https://doi.org/10.1249/MSS.0b013e318213fefb",
+  "type": "بيان موقف (ACSM)",
+  "limits": "موجه للبالغين الأصحاء؛ لا يُنقل حرفياً إلى الأطفال أو لاعبي النخبة.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "sheppard2006",
+  "authors": "Sheppard JM, Young WB",
+  "year": 2006,
+  "title": "Agility literature review: Classifications, training and testing",
+  "journal": "Journal of Sports Sciences",
+  "doi": "10.1080/02640410500457109",
+  "url": "https://doi.org/10.1080/02640410500457109",
+  "type": "مراجعة سردية",
+  "limits": "يصنف الرشاقة ويوضح الفرق بين المخطط والتفاعلي؛ بيانات محدودة وقت النشر.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "leger1988",
+  "authors": "Léger LA, Mercier D, Gadoury C وآخرون",
+  "year": 1988,
+  "title": "The multistage 20 metre shuttle run test for aerobic fitness",
+  "journal": "Journal of Sports Sciences",
+  "doi": "10.1080/02640418808729800",
+  "url": "https://doi.org/10.1080/02640418808729800",
+  "type": "دراسة أصلية (اختبار)",
+  "limits": "بيانات الاختبار الأصلي؛ المعايير تحتاج مقارنة بنفس البروتوكول.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "plisky2006",
+  "authors": "Plisky PJ, Rauh MJ, Kaminski TW وآخرون",
+  "year": 2006,
+  "title": "Star Excursion Balance Test as a Predictor of Lower Extremity Injury in High School Basketball Players",
+  "journal": "Journal of Orthopaedic & Sports Physical Therapy",
+  "doi": "10.2519/jospt.2006.2244",
+  "url": "https://doi.org/10.2519/jospt.2006.2244",
+  "type": "دراسة أصلية (مستقبلية)",
+  "limits": "على لاعبي كرة سلة بالمدارس؛ لا تثبت تنبؤاً دقيقاً لكل لاعب.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "mujika2003",
+  "authors": "MUJIKA I, PADILLA S",
+  "year": 2003,
+  "title": "Scientific Bases for Precompetition Tapering Strategies",
+  "journal": "Medicine & Science in Sports & Exercise",
+  "doi": "10.1249/01.mss.0000074448.73931.11",
+  "url": "https://doi.org/10.1249/01.mss.0000074448.73931.11",
+  "type": "مراجعة",
+  "limits": "أسس التخفيف قبل المنافسات (Tapering)؛ أغلب الأدلة من رياضات التحمل.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "meylan2014",
+  "authors": "Meylan CMP, Cronin JB, Oliver JL وآخرون",
+  "year": 2013,
+  "title": "The effect of maturation on adaptations to strength training and detraining in 11–15‐year‐olds",
+  "journal": "Scandinavian Journal of Medicine & Science in Sports",
+  "doi": "10.1111/sms.12128",
+  "url": "https://doi.org/10.1111/sms.12128",
+  "type": "دراسة أصلية",
+  "limits": "على أولاد 11-15 سنة؛ توضح أثر النضج على تكيف القوة.",
+  "verified": "Crossref"
+ }
+];
+</script><script>window.LS = window.LS || [];
+(function(){
+const A = (o)=>LS.push(o);
+
+// ===== المستوى 1: مبادئ التدريب الرياضي =====
+A({id:"a1",t:"L1",ar:"مفهوم التدريب الرياضي وأهدافه",en:"Concept and Aims of Sports Training",
+p:["التدريب الرياضي عملية منظمة ومتكررة من التمرينات تهدف إلى إحداث تكيفات تحسّن الأداء في رياضة محددة. الفرق بينه وبين مجرد ممارسة الرياضة أن له هدفاً واضحاً وتخطيطاً وقياساً للنتائج.",
+"في كرة القدم لا يقتصر التدريب البدني على الجري: اللاعب يحتاج سرعة وتسارعاً وقوة وقدرة على تكرار الجهد وتغيير الاتجاه والتحمل، بجانب المهارة والتكتيك. المدرب البدني الجيد يربط كل تمرين بسؤال: ماذا سيتحسن عند اللاعب في المباراة؟",
+"أهداف التدريب تتدرج: هدف بعيد (موسم)، هدف متوسط (فترة من أسابيع)، هدف قريب (حصة). كل هدف يجب أن يكون قابلاً للقياس، مثل تحسن زمن 10 متر أو ارتفاع القفز للاعب نفسه."],
+k:["التدريب عملية مخططة هدفها تكيّف يخدم الأداء.","الهدف الجيد قابل للقياس ومقارن باللاعب نفسه.","التحضير البدني يخدم كرة القدم ولا يحل محل المهارة والتكتيك."],
+terms:[["Training","تدريب","ترينينج"],["Adaptation","تكيّف","أدابتيشن"],["Performance","أداء","بيرفورمانس"]],
+ex:"مدرب ناشئين يريد تحسين التسارع القصير: يحدد اختبار 10 متر، ويضع تمارين تسارع، ثم يعيد الاختبار بعد فترة ويقارن اللاعب بنفسه.",
+pr:"اكتب لفريقك هدفاً واحداً قابلاً للقياس لمدة 6 أسابيع، واذكر اختبار القياس.",
+q:[["ما الذي يميز التدريب الرياضي عن الممارسة العادية؟",["التنظيم والهدف والقياس","الجري لوقت أطول","استخدام أجهزة"],0],["أي هدف أنسب للقياس؟",["أن يصبح اللاعب أفضل","تحسن زمن 10 متر للاعب نفسه","أن يتعب أكثر"],1]],
+r:["turner2014","garber2011"]});
+
+A({id:"a2",t:"L1",ar:"مبادئ التدريب: الحمل الزائد والتدرج والخصوصية والفروق الفردية",en:"Principles of Training",
+p:["الحمل الزائد التدريجي (Progressive Overload) يعني أن الجسم لا يتكيف إلا إذا تعرض لحمل أكبر قليلاً مما اعتاد عليه، ثم يُزاد الحمل تدريجياً. الزيادة المفاجئة الكبيرة ليست مبدأً جيداً بل تعرّض اللاعب للتعب الزائد.",
+"الخصوصية (Specificity) تعني أن التكيف يشبه نوع التدريب: تدريب السرعة يطوّر السرعة أكثر مما يفعل الجري الطويل البطيء. لذلك نختار التمارين حسب المطلوب في المباراة.",
+"الفروق الفردية (Individuality): لاعبان في نفس العمر قد يختلفان في النضج البيولوجي والخبرة والاستجابة. والعكوسية (Reversibility) تعني أن المكاسب تتراجع إذا توقف التدريب لفترة طويلة. والتدرج يعني الانتقال من الأسهل إلى الأصعب والأعقد."],
+k:["الزيادة تدريجية ومدروسة وليست مفاجئة.","التمرين يُختار حسب ما يريد اللاعب تحسينه.","نفس البرنامج يعطي استجابات مختلفة من لاعب لآخر.","المكتسبات تتراجع بالتوقف الطويل."],
+terms:[["Progressive overload","الحمل الزائد التدريجي","بروجريسيف أوفرلود"],["Specificity","الخصوصية","سبيسيفيسيتي"],["Individuality","الفروق الفردية","إنديفيجواليتي"],["Reversibility","العكوسية","ريفيرسيبيليتي"]],
+ex:"لاعب يبدأ بقفزات هبوط بسيطة، ثم قفزات ثنائية القدم، ثم أحادية، بعد أن يتقن الهبوط بثبات.",
+pr:"اختر تمريناً واكتب ثلاث خطوات تدرّج له من الأسهل إلى الأصعب.",
+q:[["ما معنى الخصوصية في التدريب؟",["كل اللاعبين يتدربون بنفس الطريقة","التكيف يشبه نوع التدريب","لا حاجة للتدرج"],1],["الزيادة الكبيرة المفاجئة في الحمل:",["مبدأ مهم","غير مناسبة غالباً","تؤدي حتماً لتحسن"],1]],
+r:["garber2011","turner2014"]});
+
+A({id:"a3",t:"L1",ar:"التكيف والحمل التدريبي والاستشفاء",en:"Adaptation, Training Load and Recovery",
+p:["الحمل التدريبي هو الضغط الذي يتعرض له اللاعب نتيجة التدريب. يمكن وصفه بجانبين: الحمل الخارجي (External Load) مثل المسافة وعدد الانطلاقات والزمن، والحمل الداخلي (Internal Load) مثل شعور اللاعب بالجهد ونبض القلب.",
+"بعد الحصة يحدث تعب مؤقت، ثم مع الراحة والنوم والتغذية قد يتكيف الجسم. فكرة التعويض الزائد (Supercompensation) تشرح ذلك بشكل مبسط، لكنها نموذج مفاهيمي وليست قاعدة دقيقة لكل لاعب.",
+"الاستشفاء جزء من التدريب وليس رفاهية. قلة النوم وكثرة المباريات والضغوط الدراسية ترفع الحمل الكلي على الجسم حتى لو كانت الحصة نفسها خفيفة."],
+k:["الحمل له جانب خارجي وجانب داخلي.","التكيف يحدث أثناء الاستشفاء وليس أثناء الحصة فقط.","نموذج التعويض الزائد تبسيط وليس قانوناً دقيقاً."],
+terms:[["External load","الحمل الخارجي","إكسترنال لود"],["Internal load","الحمل الداخلي","إنترنال لود"],["Recovery","استشفاء","ريكفري"],["Supercompensation","التعويض الزائد","سوبركومبنسيشن"]],
+ex:"لاعبان يجريان نفس المسافة: أحدهما يشعر بالإرهاق الشديد والآخر بجهد متوسط. الحمل الخارجي واحد والداخلي مختلف.",
+pr:"بعد الحصة القادمة اسأل كل لاعب عن شعوره بالجهد (0 إلى 10) وسجّل الأرقام.",
+q:[["الحمل الداخلي هو:",["المسافة المقطوعة","استجابة اللاعب للحمل مثل الجهد المدرك","عدد الكرات"],1],["أين يحدث التكيف أساساً؟",["أثناء الحصة فقط","أثناء الاستشفاء بعد الحمل","في أيام الإجازة فقط"],1]],
+r:["imp2019","foster2017"]});
+
+A({id:"a4",t:"L1",ar:"الإحماء والتهيئة البدنية",en:"Warm-up and Physical Preparation",
+p:["الإحماء يجهز الجسم للحصة: يرفع درجة حرارة العضلات ومعدل النبض ويجهز الجهاز العصبي والمفاصل للحركات السريعة. أفضل إحماء يتدرج من حركات بسيطة إلى حركات أسرع وأقرب لما سيحدث في الحصة.",
+"الإحماء الحديث لا يقتصر على إطالة ساكنة. غالباً يجمع بين جري خفيف وحركات ديناميكية وتمارين ثبات وقوة خفيفة وتمارين هبوط وتغيير اتجاه بسيط. برنامج FIFA 11+ مثال لإحماء منظم صُمم للتقليل من الإصابات.",
+"التهيئة البدنية العامة تعني بناء قاعدة من الحركة والقوة والتحمل قبل الدخول في تدريبات شدتها عالية، خاصة عند الناشئين والمبتدئين."],
+k:["الإحماء يتدرج من البسيط إلى الأسرع.","يمكن أن يجمع الحركة والقوة والتوازن وتغيير الاتجاه.","التهيئة العامة تسبق الشدة العالية."],
+terms:[["Warm-up","إحماء","وورم أب"],["Dynamic mobility","حركية ديناميكية","ديناميك موبيليتي"],["General preparation","تهيئة عامة","جنرال بريباريشن"]],
+ex:"إحماء 15 دقيقة: جري خفيف، حركات ديناميكية، تمرين ثبات، قفزات هبوط خفيفة، ثم تسارعات قصيرة.",
+pr:"صمم إحماء من 4 مراحل لحصة سرعة وحدد الزمن لكل مرحلة.",
+q:[["الإحماء الأنسب:",["يبدأ بأقصى شدة","يتدرج في الشدة","إطالة ساكنة فقط"],1]],
+r:["soligard2008","steffen2013"]});
+
+// ===== المستوى 2: فسيولوجيا التدريب =====
+A({id:"p1",t:"L2",ar:"الجهاز العضلي وأنواع الألياف",en:"The Muscular System",
+p:["العضلة الهيكلية تتكون من ألياف تنقبض عندما تصلها إشارة من الجهاز العصبي. الألياف تُصنف تقريباً إلى بطيئة (النوع I) تتحمل العمل المستمر، وسريعة (النوع II) تنتج قوة وسرعة أكبر لكنها تتعب أسرع.",
+"نسبة الألياف تختلف بين الأفراد وتتأثر بالوراثة، لذلك لا نحكم على لاعب من شكله. التدريب يمكن أن يغير خصائص الألياف جزئياً، لكنه لا يحول لاعباً بطيئاً إلى سريع بلا حدود.",
+"الانقباض يكون متحد المركز (Concentric) عندما تقصر العضلة، ومتباعد المركز (Eccentric) عندما تُنتج قوة وهي تطول كما في الهبوط، وثابتاً (Isometric) عندما يبقى الطول ثابتاً."],
+k:["ألياف بطيئة للتحمل وسريعة للقوة والسرعة.","الانقباض: concentric وeccentric وisometric.","نسب الألياف تختلف من فرد لآخر."],
+terms:[["Muscle fiber","ليف عضلي","ماسل فايبر"],["Concentric","انقباض متحد المركز","كونسنتريك"],["Eccentric","انقباض متباعد المركز","إكسنتريك"],["Isometric","انقباض ثابت","أيزومتريك"],["Hypertrophy","تضخم عضلي","هايبرتروفي"]],
+ex:"عند الهبوط من قفزة تعمل عضلات الفخذ الأمامية بشكل eccentric لتبطئ الجسم، وعند الدفع للأعلى تعمل concentric.",
+pr:"حدد في حركة السكوات أي مرحلة eccentric وأيها concentric.",
+q:[["الانقباض الذي تطول فيه العضلة وهي تنتج قوة:",["Concentric","Eccentric","Isometric"],1]],
+r:["suchomel2016","stolen2005"]});
+
+A({id:"p2",t:"L2",ar:"الجهاز العصبي ووحدة الحركة",en:"The Nervous System and Motor Unit",
+p:["كل حركة تبدأ بإشارة من الدماغ تنتقل عبر الحبل الشوكي إلى العصب الحركي ثم إلى مجموعة ألياف تسمى الوحدة الحركية (Motor Unit). تجنيد عدد أكبر من الوحدات وبسرعة أكبر يعطي قوة أكبر.",
+"جزء كبير من التحسن السريع في أول أسابيع تدريب القوة عند المبتدئين يرتبط بتحسن التنسيق العصبي قبل زيادة حجم العضلة. هذا لا يعني أن التضخم لا يحدث، لكن العصبي يظهر مبكراً.",
+"التعب العصبي مفهوم مهم عند التدريبات السريعة: إذا ضاعت جودة السرعة بسبب التعب، فإن الاستمرار قد يدرّب اللاعب على حركة أبطأ."],
+k:["الوحدة الحركية هي العصب والألياف التي يتحكم بها.","التحسن المبكر في القوة له جانب عصبي مهم.","جودة السرعة تتراجع بالتعب فيجب احترام الراحة."],
+terms:[["Motor unit","وحدة حركية","موتور يونيت"],["Recruitment","تجنيد","ريكروتمنت"],["Neural adaptation","تكيف عصبي","نيورال أدابتيشن"]],
+ex:"في تدريب العدو القصير نعطي راحة كاملة بين التكرارات حتى تبقى كل محاولة بجودة عالية.",
+pr:"لاحظ لاعباً يكرر 6 انطلاقات: هل يتراجع زمنه؟ متى بدأ التراجع؟",
+q:[["الوحدة الحركية تتكون من:",["عضلة كاملة","عصب حركي والألياف التي يتحكم بها","وتر فقط"],1]],
+r:["suchomel2016","turner2014"]});
+
+A({id:"p3",t:"L2",ar:"الجهازان الدوري والتنفسي",en:"Circulatory and Respiratory Systems",
+p:["القلب والأوعية يوصلان الدم المحمّل بالأكسجين للعضلات، والرئتان تبادلان الأكسجين وثاني أكسيد الكربون. القدرة الهوائية القصوى (VO2max) هي أعلى معدل يستطيع الجسم استهلاك الأكسجين عنده، وهي مؤشر على قدرة هوائية لكنها لا تحدد كل شيء في كرة القدم.",
+"لاعب كرة القدم يجري في المباراة مسافات كبيرة بسرعات متفاوتة مع انطلاقات متكررة. لذلك التحمل المهم في كرة القدم هو تحمل متقطع يجمع بين القدرة الهوائية والقدرة على تكرار الجهد العالي.",
+"نبض القلب أداة بسيطة لمعرفة الاستجابة الداخلية، لكنه يتأثر بالحرارة والنوم والتوتر وحالة الترطيب."],
+k:["VO2max مؤشر هوائي مهم لكنه ليس كل شيء.","تحمل كرة القدم متقطع.","النبض مؤشر يتأثر بعوامل كثيرة."],
+terms:[["VO2max","الحد الأقصى لاستهلاك الأكسجين","في أو تو ماكس"],["Heart rate","معدل ضربات القلب","هارت ريت"],["Intermittent","متقطع","إنترميتنت"]],
+ex:"لاعب وسط يجري مسافة كبيرة لكن يتأثر في التكرارات السريعة المتأخرة: قد يحتاج تطوير تكرار الانطلاقات.",
+pr:"اقرأ عن نبض الراحة وقِس نبض 3 لاعبين وهم مرتاحون، وسجل الظروف.",
+q:[["التحمل في كرة القدم غالباً:",["مستمر فقط","متقطع","لا هوائي فقط"],1]],
+r:["stolen2005","imp2005"]});
+
+A({id:"p4",t:"L2",ar:"أنظمة الطاقة: ATP والنظام الفوسفاتي واللاهوائي والهوائي",en:"Energy Systems",
+p:["ATP هو العملة التي تستخدمها العضلة للانقباض، ومخزونه صغير جداً فيتجدد باستمرار عبر ثلاثة أنظمة تعمل معاً وليس واحداً بعد الآخر.",
+"النظام الفوسفاتي (ATP-PCr) سريع وقوي ويخدم المجهودات القصوى القصيرة جداً كانطلاقة 5 إلى 10 أمتار. النظام اللاهوائي اللاكتيكي (Glycolytic) يخدم المجهودات العالية لمدة أطول قليلاً. والنظام الهوائي (Oxidative) أبطأ لكنه يدعم الجهد المستمر والاستشفاء بين الانطلاقات.",
+"في المباراة تعمل الأنظمة الثلاثة معاً بنسب تتغير حسب الشدة والمدة. لا نقول إن النظام الهوائي مسؤول فقط عن الجري الطويل، فهو مهم أيضاً في استعادة القدرة على تكرار الانطلاقات."],
+k:["الأنظمة الثلاثة تعمل معاً بنسب متغيرة.","النظام الفوسفاتي للجهود القصوى القصيرة جداً.","الهوائي يساعد الاستشفاء بين الانطلاقات."],
+terms:[["ATP","أدينوسين ثلاثي الفوسفات","إي تي بي"],["Phosphagen system","النظام الفوسفاتي","فوسفاجن"],["Glycolytic","اللاهوائي اللاكتيكي","جلايكوليتيك"],["Oxidative","الهوائي","أوكسيديتيف"]],
+ex:"انطلاقة 10 متر تعتمد كثيراً على النظام الفوسفاتي، ثم يساعد النظام الهوائي على استعادة القدرة قبل الانطلاقة التالية.",
+pr:"ارسم خطاً زمنياً لمباراة واذكر لحظات تستخدم فيها طاقة سريعة وأخرى للاستشفاء.",
+q:[["الأنظمة الثلاثة:",["تعمل واحداً بعد الآخر فقط","تعمل معاً بنسب مختلفة","النظام الهوائي لا علاقة له بالسرعة"],1]],
+r:["stolen2005","girard2011"]});
+
+A({id:"p5",t:"L2",ar:"التعب العضلي والاستشفاء والتكيفات الفسيولوجية",en:"Fatigue, Recovery and Physiological Adaptations",
+p:["التعب له أسباب متعددة: عصبية وعضلية ونفسية وتتعلق بمصادر الطاقة. لا يوجد سبب واحد تفسره الدراسات لكل أنواع التعب، ولذلك لا نعتمد على مؤشر واحد.",
+"الاستشفاء يتأثر بالنوم والتغذية والترطيب والتباعد بين الحصص والمباريات والحالة النفسية. تأخير الحصة الثقيلة بعد مباراة يتطلب مراعاة هذه العوامل.",
+"من التكيفات الفسيولوجية المتوقعة مع التدريب المنظم: تحسن التنسيق العصبي، وزيادة القوة، وتحسن القدرة الهوائية، وتغيرات في العضلة والأوتار. سرعتها تختلف حسب العمر والخبرة والجرعة."],
+k:["للتعب أسباب متعددة.","النوم والتغذية جزء من الاستشفاء.","سرعة التكيف تختلف من لاعب لآخر."],
+terms:[["Fatigue","تعب","فاتيج"],["Adaptation","تكيف","أدابتيشن"],["Sleep","نوم","سليب"]],
+ex:"لاعب ناشئ يذاكر لامتحانات وينام قليلاً: يجب خفض الحمل أو تعديله وليس الاعتماد على الخطة فقط.",
+pr:"أنشئ استبيان استشفاء من 3 أسئلة قصيرة (نوم، تعب، ألم) للاعبيك.",
+q:[["التعب ينتج عن:",["سبب واحد دائماً","أسباب متعددة","النوم فقط"],1]],
+r:["foster2017","imp2019"]});
+
+// ===== المستوى 3: الميكانيكا الحيوية =====
+A({id:"b1",t:"L3",ar:"القوة والعزم والروافع",en:"Force, Torque and Levers",
+p:["القوة (Force) تدفع أو تسحب جسماً وتُقاس بالنيوتن. العزم (Torque) هو قدرة القوة على إحداث دوران حول مفصل، ويعتمد على مقدار القوة وبعدها عن محور الدوران.",
+"عظام الجسم تعمل كروافع والمفاصل كمحاور. لذلك عندما يبتعد الوزن عن المفصل يزداد العزم المطلوب، وهذا يفسر لماذا قد يكون نفس الوزن أصعب أو أسهل بتغيير وضع الجسم.",
+"فهم العزم يساعد المدرب على تصحيح الوضعية: ميل الجذع في السكوات أو الرفعة الرومانية يغير العزم على الورك والركبة."],
+k:["العزم = قوة × البعد عن محور الدوران.","وضع الجسم يغير العزم على المفاصل.","فهم الروافع يفيد في تصحيح الأداء."],
+terms:[["Force","قوة","فورس"],["Torque","عزم","تورك"],["Lever","رافعة","ليفر"],["Joint moment","عزم مفصلي","جوينت مومنت"]],
+ex:"في الرفعة الرومانية كلما ابتعد الثقل عن الجسم زاد العزم على أسفل الظهر والورك.",
+pr:"جرّب سكوات بوزن الجسم بوضع جذع مائل أكثر ثم أقل، ولاحظ أين يزيد الجهد.",
+q:[["العزم يزداد إذا:",["ابتعد الثقل عن المفصل","قرب الثقل من المفصل","قلّ الوزن دائماً"],0]],
+r:["suchomel2018","turner2014"]});
+
+A({id:"b2",t:"L3",ar:"مركز الثقل والاتزان",en:"Center of Mass and Balance",
+p:["مركز الثقل (Center of Mass) نقطة تمثل توزيع كتلة الجسم. الاتزان يعتمد على بقاء مركز الثقل فوق قاعدة الارتكاز أو قرب السيطرة عليه أثناء الحركة.",
+"قاعدة الارتكاز الأوسع تعطي ثباتاً أكثر لكنها قد تبطئ الحركة. اللاعب الذي يتهيأ لتغيير اتجاه سريع يخفض مركز ثقله ويوسع قاعدته قليلاً.",
+"الاتزان الساكن يختلف عن الديناميكي: الديناميكي يتطلب ضبط الجسم أثناء الحركة وهو الأقرب للعب."],
+k:["قاعدة أوسع وارتكاز أقل = ثبات أكثر.","الاتزان الديناميكي أقرب للعب.","تغيير الاتجاه السريع يحتاج مركز ثقل متحكم فيه."],
+terms:[["Center of mass","مركز الثقل","سنتر أوف ماس"],["Base of support","قاعدة الارتكاز","بيس أوف سابورت"],["Dynamic balance","اتزان ديناميكي","ديناميك بالانس"]],
+ex:"المدافع الذي يتحرك جانبياً يخفض وضعه ويحافظ على قاعدة مناسبة ليتحكم في مركز ثقله.",
+pr:"قارن بين الوقوف على قدم واحدة بعين مفتوحة ثم أثناء خطوة جانبية صغيرة.",
+q:[["تخفيض مركز الثقل يساعد على:",["التحكم عند تغيير الاتجاه","إبطاء الجري دائماً","تقليل القوة"],0]],
+r:["sheppard2006","turner2014"]});
+
+A({id:"b3",t:"L3",ar:"السرعة والتسارع والزخم والدفع",en:"Velocity, Acceleration, Momentum and Impulse",
+p:["السرعة هي المسافة المقطوعة في زمن. التسارع هو معدل تغير السرعة. الزخم (Momentum) = الكتلة × السرعة. الدفع (Impulse) هو القوة مضروبة في زمن تطبيقها وهو الذي يغير الزخم.",
+"في الانطلاقة يحتاج اللاعب إلى دفع أفقي كبير في زمن ملامسة الأرض. تحسين القوة المطبقة على الأرض في الاتجاه المناسب يحسّن التسارع.",
+"الجسم الأثقل يمتلك زخماً أكبر عند نفس السرعة، وهذا مهم في الالتحامات وفي الكبح وتغيير الاتجاه."],
+k:["الدفع يغير الزخم.","في التسارع القوة الأفقية مهمة.","الكتلة والسرعة معاً يحددان الزخم."],
+terms:[["Velocity","سرعة اتجاهية","فيلوسيتي"],["Acceleration","تسارع","أكسليريشن"],["Momentum","زخم","مومنتم"],["Impulse","دفع","إمبالس"]],
+ex:"لاعب يريد تحسين أول 5 أمتار: نركز على وضع الجسم المائل ودفع الأرض للخلف.",
+pr:"قارن زمن 5 م بزمن 20 م لنفس اللاعب. ما الذي تغير: تسارع أم سرعة قصوى؟",
+q:[["الذي يغير الزخم هو:",["الدفع Impulse","الحجم","اللون"],0]],
+r:["haugen2014","rumpf2016"]});
+
+A({id:"b4",t:"L3",ar:"ميكانيكا الجري",en:"Running Mechanics",
+p:["الجري يتكون من مرحلة ملامسة للأرض (Stance) ومرحلة طيران (Flight). في التسارع يكون الجذع مائلاً للأمام وتكون خطوات الدفع أقصر وزمن الملامسة أطول. عند السرعة القصوى يعتدل الجسم وتقل الملامسة.",
+"حركة الذراعين تساعد على التوازن وتنسيق الخطوة. لا يوجد شكل جري واحد مثالي لكل اللاعبين، لكن هناك مبادئ مثل الدفع الجيد وعدم الوقوع في خطوات طويلة جداً أمام الجسم.",
+"التقنية تتحسن بالتكرار الجيد ومع الاستشفاء الكافي، وليس بالتعب."],
+k:["التسارع: ميل أكبر وخطوات دفع.","السرعة القصوى: وضع أعدل وملامسة أقصر.","التقنية تتعلم بجودة وليس بالتعب."],
+terms:[["Stance phase","مرحلة الارتكاز","ستانس فيز"],["Flight phase","مرحلة الطيران","فلايت فيز"],["Ground contact time","زمن ملامسة الأرض","جراوند كونتاكت تايم"]],
+ex:"لاعب يقفز للأمام عند الانطلاق بخطوة طويلة أمام الجسم: نعلمه بداية مائلة ودفعاً للخلف.",
+pr:"صور لاعباً من الجانب في 10 م وراقب ميل الجذع في أول ثلاث خطوات.",
+q:[["أثناء التسارع الجذع يكون:",["مائلاً للأمام","منتصباً تماماً","مائلاً للخلف"],0]],
+r:["haugen2014","rumpf2016"]});
+
+A({id:"b5",t:"L3",ar:"ميكانيكا القفز والهبوط",en:"Jumping and Landing Mechanics",
+p:["القفز يتكون من مرحلة تحضير (نزول للأسفل)، ثم دفع، ثم طيران، ثم هبوط. الهبوط الجيد يمتص القوة بثني الورك والركبة والكاحل معاً وبثبات الركبة فوق القدم.",
+"من العلامات التي ينتبه لها المدرب: انهيار الركبة للداخل، هبوط ثقيل ومتصلب، عدم تماثل بين الرجلين، أو فقدان توازن بعد الهبوط. هذه إشارات للعودة لمرحلة أسهل وليس لزيادة الارتفاع.",
+"تعليم الهبوط قبل تدريب القفز العالي مبدأ أساسي، خاصة للناشئين."],
+k:["الهبوط يمتص القوة عبر ثلاث مفاصل.","انهيار الركبة للداخل علامة للانتباه.","نعلّم الهبوط قبل رفع الشدة."],
+terms:[["Landing","هبوط","لاندينج"],["Knee valgus","انهيار الركبة للداخل","ني فالجس"],["Force absorption","امتصاص القوة","فورس أبزوربشن"]],
+ex:"لاعب يهبط بركبة تنهار للداخل: يعود إلى تمرين هبوط من ارتفاع منخفض حتى يتحكم.",
+pr:"صور هبوطاً أمامياً وخلفياً لـ 3 لاعبين وسجل الملاحظات.",
+q:[["إذا انهارت الركبة للداخل عند الهبوط:",["نزيد الارتفاع","نبسّط التمرين ونعلّم الهبوط","نتجاهل"],1]],
+r:["lloyd2014","grimm2014"]});
+
+// ===== المستوى 4: علم الحركة =====
+A({id:"m1",t:"L4",ar:"الحركات الأساسية والأنماط الحركية",en:"Fundamental Movements and Patterns",
+p:["الحركات الأساسية مثل المشي والجري والقفز والتسلق والرمي والتوازن هي أساس الحركة الرياضية. الطفل الذي يمتلك رصيداً واسعاً منها يتعلم مهارات الرياضة بسهولة أكبر.",
+"في تدريب القوة نتحدث عن أنماط: القرفصاء (Squat) والمفصلة (Hip Hinge) والطعن (Lunge) والدفع (Push) والسحب (Pull) والحمل (Carry) والدوران (Rotation) ومقاومة الدوران (Anti-Rotation).",
+"تقسيم الحركة إلى أنماط يسهّل بناء البرنامج وضمان توازنه، لكنه تبسيط تعليمي؛ الحركة الفعلية في الملعب تمزج بينها."],
+k:["الحركات الأساسية رصيد مهم للصغار.","8 أنماط تساعد في توازن البرنامج.","الأنماط تبسيط تعليمي."],
+terms:[["Fundamental movement skills","مهارات حركية أساسية","فاندامنتال موفمنت سكيلز"],["Movement pattern","نمط حركي","موفمنت باترن"]],
+ex:"برنامج يحتوي دفع كثيراً وسحباً قليلاً غير متوازن. الأنماط تساعد المدرب على رؤية الخلل.",
+pr:"صنّف 10 تمارين ضمن الأنماط الثمانية.",
+q:[["من الأنماط الأساسية:",["Hip Hinge","Corner Kick","Free Kick"],0]],
+r:["lloyd2012","lloyd2014"]});
+
+A({id:"m2",t:"L4",ar:"التحكم العصبي العضلي والتوافق",en:"Neuromuscular Control and Coordination",
+p:["التحكم العصبي العضلي هو قدرة الجهاز العصبي على تنظيم عمل العضلات لإنتاج حركة دقيقة وآمنة. التوافق (Coordination) هو تناسق الأجزاء المختلفة للجسم لإنتاج حركة سلسة.",
+"تدريبات التوازن والتحكم مثل الوقوف على قدم والهبوط المتحكم فيه تحسّن الاستجابة العصبية وتدخل ضمن برامج الوقاية.",
+"الحركة المتقنة تبدأ بالبطيء المتحكم ثم تتدرج للسرعة. السرعة قبل التحكم تعني تعلم حركة بجودة منخفضة."],
+k:["التحكم العصبي أساس الجودة والأمان.","التوافق تناسق أجزاء الجسم.","نتقن البطيء ثم نسرّع."],
+terms:[["Neuromuscular control","تحكم عصبي عضلي","نيوروماسكيولار كنترول"],["Coordination","توافق","كوردينيشن"],["Proprioception","الحس العميق","بروبريوسبشن"]],
+ex:"قبل القفز لأعلى نتأكد أن اللاعب يتحكم في الهبوط على قدم واحدة بثبات.",
+pr:"اختبر لاعباً في الوقوف على قدم واحدة 30 ثانية لكل رجل وسجل الملاحظات (بدون معايير جاهزة).",
+q:[["نتقن الحركة:",["بسرعة عالية أولاً","ببطء ثم نسرّع","لا يهم"],1]],
+r:["steffen2013","soligard2008"]});
+
+A({id:"m3",t:"L4",ar:"الثبات والتحكم الحركي والحركة متعددة الاتجاهات",en:"Stability, Motor Control and Multi-directional Movement",
+p:["الثبات (Stability) هو القدرة على ضبط الجذع والحوض والمفاصل أثناء الحركة. الجذع القوي المتحكم يساعد على نقل القوة بين الأطراف.",
+"كرة القدم تتطلب حركة في كل الاتجاهات: أمام وخلف وجانب ودوران. برنامج يعتمد على الحركة الأمامية فقط يترك ثغرات.",
+"تمارين مثل Plank وSide Plank وPallof Press وWalking Lunge بالاتجاهات المختلفة تساعد على بناء ثبات وحركة متعددة الاتجاهات."],
+k:["الثبات يساعد على نقل القوة.","نحتاج حركات في كل الاتجاهات.","التمرين الأحادي الجانب يكشف الفروق بين الرجلين."],
+terms:[["Core stability","ثبات الجذع","كور ستابيليتي"],["Anti-rotation","مقاومة الدوران","أنتي روتيشن"],["Multi-directional","متعدد الاتجاهات","مولتي دايركشنال"]],
+ex:"ظهير يحتاج الجري الأمامي والجانبي والخلفي: نضع تمارين تحاكي ذلك.",
+pr:"اكتب أسبوعاً يحتوي حركات أمام وجانب ودوران.",
+q:[["الحركة متعددة الاتجاهات:",["أمامية فقط","في كل الاتجاهات","جانبية فقط"],1]],
+r:["turner2014","sheppard2006"]});
+})();
+</script><script>(function(){
+const A = (o)=>LS.push(o);
+
+// ===== مختبر القدرات البدنية =====
+A({id:"bm1",t:"BM",ar:"القوة وأنواعها",en:"Strength and its Types",
+p:["القوة هي قدرة العضلات على إنتاج توتر ضد مقاومة. أنواعها: القوة القصوى (Maximum Strength) أعلى قوة يمكن إنتاجها، والنسبية (Relative) القوة بالنسبة لوزن الجسم، والمطلقة (Absolute) بغض النظر عن الوزن، والانفجارية (Explosive) سرعة إنتاج القوة، وتحمل القوة (Strength Endurance) تكرارها، والثابتة (Isometric)، والمتباعدة (Eccentric)، والمتحدة (Concentric).",
+"أهميتها لكرة القدم: القوة أساس التسارع والقفز والالتحام وتقليل بعض مخاطر الإصابة. القوة النسبية مهمة لأن اللاعب يحمل وزن جسمه أثناء الجري. أهم العوامل المؤثرة: العمر والنضج والخبرة والتغذية والنوم وجودة التقنية.",
+"طرق التطوير: تمارين بوزن الجسم والأثقال والأربطة المطاطية والثابتة والمتباعدة، بحسب العمر والمستوى. الأخطاء الشائعة: زيادة الحمل قبل إتقان التقنية، إهمال الرجل الضعيفة، وتجاهل الاستشفاء. الاختبارات الممكنة: القبضة والتمارين الثابتة والاختبارات تحت القصوى تحت إشراف مؤهل."],
+k:["القوة قاعدة السرعة والقدرة.","أنواعها تختلف في الهدف والاختبار.","نتقن التقنية قبل الحمل."],
+terms:[["Maximum strength","القوة القصوى","ماكسيمم ستريننث"],["Relative strength","القوة النسبية","ريلاتيف ستريننث"],["Explosive strength","القوة الانفجارية","إكسبلوسيف"]],
+ex:"مدافع يحتاج التفوق في الالتحامات: القوة النسبية والثبات أهم من مجرد رفع وزن عالٍ.",
+pr:"حدد لكل نمط قوة تمريناً مناسباً لفريقك.",
+q:[["القوة النسبية هي:",["القوة بالنسبة لوزن الجسم","الأقوى فقط","القوة الثابتة"],0]],
+r:["suchomel2016","suchomel2018","turner2014"]});
+
+A({id:"bm2",t:"BM",ar:"السرعة وأنواعها",en:"Speed and its Types",
+p:["السرعة في كرة القدم ليست شيئاً واحداً: سرعة رد الفعل (Reaction)، والتسارع (Acceleration) في أول أمتار، والسرعة القصوى (Maximum Velocity)، وتحمل السرعة (Speed Endurance)، والسرعة الخطية والمتعددة الاتجاهات.",
+"في المباريات معظم الانطلاقات قصيرة، فلذلك التسارع غالباً ذو قيمة كبيرة، لكن السرعة القصوى مفيدة في المساحات الطويلة. لا نعطي نسبة ثابتة لأن ذلك يتغير حسب أسلوب اللعب والمستوى.",
+"العوامل المؤثرة: القوة والتقنية والجهاز العصبي والاستشفاء. الأخطاء الشائعة: تدريب السرعة وهو متعب، وراحة قصيرة، وإهمال الإحماء."],
+k:["السرعة عدة قدرات مختلفة.","التسارع والسرعة القصوى يختلفان في التدريب.","جودة التكرار أهم من عددها."],
+terms:[["Reaction speed","سرعة رد الفعل","ريأكشن سبيد"],["Acceleration","تسارع","أكسليريشن"],["Maximum velocity","السرعة القصوى","ماكسيمم فيلوسيتي"],["Speed endurance","تحمل السرعة","سبيد إندورنس"]],
+ex:"جناح يحتاج تسارعاً قصيراً وسرعة قصوى في الهجمات المرتدة؛ المدافع قد يحتاج تسارعاً وتغيير اتجاه أكثر.",
+pr:"قيّم لاعباً في 5 م و20 م وقارن الفرق.",
+q:[["السرعة في كرة القدم:",["قدرة واحدة","عدة أنواع","لا تُدرَّب"],1]],
+r:["haugen2014","rumpf2016","turner2014"]});
+
+A({id:"bm3",t:"BM",ar:"القدرة العضلية",en:"Power",
+p:["القدرة (Power) هي إنتاج قوة بسرعة. تظهر في القفز والانطلاق والتسديد والالتحام. معدل تطوير القوة (RFD) هو سرعة ارتفاع القوة في الزمن القصير.",
+"يمكن تقسيمها إلى قدرة الجزء السفلي (قفز، انطلاق) والجزء العلوي (دفع) والقوة التفاعلية (Reactive Strength) وهي القدرة على الاستفادة من دورة الشد والتقصير في زمن ملامسة قصير.",
+"تطوير القدرة يحتاج قاعدة قوة وتقنية وراحة كافية. التمارين القفزية والقذف الخفيف والانطلاقات أمثلة."],
+k:["القدرة = قوة بسرعة.","القوة التفاعلية تتطلب ملامسة قصيرة.","قاعدة القوة تساعد على تطوير القدرة."],
+terms:[["Power","قدرة عضلية","باور"],["Rate of force development","معدل تطوير القوة","ريت أوف فورس ديفلوبمنت"],["Reactive strength","القوة التفاعلية","ريأكتيف ستريننث"]],
+ex:"المهاجم الذي يقفز للكرات العالية يحتاج قدرة رأسية جيدة وهبوطاً آمناً.",
+pr:"قارن بين Squat Jump وCMJ لنفس اللاعب.",
+q:[["القدرة تعني:",["قوة بسرعة","وزناً أكبر فقط","تحملاً طويلاً"],0]],
+r:["haff2012","markovic2007","suchomel2016"]});
+
+A({id:"bm4",t:"BM",ar:"الرشاقة",en:"Agility",
+p:["الرشاقة تعني القدرة على تغيير الاتجاه أو السرعة استجابة لموقف. تغيير الاتجاه المخطط (Change of Direction) يكون فيه المسار معروفاً، والرشاقة التفاعلية (Reactive Agility) تشمل استجابة لمثير غير معروف.",
+"المكونات: الكبح (Deceleration)، وضع الجسم، الدفع والتسارع من جديد (Reacceleration). كثير من تغييرات الاتجاه تعتمد على القدرة على الكبح الجيد.",
+"الأخطاء الشائعة: تدريب مخروطات فقط دون مثير، وتجاهل الكبح، وتكرار مسارات واحدة."],
+k:["COD مخطط والرشاقة التفاعلية فيها قرار.","الكبح عنصر أساسي.","نحتاج مثيراً لتدريب الاستجابة."],
+terms:[["Change of direction","تغيير الاتجاه","تشينج أوف دايركشن"],["Reactive agility","الرشاقة التفاعلية","ريأكتيف أجيليتي"],["Deceleration","كبح","ديسليريشن"]],
+ex:"مدافع يتبع حركة مهاجم: هذا رشاقة تفاعلية لأن المسار غير معروف.",
+pr:"صمم تمرين مرآة بين لاعبين وحدد من يقود الحركة.",
+q:[["الرشاقة التفاعلية تتطلب:",["مساراً محدداً","استجابة لمثير","الجري فقط"],1]],
+r:["sheppard2006","dossantos2019"]});
+
+A({id:"bm5",t:"BM",ar:"التحمل",en:"Endurance",
+p:["التحمل يتضمن: هوائي (Aerobic) ولا هوائي (Anaerobic) وتحمل السرعة وتحمل متقطع (Intermittent) وقدرة الاستشفاء (Recovery Capacity).",
+"كرة القدم تتطلب تحملاً متقطعاً: جري خفيف ومشي وانطلاقات قصيرة. اختبارات مثل Yo-Yo تقترب من ذلك أكثر من الجري المستمر.",
+"لا نجعل كل برنامج تحمل جرياً طويلاً. نستخدم فترات HIIT وألعاباً مصغرة وتكرار انطلاقات بحسب الهدف."],
+k:["التحمل في كرة القدم متقطع.","الأساليب متعددة وليست جرياً طويلاً فقط.","الاختبار يجب أن يناسب الهدف."],
+terms:[["Aerobic","هوائي","إيروبيك"],["Anaerobic","لا هوائي","أنايروبيك"],["Recovery capacity","قدرة الاستشفاء","ريكفري كاباسيتي"]],
+ex:"فريق يمر بنهاية مباراة ضعيفة: قد نضيف ألعاباً مصغرة وفترات HIIT.",
+pr:"حدد 3 تمارين تحمل مختلفة لفريقك غير الجري الطويل.",
+q:[["التحمل في كرة القدم غالباً:",["متقطع","مستمر فقط","لا يُقاس"],0]],
+r:["stolen2005","imp2005","buchheit2013"]});
+
+A({id:"bm6",t:"BM",ar:"المرونة والحركية",en:"Mobility and Flexibility",
+p:["المرونة الساكنة (Static Flexibility) مدى الحركة الذي يمكن الوصول إليه بدعم خارجي، والمرونة النشطة (Active Mobility) مدى تتحكم فيه العضلات بنفسها، والحركية المفصلية (Joint Mobility) مدى حركة المفصل نفسه.",
+"للاعب ما يهم هو مدى حركة مناسب مع تحكم، وليس أقصى مرونة ممكنة. إطالة ساكنة طويلة قبل السرعة قد لا تكون الأنسب؛ الديناميكية قد تكون أنسب في الإحماء.",
+"الأخطاء الشائعة: تجاهل الورك والكاحل، وفرض مدى لا يتحكم فيه اللاعب."],
+k:["الحركية مع تحكم أهم من أقصى مرونة.","الإحماء يميل للديناميكي.","الورك والكاحل مناطق مهمة."],
+terms:[["Mobility","حركية","موبيليتي"],["Flexibility","مرونة","فليكسيبيليتي"],["Dynamic stretching","إطالة ديناميكية","ديناميك ستريتشنج"]],
+ex:"لاعب لا يستطيع ثني الكاحل جيداً يهبط بوضع غير مريح؛ نعمل على الحركية والثبات معاً.",
+pr:"جرّب اختبار الطعن للأمام لقياس حركة الكاحل (بدون معايير جاهزة).",
+q:[["الأهم للاعب:",["أقصى مرونة","مدى حركة مع تحكم","لا شيء"],1]],
+r:["turner2014","garber2011"]});
+
+A({id:"bm7",t:"BM",ar:"التوافق والتوازن",en:"Coordination and Balance",
+p:["التوازن الساكن (Static) والديناميكي (Dynamic) والتوافق العصبي العضلي (Neuromuscular Coordination) والحس العميق (Proprioception) قدرات ترتبط بالأداء والسلامة.",
+"في كرة القدم التوازن الديناميكي مهم أثناء الاستحواذ والالتحام وتغيير الاتجاه. تمارين التوازن على قدم واحدة تتدرج حسب الصعوبة.",
+"الأخطاء الشائعة: الانتقال سريعاً لأسطح غير ثابتة قبل التحكم في الثابتة، وتجاهل الرجل الأضعف."],
+k:["التوازن الديناميكي أقرب للعب.","نتدرج في الصعوبة.","الحس العميق يتحسن بالتمرين."],
+terms:[["Static balance","اتزان ساكن","ستاتيك بالانس"],["Dynamic balance","اتزان ديناميكي","ديناميك بالانس"],["Proprioception","الحس العميق","بروبريوسبشن"]],
+ex:"لاعب يتوازن على قدم أثناء استقبال كرة: تمرين يجمع التوازن والتوافق.",
+pr:"صمم 3 مستويات صعوبة لتمرين توازن على قدم واحدة.",
+q:[["التدرج في التوازن يبدأ من:",["أسطح غير ثابتة","التمرين الثابت البسيط","حمل ثقيل"],1]],
+r:["plisky2006","steffen2013"]});
+
+// ===== مختبر القوة =====
+A({id:"s1",t:"ST",ar:"أنواع تدريب القوة",en:"Types of Strength Training",
+p:["تدريب بوزن الجسم (Bodyweight) مناسب للمبتدئين والناشئين ويعلّم التحكم. المقاومة (Resistance Training) بأنواعها: الأوزان الحرة (Free Weights) والأجهزة (Machines) والأربطة المطاطية (Bands).",
+"التدريب الثابت (Isometric) والمتباعد (Eccentric) أسلوبان بأهداف مختلفة، والأحادي الجانب (Unilateral) يكشف الفروق بين الرجلين، والثنائي (Bilateral) يسمح بأحمال أعلى.",
+"القوة الوظيفية (Functional Strength) تعني قوة تخدم أنماط حركة الرياضة، لكنها ليست تصنيفاً دقيقاً بقدر ما هي فكرة تنظيمية. اختيار النوع يعتمد على العمر والخبرة والأدوات وجودة التقنية."],
+k:["بوزن الجسم بداية ممتازة.","أحادي وثنائي يكمل كل منهما الآخر.","نختار حسب العمر والخبرة."],
+terms:[["Bodyweight training","تدريب بوزن الجسم","بودي وايت"],["Resistance training","تدريب المقاومة","ريزستانس"],["Unilateral","أحادي الجانب","يونيلاترال"],["Bilateral","ثنائي الجانب","بايلاترال"]],
+ex:"ناشئ مبتدئ يبدأ بسكوات بوزن الجسم ثم يتدرج لثقل خفيف مع إشراف.",
+pr:"قارن بين Split Squat وSquat واختر الأنسب لمبتدئ.",
+q:[["التدريب الأحادي الجانب يفيد في:",["كشف فروق الرجلين","إلغاء الثنائي","زيادة الوقت فقط"],0]],
+r:["suchomel2018","lesinski2020","faig2009"]});
+
+A({id:"s2",t:"ST",ar:"الأنماط الحركية في تدريب القوة",en:"Fundamental Strength Patterns",
+p:["Squat: ثني الركبة والورك معاً. Hip Hinge: ثني من الورك مع جذع ثابت. Lunge: خطوة مع نزول. Push: دفع. Pull: سحب. Carry: حمل ومشي. Rotation: دوران متحكم. Anti-Rotation: مقاومة الدوران.",
+"برنامج متوازن يغطي الأنماط على مدى الأسبوع، لا يعني كل نمط في كل حصة. التوازن بين الدفع والسحب مهم، وبين الرجلين.",
+"عند ظهور ألم حاد أو فقدان تحكم نبسّط التمرين ونرجع للتدرج ولا نصر على الاستمرار."],
+k:["8 أنماط تغطي الأسبوع.","نوازن بين الدفع والسحب.","ألم حاد: نوقف ونراجع المختص."],
+terms:[["Squat","قرفصاء","سكوات"],["Hip hinge","مفصلة الورك","هيب هينج"],["Lunge","طعن","لانج"],["Carry","حمل","كاري"]],
+ex:"أسبوع لناشئ: يوم 1 سكوات ودفع، يوم 2 مفصلة وسحب، مع حمل ودوران.",
+pr:"ارسم جدول أسبوعي يتضمن 8 أنماط.",
+q:[["Hip Hinge يعني:",["ثني من الورك","ثني من الكتف","قفزة"],0]],
+r:["turner2014","suchomel2018"]});
+
+A({id:"s3",t:"ST",ar:"الجرعة التدريبية: كيف نختار المجموعات والتكرارات",en:"Choosing Sets, Reps and Intensity",
+p:["لا توجد جرعة واحدة تناسب الجميع. الجرعة تتحدد بالعمر والنضج والخبرة والهدف وجدول المباريات وجودة التقنية. نبدأ بجرعة بسيطة ثم نعدل حسب الاستجابة.",
+"بيانات ACSM للبالغين تشير إلى نطاقات عامة للقوة والتحمل العضلي، لكن لا تُنقل حرفياً للأطفال أو الرياضيين المتقدمين. لذلك في التطبيق الأرقام المقترحة قابلة للتعديل وتعتبر نقطة بداية.",
+"مؤشرات جودة: هل يحافظ اللاعب على التقنية؟ هل يستطيع تكرار نفس الأداء؟ إذا لا، نخفف الحمل أو نزيد الراحة."],
+k:["الجرعة نقطة بداية وليست قاعدة.","لا ننقل أرقام البالغين للأطفال.","جودة التقنية تقرر."],
+terms:[["Sets","مجموعات","سيتس"],["Repetitions","تكرارات","ريبتيشنز"],["Intensity","شدة","إنتنسيتي"],["Rest","راحة","ريست"]],
+ex:"لاعب ناشئ مبتدئ يبدأ بمجموعتين من تكرارات معتدلة بوزن الجسم، ثم نراقب.",
+pr:"عدّل جرعة تمرين واحد لثلاثة لاعبين مختلفين في الخبرة.",
+q:[["الجرعة التدريبية:",["ثابتة للجميع","نقطة بداية قابلة للتعديل","لا تهم"],1]],
+r:["garber2011","faig2009","lloyd2014"]});
+
+A({id:"s4",t:"ST",ar:"التدريب الثابت والمتباعد",en:"Isometric and Eccentric Training",
+p:["التدريب الثابت (Isometric): شد العضلة دون تغيير طولها، مفيد لتعليم الوضعية والثبات وبناء تحمل الأوتار تدريجياً. التدريب المتباعد (Eccentric): التركيز على مرحلة الإطالة تحت التحكم، مثل النزول البطيء.",
+"تمرين Nordic Hamstring يعتمد على eccentric. الأدلة على الوقاية من إصابات الهامسترنج مشجعة في دراسات متعددة، لكنه شديد على العضلات الخلفية، ويحتاج تدرجاً وإشرافاً.",
+"في الناشئين نستخدم نسخاً أسهل وجرعات قليلة تحت إشراف مؤهل."],
+k:["الثابت للتحكم، والمتباعد للمرحلة السلبية.","Nordic فعال في دراسات لكنه شديد.","نتدرج ونشرف."],
+terms:[["Isometric","ثابت","أيزومتريك"],["Eccentric","متباعد","إكسنتريك"],["Nordic hamstring","نوردك هامسترنج","نوردك"]],
+ex:"Nordic بمساعدة أو بمدى صغير في البداية ثم يتدرج.",
+pr:"اختر نسخة أسهل لتمرين Nordic لمبتدئ.",
+q:[["Nordic يعتمد على:",["Eccentric","Isometric فقط","قفز"],0]],
+r:["petersen2011","alattar2017"]});
+
+// ===== مختبر السرعة =====
+A({id:"sp1",t:"SP",ar:"ميكانيكا العدو ومراحل الانطلاق",en:"Sprint Mechanics and Phases",
+p:["العدو القصير مراحل: وضع البداية (Starting Position)، الخطوات الأولى (First Steps)، التسارع (Acceleration)، السرعة القصوى (Maximum Speed). في كرة القدم غالباً تبدأ الانطلاقة من حركة وليس من ثبات، فنراعي ذلك.",
+"زمن ملامسة الأرض (Ground Contact) والحركة الذراعين (Arm Action) وطول الخطوة (Stride) عناصر مهمة. لا نفرض شكلاً واحداً لكل اللاعبين.",
+"أخطاء شائعة: الوقوف مبكراً في التسارع، خطوات طويلة، عدم إعطاء راحة كافية."],
+k:["مراحل متتابعة لها أهداف مختلفة.","الانطلاقة في كرة القدم غالباً من حركة.","جودة التقنية والراحة مهمتان."],
+terms:[["Starting position","وضع البداية","ستارتنج بوزيشن"],["Stride","خطوة","ستراياد"],["Arm action","حركة الذراعين","آرم أكشن"]],
+ex:"نصوّر لاعباً من الجانب لنرى وقت اعتداله خلال التسارع.",
+pr:"نفّذ انطلاقة من وقوف ثم من جري خفيف وقارن.",
+q:[["أول مرحلة بعد وضع البداية:",["الخطوات الأولى","السرعة القصوى","الاستشفاء"],0]],
+r:["haugen2014","rumpf2016"]});
+
+A({id:"sp2",t:"SP",ar:"التسارع والسرعة القصوى",en:"Acceleration and Maximum Speed",
+p:["التسارع يعتمد على دفع أفقي وميل الجسم. السرعة القصوى تعتمد على قدرة اللاعب على تطبيق قوة عالية بسرعة في ملامسة قصيرة.",
+"تمارين التسارع: Sprints من 5 و10 و20 متر. تمارين السرعة القصوى: Flying Sprints بعد تسارع كافٍ. الراحة بين التكرارات كافية لأن الهدف جودة السرعة.",
+"Resisted Sprints (مثل سحب خفيف) قد تدعم التسارع، و Assisted Sprinting (مساعدة) عند توفر شروط السلامة والخبرة لأنها تزيد الحمل على العضلات الخلفية."],
+k:["التسارع ≠ السرعة القصوى.","Flying Sprints للسرعة القصوى.","Assisted فقط بشروط السلامة والخبرة."],
+terms:[["Resisted sprint","عدو بمقاومة","ريزيستد سبرنت"],["Assisted sprint","عدو بمساعدة","أسيستد سبرنت"],["Flying sprint","عدو بانطلاق متحرك","فلاينج سبرنت"]],
+ex:"سحب خفيف للتسارع لدى لاعب ناضج بدنياً، وليس طفل مبتدئ.",
+pr:"صمم حصة سرعة: 4 تكرارات 10 م و3 تكرارات Flying 20 م مع راحة كافية.",
+q:[["Assisted Sprint:",["مناسب لكل الناشئين","بشروط السلامة والخبرة","غير موجود"],1]],
+r:["rumpf2016","haugen2014"]});
+
+A({id:"sp3",t:"SP",ar:"اختيار تمرين السرعة حسب الهدف",en:"Choosing Speed Training by Goal",
+p:["هدف: تحسين أول خطوات؟ نختار انطلاقات 5 إلى 10 م من أوضاع مختلفة. هدف: السرعة القصوى؟ نختار انطلاقات 20 إلى 30 م أو Flying. هدف: تحمل السرعة؟ نختار تكرارات أكثر براحة أقصر مع حذر.",
+"قيّم اللاعب بالاختبار: إن كان 5 م ضعيفاً مقارنة بنفسه فنركز على التسارع. نراجع بعد فترة. هذا أفضل من تطبيق جدول واحد على الجميع.",
+"برمجة السرعة: تُوضع في أيام الجودة مع تعب قليل قبلها. لا نضعها بعد حصة ثقيلة جداً."],
+k:["الهدف يحدد التمرين.","الاختبار يرشد القرار.","السرعة تُبرمج في حالة نشاط."],
+terms:[["Sprint programming","برمجة السرعة","سبرنت بروجرامنج"]],
+ex:"لاعب ضعيف في 5 م: نركز على الانطلاقات القصيرة وقوة الرجلين.",
+pr:"اكتب قاعدة اختيار: إذا كان الضعف في X اختر Y.",
+q:[["السرعة تُبرمج:",["بعد حصة ثقيلة جداً","عندما يكون اللاعب منتعشاً","لا مكان لها"],1]],
+r:["haugen2014","turner2014"]});
+
+// ===== مختبر البليومتري =====
+A({id:"pl1",t:"PL",ar:"دورة الشد والتقصير وميكانيكا القفز",en:"Stretch Shortening Cycle and Jump Mechanics",
+p:["دورة الشد والتقصير (SSC) هي تتابع: تمدد سريع للعضلة والوتر (eccentric)، ثم فاصل قصير جداً، ثم انقباض (concentric). إذا كان الفاصل قصيراً يستفيد الجسم من طاقة مخزنة.",
+"التمارين البليومترية تستغل هذه الدورة: قفز، وثبات، وهبوط سريع. تقاس القوة التفاعلية بزمن الملامسة وارتفاع القفز.",
+"التحليل التجميعي لأبحاث Markovic وجد أن التدريب البليومتري يحسّن القفز الرأسي في المتوسط، لكن لا يعني ذلك أن كل فرد سيتحسن بنفس القدر."],
+k:["SSC: تمدد ثم فاصل قصير ثم انقباض.","القوة التفاعلية تحتاج ملامسة قصيرة.","المتوسط لا يضمن النتيجة للفرد."],
+terms:[["Stretch shortening cycle","دورة الشد والتقصير","ستريتش شورتنج سايكل"],["Reactive strength","القوة التفاعلية","ريأكتيف ستريننث"],["Ground contact time","زمن الملامسة","جراوند كونتاكت"]],
+ex:"قفزات سريعة على نفس الموضع تقيس قدرة اللاعب على قصر زمن الملامسة.",
+pr:"قارن CMJ مع Drop Jump بين لاعبين (بدون أحكام جاهزة).",
+q:[["لماذا قِصر الفاصل مهم؟",["للاستفادة من طاقة مخزنة","للتعب","لا يهم"],0]],
+r:["markovic2007","ramirez2020"]});
+
+A({id:"pl2",t:"PL",ar:"تدرج البليومتري وتعليم الهبوط",en:"Plyometric Progression and Landing Education",
+p:["التدرج المقترح: تعليم الهبوط (Landing Education)، ثم قفزات منخفضة الشدة (Low Intensity Jumps)، ثم ثنائية الرجلين (Bilateral)، ثم أحادية (Unilateral)، ثم تفاعلية (Reactive)، ثم خاصة بكرة القدم (Sport-Specific).",
+"معايير التقدم: هبوط ثابت بلا انهيار ركبة، توازن بعد الهبوط، تماثل بين الرجلين، وجودة ثابتة في التكرارات. لا نرفع الشدة بدون جاهزة.",
+"نكتفي بعدد قليل من الملامسات في البداية، ونزيدها تدريجياً مع مراقبة اللاعب."],
+k:["نبدأ بالهبوط.","لا ترقية دون جودة.","الجرعة تبدأ صغيرة."],
+terms:[["Landing education","تعليم الهبوط","لاندينج إديوكيشن"],["Unilateral jump","قفز أحادي","يونيلاترال"],["Foot contacts","ملامسات","فوت كونتاكتس"]],
+ex:"لاعب هبط بجودة من 20 سم، ثم نجرب قفزة ثنائية الرجلين، ثم نقيم.",
+pr:"ضع 4 معايير تحول اللاعب من مستوى لآخر.",
+q:[["أول مرحلة في التدرج:",["Reactive","Landing Education","Sport-specific"],1]],
+r:["lloyd2014","ramirez2020","beato2018"]});
+
+A({id:"pl3",t:"PL",ar:"برمجة البليومتري",en:"Programming Plyometrics",
+p:["البليومتري نشاط عالي الشدة على الجهاز العصبي والأوتار. لذلك نضعه بعد إحماء جيد، وفي حالة نشاط، وبراحة كافية بين التكرارات.",
+"عدد الملامسات في الحصة وعدد الحصص الأسبوعية يتحدد حسب العمر والخبرة والمباريات، ولا أعطي رقماً ثابتاً هنا لأن الدراسات تختلف في الجرعات.",
+"من الأخطاء: إضافة قفزات في نهاية حصة تعب، أو أسطح قاسية غير مناسبة، أو قفز بعد إصابة غير معالجة."],
+k:["نضعه والجسم نشيط.","الجرعة تتحدد بالاستجابة.","أسطح مناسبة وحذاء مناسب."],
+terms:[["Plyometrics","بليومتريك","بلايومتريكس"],["Volume","حجم","فوليوم"]],
+ex:"حصة السرعة والقفز في يوم واحد يحتاج راحة بين الأنشطة.",
+pr:"ضع قاعدة لعدد الملامسات يبدأ صغيراً ويزداد بحذر لفريقك.",
+q:[["أفضل وقت للبليومتري:",["نهاية حصة متعبة","وأنت نشيط بعد إحماء","لا يهم"],1]],
+r:["ramirez2020","beato2018","faig2009b"]});
+
+// ===== مختبر الرشاقة =====
+A({id:"ag1",t:"AG",ar:"تغيير الاتجاه المخطط مقابل الرشاقة التفاعلية",en:"Planned COD versus Reactive Agility",
+p:["تغيير الاتجاه المخطط (Planned COD): اللاعب يعرف المسار مسبقاً، فيركز على الكبح وتقنية القطع. الرشاقة التفاعلية (Reactive Agility): تتضمن إدراك مثير (حركة خصم، إشارة) وقراراً ثم حركة.",
+"التمييز بينهما مهم لأن تدريب المخروطات المخطط قد يحسن COD لكنه لا يدرب بالضرورة القرار. Sheppard وYoung صنفا الرشاقة بهذه الطريقة في مراجعتهما.",
+"في الملعب نحتاج الاثنين: مسارات مخططة لتعلم التقنية، ثم مثيرات لتدريب الاستجابة."],
+k:["المخطط يركز على التقنية.","التفاعلي يضيف إدراكاً وقراراً.","نبدأ بالمخطط ثم نضيف مثيراً."],
+terms:[["Planned change of direction","تغيير اتجاه مخطط","بلانيد سي أو دي"],["Reactive agility","رشاقة تفاعلية","ريأكتيف"],["Stimulus","مثير","ستيميولاس"]],
+ex:"تمرين المرآة: لاعب يقود والآخر يتبع، وهذا تفاعلي.",
+pr:"حوّل تمرين مخروطات مخطط إلى تفاعلي بإشارة مدرب.",
+q:[["الرشاقة التفاعلية تضيف:",["حملاً أكبر فقط","مثيراً وقراراً","لا شيء"],1]],
+r:["sheppard2006","dossantos2019"]});
+
+A({id:"ag2",t:"AG",ar:"الكبح وإعادة التسارع",en:"Deceleration, Braking and Reacceleration",
+p:["لتغيير الاتجاه يجب أولاً إبطاء الجسم (Deceleration). الكبح يتطلب قوة متباعدة (eccentric) في الفخذ والورك. لذلك تدريب الكبح يفيد الأداء ويسهم في الاستعداد البدني.",
+"نعلّم الكبح بخطوات أخيرة أقصر، ومركز ثقل أخفض، وجذع متحكم، ثم إعادة تسارع (Reacceleration) بدفع فعال.",
+"نبدأ بسرعات منخفضة ونتدرج. الكبح من سرعة عالية في وقت مبكر قد يكون حملاً كبيراً على المفاصل."],
+k:["الكبح جزء من الرشاقة.","خطوات أخيرة أقصر ووضع أخفض.","نتدرج في السرعة."],
+terms:[["Braking","كبح","بريكينج"],["Reacceleration","إعادة التسارع","ريأكسلريشن"]],
+ex:"تمرين: جري 5 م ثم إيقاف في 2 م بثبات ثم عودة.",
+pr:"قياس: هل يتوقف اللاعب بثبات بلا خطوات إضافية؟",
+q:[["الكبح يعتمد على:",["قوة متباعدة","لا شيء","قفز فقط"],0]],
+r:["dossantos2019","sheppard2006"]});
+
+A({id:"ag3",t:"AG",ar:"القطع والدوران والحركة الدفاعية",en:"Cutting, Turning and Defensive Movement",
+p:["القطع (Cutting) تغيير اتجاه بزاوية بوضع قدم خارجي. الدوران (Turning) 180 درجة. الحركة الدفاعية (Defensive Movement) تشمل الخطوات الجانبية والتراجع والتتبع.",
+"التمارين: Cut 45 وCut 90 وTurn 180 وMirror Drill وReaction Drill وCone Drill والرشاقة بالكرة. نبدأ بالمخطط ثم نضيف المثير والكرة.",
+"نراقب الركبة والجذع والتوازن بعد القطع."],
+k:["الزوايا المختلفة تتطلب تقنيات مختلفة.","الرشاقة مع الكرة أقرب للعب.","الركبة والجذع تحت المراقبة."],
+terms:[["Cutting","قطع","كاتينج"],["Turning","دوران","تيرنينج"],["Mirror drill","تمرين المرآة","ميرور"]],
+ex:"Cut 45 ثم Cut 90 على مسارين مختلفين، بزيادة السرعة تدريجياً.",
+pr:"صمم Ball-Based Agility بمثير بصري.",
+q:[["Mirror Drill تمرين:",["تفاعلي","مخطط فقط","قوة"],0]],
+r:["sheppard2006","dossantos2019"]});
+
+// ===== مختبر التحمل =====
+A({id:"en1",t:"EN",ar:"أساليب تدريب التحمل",en:"Endurance Training Methods",
+p:["الأساليب: Continuous جري مستمر، Interval تكرارات بشدة وراحة، HIIT بشدة عالية، RSA تكرار الانطلاقات، Small-Sided Games ألعاب مصغرة. لكل أسلوب هدف وشدة وحجم وراحة وتكيفات متوقعة وحدود استخدام.",
+"الجري المستمر مفيد لقاعدة هوائية وللاستشفاء الخفيف لكنه ليس الأنسب وحده لكرة القدم. HIIT وRSA يخاطبان التكرار العالي، والألعاب المصغرة تجمع البدني بالتقني.",
+"Buchheit وLaursen قدّما مراجعة منهجية لتصميم HIIT، وهي توصيات مفاتيح لمتغيرات البرمجة وليست جدولاً جاهزاً."],
+k:["لكل أسلوب هدف وحدود.","لا نكتفي بالجري الطويل.","نختار حسب مرحلة الموسم."],
+terms:[["Continuous training","تدريب مستمر","كونتينيوس"],["Interval training","تدريب فتري","إنترفال"],["HIIT","تدريب عالي الشدة المتقطع","هيت"]],
+ex:"فريق في مرحلة إعداد يبدأ بقاعدة هوائية ثم HIIT ثم ألعاب مصغرة.",
+pr:"حدد لكل أسلوب هدفاً ووقتاً من الموسم.",
+q:[["الأنسب لكرة القدم:",["جري مستمر فقط","تنويع الأساليب","لا تحمل"],1]],
+r:["buchheit2013","imp2005","stolen2005"]});
+
+A({id:"en2",t:"EN",ar:"HIIT وتكرار الانطلاقات RSA",en:"HIIT and Repeated Sprint Ability",
+p:["HIIT مجموعة فترات شدتها عالية تتخللها راحة. RSA هو القدرة على تكرار انطلاقات قصيرة بأقل تراجع. الفرق: HIIT يهدف عادة إلى قدرة هوائية وفترات أطول، وRSA يركز على انطلاقات قصيرة وراحة قصيرة.",
+"RSA يتأثر بالقدرة الهوائية والقوة والنظام الفوسفاتي. Girard وBishop عرضا العوامل والتوصيات في مراجعتين.",
+"لا نستخدم الشدة العالية جداً قبل بناء قاعدة وتهيئة، وخاصة عند الناشئين، ونراعي الراحة الكافية بين الحصص."],
+k:["HIIT غير RSA.","RSA انطلاقات قصيرة متكررة.","الشدة العالية تحتاج تهيئة."],
+terms:[["Repeated sprint ability","القدرة على تكرار الانطلاقات","ريبيتد سبرنت أبيليتي"]],
+ex:"6 انطلاقات 20 م براحة قصيرة، نسجل أول وآخر زمن لنرى التراجع.",
+pr:"قارن زمن أول وآخر انطلاقة في RSA.",
+q:[["RSA يركز على:",["جري طويل","انطلاقات قصيرة متكررة","مرونة"],1]],
+r:["girard2011","bishop2011","buchheit2013"]});
+
+A({id:"en3",t:"EN",ar:"الألعاب المصغرة كأداة تحمل",en:"Small-Sided Games Conditioning",
+p:["الألعاب المصغرة (SSG) تجمع التحمل مع المهارة واتخاذ القرار. حجم الملعب وعدد اللاعبين وطول الفترة وقواعد اللعب تغير الشدة البدنية.",
+"ليست كل ألعاب مصغرة تعطي نفس الحمل. مساحة أكبر وعدد لاعبين أقل غالباً يرفع الجهد، لكن النتائج تختلف حسب الدراسة والمستوى، فنراقب اللاعبين بـ RPE.",
+"حدود الاستخدام: لا تغني عن الانطلاقات القصوى ولا عن أعلى سرعات الجري في بعض الأهداف."],
+k:["SSG تجمع البدني والتقني.","المساحة والعدد يغيران الشدة.","لا تغني عن السرعة القصوى."],
+terms:[["Small-sided game","لعبة مصغرة","سمول سايدد"]],
+ex:"3 ضد 3 في مساحة صغيرة وفترات قصيرة لرفع الشدة مع الكرة.",
+pr:"جرّب تغيير المساحة وقِس RPE.",
+q:[["SSG:",["تجمع البدني والتقني","للتحمل فقط","لا تتغير شدتها"],0]],
+r:["imp2005","buchheit2013"]});
+
+// ===== التطور الرياضي للناشئين =====
+A({id:"y1",t:"YT",ar:"النضج البيولوجي والتطور الرياضي للناشئين",en:"Maturation and Youth Athletic Development",
+p:["الأطفال في نفس العمر الزمني قد يختلفون كثيراً في النضج البيولوجي. تغيّر مرحلة النمو السريع (Peak Height Velocity) كيف يستجيب اللاعب للتدريب وما المخاطر والاحتياجات.",
+"لا نمنع تدريب القوة للأطفال ولا نطبق عليهم برامج البالغين. الإجماع الدولي (Lloyd وزملاؤه) يدعم تدريب المقاومة تحت إشراف مؤهل وبجرعة مناسبة للنمو.",
+"للصغار التعلم يقوم على اللعب والحركة الآمنة. وفي المراهقين نراعي أن بعضهم يتعرض لفترة اضطراب مؤقت في التوافق مع النمو السريع."],
+k:["العمر الزمني ليس كل شيء.","القوة للأطفال بإشراف ودون برامج البالغين.","اللعب هو الأساس للصغار."],
+terms:[["Maturation","نضج بيولوجي","ماتشوريشن"],["Peak height velocity","ذروة سرعة النمو الطولي","بيك هايت فيلوسيتي"],["Long-term athletic development","التطور الرياضي طويل المدى","لونج تيرم"]],
+ex:"طفلان عمرهما 13 سنة: أحدهما قبل ذروة النمو والآخر بعدها؛ برنامج واحد لن يناسبهما.",
+pr:"سجل طول 5 لاعبين شهرياً لتتابع تغير النمو (قياس شهري، بدون استنتاج طبي).",
+q:[["أفضل نهج للصغار:",["برامج البالغين","اللعب والحركة الآمنة","منع القوة تماماً"],1]],
+r:["lloyd2014","lloyd2012","faig2009","meylan2014"]});
+
+// ===== مركز الاختبارات =====
+A({id:"t1",t:"TS",ar:"مبادئ الاختبار البدني وتفسير النتائج",en:"Principles of Physical Testing",
+p:["الاختبار قياس منظم. نوحد الظروف: نفس الأرضية والحذاء والتوقيت والإحماء والتعليمات والشخص الذي يقيس. بدون ذلك لا نستطيع مقارنة النتائج.",
+"نفسر النتائج بمقارنة اللاعب بنفسه عبر الزمن أولاً. لا نخترع معايير عمرية أو مستويات احترافية إلا من مصادر موثقة، وفي هذا التطبيق لا توجد معايير جاهزة.",
+"خطأ القياس موجود (مثل التوقيت اليدوي)، لذلك التغيرات الصغيرة قد لا تعني تحسناً حقيقياً."],
+k:["نوحد الظروف.","نقارن اللاعب بنفسه.","لا معايير مخترعة."],
+terms:[["Reliability","ثبات القياس","ريلايابيليتي"],["Validity","صدق القياس","فاليديتي"],["Standardization","توحيد الظروف","ستاندردايزيشن"]],
+ex:"قياس 10 م بساعة يدوية مرة وبخلايا ضوئية مرة: النتيجتان ليستا قابلتين للمقارنة المباشرة.",
+pr:"اكتب بروتوكول موحد من 5 نقاط لقياس 10 م.",
+q:[["أول مقارنة نستخدمها:",["بلاعبين محترفين","اللاعب بنفسه عبر الزمن","بلاعب آخر دائماً"],1]],
+r:["bangsbo2008","leger1988","plisky2006"]});
+
+// ===== التخطيط والأحمال =====
+A({id:"pr1",t:"PR",ar:"الدورات التدريبية والتخطيط السنوي",en:"Macrocycle, Mesocycle, Microcycle",
+p:["الماكروسيكل (Macrocycle) خطة طويلة كموسم. الميزوسيكل (Mesocycle) فترة أسابيع بهدف محدد. الميكروسيكل (Microcycle) عادة أسبوع بأيام مختلفة الحمل.",
+"فترات الموسم: ما قبل الموسم (Pre-season) لبناء القاعدة، خلال الموسم (In-season) للحفاظ وتعديل الحمل حول المباريات، والانتقالية (Transition) للراحة النشطة.",
+"الفترة الزمنية والأسابيع تتغير حسب الفريق والبطولة؛ لا يوجد جدول واحد صحيح."],
+k:["ثلاثة مستويات للتخطيط.","ثلاث فترات رئيسية في الموسم.","المرونة ضرورية."],
+terms:[["Macrocycle","دورة كبرى","ماكروسيكل"],["Mesocycle","دورة متوسطة","ميزوسيكل"],["Microcycle","دورة صغرى","مايكروسيكل"],["Pre-season","ما قبل الموسم","بري سيزن"],["In-season","خلال الموسم","إن سيزن"],["Transition","انتقالية","ترانزيشن"]],
+ex:"ميزوسيكل 4 أسابيع للسرعة يليه ميزوسيكل للقوة، حسب جدول المباريات.",
+pr:"ضع ميكروسيكل أسبوعي حول مباراة يوم السبت.",
+q:[["الميكروسيكل هو:",["الموسم كله","عادة أسبوع","يوم واحد فقط"],1]],
+r:["mujika2003","turner2014","foster2017"]});
+
+A({id:"pr2",t:"PR",ar:"قياس الحمل: sRPE والتحمل الأسبوعي",en:"Load Monitoring: Session RPE",
+p:["Session RPE طريقة بسيطة: بعد الحصة بـ 30 دقيقة تقريباً يقيّم اللاعب جهد الحصة من 0 إلى 10 (CR10)، ونضرب الرقم في مدة الحصة بالدقائق. الناتج الحمل بوحدات AU. هذه الطريقة من Foster وزملائه.",
+"من الحمل اليومي يمكن حساب: الحمل الأسبوعي (مجموع الأيام)، الرتابة (Monotony) = متوسط الحمل اليومي ÷ الانحراف المعياري، والجهد (Strain) = الحمل الأسبوعي × الرتابة. هذه حسابات مباشرة ومشروحة في صفحة الأحمال.",
+"تحذير: لا يوجد مؤشر منفرد يتنبأ بالإصابة. نسبة الحمل الحاد إلى المزمن (ACWR) مثار نقد منهجي كبير (Impellizzeri وزملاؤه 2020)، فلا نستخدمها كإنذار. تُعرض الأرقام للاطلاع واتخاذ قرار بشري."],
+k:["الحمل = RPE × الدقائق.","الرتابة والجهد حسابات توضيحية.","لا مؤشر واحد يتنبأ بالإصابة."],
+terms:[["Session RPE","جهد الحصة المدرك","سيشن آر بي إي"],["Monotony","الرتابة","مونوتوني"],["Strain","الجهد التراكمي","ستراين"],["ACWR","نسبة الحمل الحاد للمزمن","إي سي دبليو آر"]],
+ex:"حصة 60 دقيقة بتقدير 6: الحمل 360 وحدة.",
+pr:"سجل sRPE لفريقك أسبوعاً وراقب التغير.",
+q:[["Session RPE ="  ,["RPE × المدة","المسافة × الوزن","الوقت فقط"],0]],
+r:["foster2001","foster2017","imp2019","imp2020","gabbett2016"]});
+
+A({id:"pr3",t:"PR",ar:"الأسبوع التدريبي حول المباراة",en:"Weekly Microcycle Around Matches",
+p:["الأسبوع حول المباراة يوزع الحمل: يوم بعد المباراة للاستشفاء، ثم يوم أو يومان لحمل أكبر (قوة أو تحمل أو سرعة)، ثم أيام أخف قبل المباراة. هذا نموذج مفاهيمي عام وليس قاعدة ثابتة.",
+"عدد المباريات والسفر والامتحانات يغير الصورة. لاعب لم يلعب كثيراً قد يحتاج حملاً إضافياً.",
+"قوة وسرعة في نفس اليوم: نضع السرعة أولاً وهو نشيط."],
+k:["نموذج عام.","نعدل حسب المباريات والظروف.","السرعة أولاً في اليوم."],
+terms:[["Match day","يوم المباراة","ماتش داي"],["Tapering","التخفيف قبل المنافسة","تيبرينج"]],
+ex:"مباراة السبت: الأحد استشفاء، الثلاثاء قوة، الأربعاء سرعة وتحمل متقطع، الخميس خفيف.",
+pr:"عدّل الأسبوع السابق إذا كانت هناك مباراتان.",
+q:[["الأسبوع التدريبي:",["ثابت لكل الفرق","يتغير حسب المباريات","لا يحتاج راحة"],1]],
+r:["mujika2003","turner2014"]});
+
+// ===== الوقاية =====
+A({id:"i1",t:"IN",ar:"الإعداد البدني والوقاية من الإصابات: نظرة عامة",en:"Physical Preparation and Injury Prevention Overview",
+p:["الإعداد البدني الجيد قد يقلل بعض أنواع الإصابات، لكن لا يمنعها بنسبة 100%. الإصابة تتأثر بعوامل كثيرة: الحمل والنوم والتاريخ المرضي والمباريات والصدمات.",
+"موضوعات الوقاية: إصابات الهامسترنج، والرباط الصليبي (ACL)، والكاحل، والأربية (Groin)، وميكانيكا الهبوط، وتوازن القوة، والتحكم العصبي العضلي، وإدارة الحمل.",
+"برامج الإحماء العصبي العضلي مثل FIFA 11+ أظهرت في دراسات تحسناً في بعض المؤشرات وانخفاضاً في الإصابات، لكن الالتزام عامل حاسم."],
+k:["لا ضمان 100% للوقاية.","عوامل الإصابة متعددة.","الالتزام بالبرنامج مهم."],
+terms:[["Injury prevention","وقاية من الإصابة","إنجري بريفنشن"],["Neuromuscular training","تدريب عصبي عضلي","نيوروماسكيولار"]],
+ex:"فريق يطبق 11+ ثلاث مرات أسبوعياً بدلاً من إحماء عشوائي.",
+pr:"راجع إحماءك الحالي وحدد ما ينقصه من توازن وهبوط وقوة.",
+q:[["البرنامج الوقائي:",["يمنع الإصابات 100%","قد يقلل بعض الإصابات","بلا أثر"],1]],
+r:["soligard2008","steffen2013","gabbett2016"]});
+
+A({id:"i2",t:"IN",ar:"الوقاية من إصابات الهامسترنج",en:"Hamstring Injury Prevention",
+p:["إصابات الهامسترنج شائعة في كرة القدم وترتبط بالانطلاقات والكبح والتعب. في دراسات متعددة تقلل برامج تتضمن تمرين Nordic معدل الإصابة مقارنة بعدم التدريب.",
+"Petersen وزملاؤه أجروا تجربة عشوائية على لاعبين رجال، وAl Attar وزملاؤه جمعوا نتائج عدة برامج. لكن لا نضمن أن النتائج تنطبق على الأطفال تلقائياً.",
+"التدرج ضروري لأن Nordic شديد في البداية، ونراعي أيضاً التعرض للسرعة العالية والراحة."],
+k:["Nordic مدعوم بالأدلة في بالغين.","التدرج والإشراف مهمان.","السرعة جزء من الوقاية أيضاً."],
+terms:[["Hamstring","العضلات الخلفية للفخذ","هامسترنج"],["Nordic hamstring exercise","تمرين نوردك","نوردك"]],
+ex:"نبدأ بتمرين Nordic بمدى صغير وبمساعدة ثم نزيد تدريجياً.",
+pr:"حدد تقدماً من 4 خطوات لـ Nordic.",
+q:[["الأدلة على Nordic:",["مضمونة 100%","مشجعة في دراسات لكنها ليست ضماناً","لا شيء"],1]],
+r:["petersen2011","alattar2017"]});
+
+A({id:"i3",t:"IN",ar:"الحد من خطر إصابات الرباط الصليبي",en:"ACL Injury Risk Reduction",
+p:["إصابات الرباط الصليبي الأمامي (ACL) غالباً من احتكاك غير مباشر أثناء هبوط أو قطع أو تباطؤ. برامج التدريب العصبي العضلي تشمل قوة وتوازناً وهبوطاً وتحكماً.",
+"المراجعة المنهجية لـ Grimm وزملائه تقيّم برامج وقاية لكرة القدم، والنتائج تتفاوت بحسب جودة الدراسات والالتزام.",
+"نركز على تعليم الهبوط وثبات الركبة والجذع وتماثل الرجلين، دون ادعاء منع كامل."],
+k:["غالباً من حركة بلا احتكاك.","برامج عصبية عضلية تفيد.","لا ضمان."],
+terms:[["ACL","الرباط الصليبي الأمامي","إيه سي إل"],["Non-contact injury","إصابة بدون احتكاك","نون كونتاكت"]],
+ex:"تمرين هبوط أحادي مع ثبات 3 ثوان بعد الهبوط.",
+pr:"اختر 3 تمارين تعالج الهبوط والتوازن والقوة.",
+q:[["البرامج الوقائية:",["تمنع الصليبي","قد تقلل المخاطر","غير مفيدة"],1]],
+r:["grimm2014","steffen2013"]});
+
+A({id:"i4",t:"IN",ar:"وقاية الكاحل والأربية وتوازن القوة",en:"Ankle, Groin and Strength Balance",
+p:["الكاحل: تمارين توازن وهبوط وتقوية وثبات. الأربية: قوة الورك والجذع وتدرج الحمل عند زيادة التسديد والانطلاقات. توازن القوة (Strength Balance): نسب معقولة بين الرجلين وبين العضلات المتقابلة.",
+"لا يوجد تمرين واحد يمنع الكاحل أو الأربية. نعتمد على حزمة: توازن، قوة، حركية، تدرج حمل.",
+"أي ألم متكرر يعرض على مختص علاج طبيعي أو طبيب."],
+k:["حزمة تمارين لا تمرين واحد.","توازن القوة بين الرجلين.","الألم المتكرر لمختص."],
+terms:[["Ankle sprain","التواء الكاحل","أنكل سبرين"],["Groin","الأربية","جروين"]],
+ex:"لاعب التواء كاحل سابق يضيف توازناً وقوة ضمن الإحماء.",
+pr:"ضع 3 تمارين للكاحل وتمرينين للأربية في إحماء فريقك (بعد مراجعة مختص).",
+q:[["الألم المتكرر:",["نتجاهله","نحيله لمختص","نزيد الحمل"],1]],
+r:["steffen2013","soligard2008"]});
+
+A({id:"i5",t:"IN",ar:"برنامج FIFA 11+",en:"The FIFA 11+ Warm-up Programme",
+p:["FIFA 11+ برنامج إحماء مكوّن من أجزاء: جري بحركات، وتمارين قوة وتوازن وبليومتري، ثم جري بسرعات أعلى. صممه مركز F-MARC لتقليل الإصابات.",
+"تجربة Soligard وزملائه على لاعبات ناشئات أظهرت انخفاضاً في بعض الإصابات، ودراسة Steffen وزملائه أظهرت أن الالتزام العالي يرتبط بتحسن اختبارات وظيفية. النتائج تعتمد على الالتزام.",
+"المصدر الأصلي: دليل التنفيذ من F-MARC (رابط في صفحة المراجع). لا نعيد نسخ جدول التمارين هنا لأن المصدر الرسمي هو المرجع."],
+k:["إحماء منظم من جهة معروفة.","الالتزام شرط للفائدة.","نعود للمصدر الرسمي للتفاصيل."],
+terms:[["FIFA 11+","فيفا 11 بلس","فيفا إليفن بلس"],["F-MARC","مركز فيفا للتقييم والبحث الطبي","إف مارك"]],
+ex:"تطبيق البرنامج قبل كل حصة 2 إلى 3 مرات أسبوعياً حسب خطة الفريق.",
+pr:"حمّل دليل التنفيذ الرسمي واقرأ الأجزاء الثلاثة.",
+q:[["أين نجد التفاصيل الرسمية؟",["مصدر F-MARC","أي منشور","لا يوجد"],0]],
+r:["soligard2008","steffen2013"]});
+})();
+</script><script>// تصنيفات المكتبة الاثنا عشر
+window.CATS = [
+ ["str","تمارين القوة","Strength"],["spd","تمارين السرعة","Speed"],["acc","تمارين التسارع","Acceleration"],["agi","تمارين الرشاقة","Agility"],
+ ["pow","تمارين القدرة الانفجارية","Explosive Power"],["end","تمارين التحمل","Endurance"],["bal","تمارين التوازن","Balance"],["crd","تمارين التوافق","Coordination"],
+ ["mob","تمارين المرونة والحركة","Mobility"],["stb","تمارين الثبات","Stability"],["prv","تمارين الوقاية","Prevention"],["fb","تمارين خاصة بكرة القدم","Football-Specific"]
+];
+window.EX = [];
+(function(){
+const DEF = {
+ safe:"تأكد من منطقة خالية من العوائق وحذاء مناسب، وإحماء قبل البدء، وإيقاف التمرين عند ألم حاد أو دوخة.",
+ qual:"تقنية ثابتة في كل التكرارات، تحكم في الحركة، وعدم الاستمرار إذا تراجعت الجودة.",
+ unfit:"عند وجود ألم حاد أو إصابة غير معالجة، أو قبل إتقان الصيغة الأسهل."
+};
+const E=(id,ar,en,cats,o)=>EX.push(Object.assign({id,ar,en,cats},{safe:DEF.safe,qual:DEF.qual,unfit:DEF.unfit},o));
+
+// ---- قوة ----
+E("squat","سكوات (قرفصاء)","Squat",["str"],{goal:"بناء قوة الفخذين والمؤخرة وتعليم نمط القرفصاء",ab:"القوة",mu:"الرباعية، الألوية، الأوتار الخلفية، عضلات الجذع",lv:"مبتدئ إلى متقدم",age:"من سن الإتقان الحركي مع الإشراف؛ يبدأ بوزن الجسم",eq:"وزن الجسم، ثقل، بار (للمتقدمين)",sp:"1 م²",
+ how:"قدمان بعرض الكتفين تقريباً، أنزل الورك والركبتين معاً مع جذع ثابت وقدمين ثابتتين، انزل بمدى تتحكم فيه ثم ادفع الأرض للعودة.",
+ dose:["2-3","6-12 (يُعدّل)","60-120 ث","من وزن الجسم ثم تدريجياً"],err:"انهيار الركبتين للداخل، رفع الكعبين، ميل الجذع الزائد، مدى أكبر من التحكم",fix:"إشارة بصرية للركبة باتجاه أصابع القدم، سكوات إلى كرسي، تقليل المدى، تقوية الورك",prog:"سكوات بوزن الجسم، ثم Goblet بثقل خفيف، ثم تحميل أمامي أو خلفي بالتدريج",easy:"سكوات مع كرسي أو دعم",hard:"إيقاع بطيء، ثقل، أحادي الجانب",ref:["suchomel2018","faig2009"],pat:"squat",vid:"nhoikoUEI8U"});
+E("split_squat","سبليت سكوات","Split Squat",["str"],{goal:"قوة أحادية الجانب وتوازن بين الرجلين",ab:"القوة",mu:"الرباعية، الألوية، الأوتار",lv:"مبتدئ إلى متوسط",age:"بوزن الجسم لكل الأعمار مع الإشراف",eq:"وزن الجسم، دمبل (اختياري)",sp:"1 × 2 م",
+ how:"خطوة للأمام بوضع ثابت، انزل بالركبة الخلفية للأسفل بتحكم مع جذع منتصب، ثم ادفع للأعلى بالقدم الأمامية.",dose:["2-3","6-10 لكل رجل","60-90 ث","وزن الجسم أولاً"],err:"قدمان على خط واحد (توازن ضعيف)، دفع من الرجل الخلفية، ميل الجذع",fix:"وسّع القاعدة قليلاً، الدفع من الأمامية، مسك داعم",prog:"وزن الجسم، دمبلات، رفع القدم الخلفية",easy:"مسك بدعم",hard:"رفع القدم الخلفية على مقعد",ref:["suchomel2018"],pat:"lunge",unfit:"ألم ركبة حاد، أو توازن غير كافٍ بلا دعم."});
+E("rdl","رفعة رومانية","Romanian Deadlift",["str","prv"],{goal:"تقوية الأوتار الخلفية والألوية وتعليم نمط المفصلة",ab:"القوة",mu:"الأوتار الخلفية، الألوية، أسفل الظهر (ثبات)",lv:"مبتدئ إلى متقدم",age:"بوزن خفيف وبإشراف؛ يبدأ بعصا أو بدون وزن",eq:"عصا أو دمبل أو بار",sp:"1 م²",
+ how:"قدمان بعرض الورك، انحنِ من الورك ودفع الورك للخلف مع ظهر ثابت وركبتين مرنتين، أنزل الوزن قريباً من الجسم ثم ارجع بدفع الورك للأمام.",dose:["2-3","6-10","90 ث","خفيف إلى متوسط حسب التقنية"],err:"تقويس الظهر، ثني الركبة كثيراً، ابتعاد الوزن عن الجسم",fix:"تعليم المفصلة بعصا على الظهر، حد المدى حيث يبقى الظهر محايداً",prog:"بدون وزن، عصا، دمبلات، بار",easy:"Hip Hinge بالعصا",hard:"أحادي الرجل",ref:["suchomel2018","petersen2011"],pat:"hinge",vid:"5bJEigM5iVg",unfit:"ألم ظهر أو أوتار غير معالج، أو فقدان وضعية الظهر."});
+E("hipthrust","هيب ثرست","Hip Thrust",["str"],{goal:"قوة الألوية ودفع الورك الأفقي",ab:"القوة",mu:"الألوية، الأوتار الخلفية",lv:"مبتدئ إلى متوسط",age:"بوزن الجسم لكل الأعمار",eq:"مقعد، وزن (اختياري)",sp:"1 × 2 م",
+ how:"الظهر العلوي على مقعد، القدمان على الأرض، ادفع الورك للأعلى حتى يشكل الجسم خطاً من الكتف للركبة مع ذقن مائل قليلاً، ثم انزل بتحكم.",dose:["2-3","8-12","60-90 ث","وزن الجسم ثم ثقل"],err:"الإفراط في تقوس أسفل الظهر، دفع من أصابع القدم",fix:"ثبّت الضلوع للأسفل، ادفع بالكعب",prog:"وزن الجسم، رجل واحدة، ثقل",easy:"Glute Bridge أرضي",hard:"رجل واحدة",ref:["suchomel2018"],pat:"hinge",vid:"xDmFkJxPzeM"});
+E("pushup","ضغط (Push-up)","Push-up",["str","stb"],{goal:"قوة الدفع العلوي وثبات الجذع",ab:"القوة",mu:"الصدر، الكتف الأمامي، الترايسبس، عضلات الجذع",lv:"مبتدئ إلى متوسط",age:"مناسب للجميع بنسخ مبسطة",eq:"بدون",sp:"1 × 2 م",
+ how:"وضع لوح، يدان بعرض الكتفين، انزل بالصدر بتحكم مع جسم مستقيم، ثم ادفع.",dose:["2-3","6-15 (يُعدّل)","60 ث","وزن الجسم"],err:"هبوط الورك، مرفقان بعيدان",fix:"شد الجذع، مرفقان بزاوية مناسبة، تقليل التكرار",prog:"ضغط من ارتفاع، ثم أرضي، ثم بزيادة الصعوبة",easy:"ضغط على ركبتين أو حائط",hard:"قدم مرفوعة",ref:["faig2009"],pat:"push"});
+E("pullup","عقلة (Pull-up)","Pull-up",["str"],{goal:"قوة السحب العلوي",ab:"القوة",mu:"الظهر العريض، البايسبس، الساعد",lv:"متوسط إلى متقدم",age:"مع الإشراف، بنسخ بمساعدة أو Row للصغار",eq:"عقلة أو أربطة",sp:"1 م²",
+ how:"تعلق بيدين بعرض الكتفين، اسحب الجسم حتى الذقن فوق العقلة مع جذع ثابت، وانزل ببطء.",dose:["2-3","3-8 (يُعدّل)","90 ث","وزن الجسم أو بمساعدة"],err:"تأرجح الجسم، مدى ناقص",fix:"استخدم أربطة مساعدة أو سحب أفقي",prog:"Row أفقي، ثم عقلة بمساعدة، ثم عقلة كاملة",easy:"Inverted Row",hard:"ثقل إضافي",ref:["faig2009b"],pat:"pull",unfit:"ألم كتف حاد، أو عدم القدرة على التحكم بالنسخ المبسطة."});
+E("calf","رفع الساقين (Calf Raise)","Calf Raise",["str","prv"],{goal:"قوة وتحمل عضلات السمانة والكاحل",ab:"القوة",mu:"الساق الخلفية",lv:"مبتدئ",age:"لكل الأعمار",eq:"درجة أو أرض",sp:"1 م²",
+ how:"قف على أطراف الأصابع بصعود بطيء، توقف قصيراً، ثم انزل ببطء.",dose:["2-3","8-15","45-60 ث","وزن الجسم"],err:"حركة سريعة، مدى ناقص",fix:"إيقاع بطيء ومدى كامل",prog:"رجلين، ثم رجل واحدة، ثم وزن",easy:"بدعم",hard:"رجل واحدة",ref:["turner2014"],pat:"calf"});
+E("nordic","نوردك هامسترنج","Nordic Hamstring Exercise",["str","prv"],{goal:"تقوية الأوتار الخلفية بالانقباض المتباعد",ab:"القوة المتباعدة",mu:"الأوتار الخلفية",lv:"متوسط إلى متقدم",age:"نسخ مساعدة وجرعات قليلة وبإشراف",eq:"شريك أو حاجز ثابت للقدمين",sp:"1 × 2 م",
+ how:"ركوع مع تثبيت الكاحلين، ثم إنزال الجسم للأمام ببطء بجسم مستقيم من الركبة للرأس، وساعد بيديك عند فقدان التحكم، ثم ارجع.",dose:["2-3","3-6 (يُعدّل)","90-120 ث","مدى صغير ثم أكبر"],err:"ثني الورك أثناء النزول، سرعة هبوط عالية",fix:"مدى أصغر، مساعدة بحبل مطاطي",prog:"مدى صغير بمساعدة، ثم مدى أكبر، ثم بدون مساعدة",easy:"نسخة بحبل مطاطي",hard:"مدى كامل بدون مساعدة",ref:["petersen2011","alattar2017"],pat:"nordic",vid:"alnu4OwjB1E",unfit:"إصابة هامسترنج حديثة أو ألم حاد، وبلا إشراف."});
+E("gobletsquat","جوبلت سكوات","Goblet Squat",["str"],{goal:"تعليم القرفصاء مع ثقل أمامي خفيف",ab:"القوة",mu:"الرباعية، الألوية، الجذع",lv:"مبتدئ",age:"ناشئون بوزن خفيف مع الإشراف",eq:"دمبل أو كرة طبية",sp:"1 م²",how:"أمسك الثقل أمام الصدر، انزل بالقرفصاء بجذع منتصب ثم ارتفع.",dose:["2-3","8-12","60-90 ث","خفيف"],err:"ميل الجذع للأمام",fix:"ثقل أقرب للصدر",prog:"وزن خفيف ثم متوسط",easy:"سكوات بوزن الجسم",hard:"إيقاع بطيء",ref:["suchomel2018"],pat:"squat"});
+E("row","سحب أفقي (Inverted Row)","Inverted Row",["str"],{goal:"قوة سحب علوي أفقي",ab:"القوة",mu:"الظهر، البايسبس",lv:"مبتدئ إلى متوسط",age:"مناسب للناشئين",eq:"بار منخفض أو أربطة TRX",sp:"1 × 2 م",how:"تعلق تحت بار منخفض بجسم مستقيم واسحب الصدر نحوه ثم انزل بتحكم.",dose:["2-3","6-12","60 ث","وزن الجسم"],err:"هبوط الورك",fix:"شد الجذع",prog:"زاوية أسهل ثم أصعب",easy:"قدمان قريبتان",hard:"قدمان مرفوعتان",ref:["faig2009"],pat:"pull"});
+E("farmer","حمل الحقائب (Farmer Carry)","Farmer Carry",["str","stb"],{goal:"قوة القبضة وثبات الجذع أثناء المشي",ab:"القوة والثبات",mu:"القبضة، الجذع، الأكتاف",lv:"مبتدئ",age:"لكل الأعمار بوزن مناسب",eq:"دمبلات أو حقائب",sp:"10-20 م",how:"أمسك ثقلين بجانب الجسم، امش بخطوات ثابتة وكتفين للأسفل وجذع منتصب.",dose:["2-4","15-30 م","60 ث","خفيف إلى متوسط"],err:"ميل الجذع",fix:"وزن أخف",prog:"وزن أخف ثم أثقل",easy:"ثقل واحد",hard:"ثقل أثقل",ref:["turner2014"],pat:"carry"});
+
+// ---- سرعة وتسارع ----
+E("sprint5","عدو 5 م","5m Sprint",["spd","acc"],{goal:"تحسين أول الخطوات",ab:"التسارع",mu:"الرجلان والألوية",lv:"مبتدئ إلى متقدم",age:"بحسب الإتقان",eq:"أقماع، ساعة أو خلايا",sp:"10 م",how:"من وضع بداية ثابتة أو متحرك، انطلق بأقصى جهد مع ميل الجسم ثم تباطأ بعد 5 م.",dose:["4-6","1","60-120 ث","أقصى جودة"],err:"تعب قبل التكرار",fix:"راحة أطول",prog:"بداية مختلفة",easy:"انطلاق من جري خفيف",hard:"بداية من وضع غير مريح",ref:["haugen2014","rumpf2016"],pat:"sprint"});
+E("sprint10","عدو 10 م","10m Sprint",["spd","acc"],{goal:"تسارع قصير",ab:"التسارع",mu:"الرجلان والألوية",lv:"مبتدئ إلى متقدم",age:"بحسب الإتقان",eq:"أقماع",sp:"15-20 م",how:"انطلاقة بأقصى جهد لمسافة 10 م مع الحفاظ على ميل الجسم في بداية الجري.",dose:["4-6","1","90-120 ث","أقصى"],err:"الوقوف مبكراً",fix:"ركز على الدفع",prog:"من وقوف ثم متحرك",easy:"من جري خفيف",hard:"بمقاومة خفيفة",ref:["haugen2014","rumpf2016"],pat:"sprint"});
+E("sprint20","عدو 20 م","20m Sprint",["spd","acc"],{goal:"تسارع وبداية سرعة قصوى",ab:"السرعة",mu:"الرجلان والألوية",lv:"متوسط",age:"بحسب الإتقان",eq:"أقماع",sp:"30 م",how:"انطلاقة بأقصى جهد لمسافة 20 م مع انتقال تدريجي إلى وضع أعدل.",dose:["3-5","1","2-3 د","أقصى"],err:"تعب",fix:"راحة أطول",prog:"20 م",easy:"15 م",hard:"30 م",ref:["haugen2014"],pat:"sprint"});
+E("sprint30","عدو 30 م","30m Sprint",["spd"],{goal:"سرعة قصوى بعد تسارع",ab:"السرعة القصوى",mu:"الرجلان والألوية والأوتار",lv:"متوسط إلى متقدم",age:"لمن لديه إحماء وقدرة على الجري بتحكم",eq:"أقماع",sp:"40-50 م",how:"انطلاقة بأقصى جهد مع الحفاظ على تقنية.",dose:["2-4","1","3-4 د","أقصى"],err:"تعب أوتار",fix:"زيادة الراحة",prog:"30 م",easy:"20 م",hard:"Flying",ref:["haugen2014"],pat:"sprint",unfit:"قبل إحماء كامل أو مع ألم أوتار."});
+E("flying","عدو بانطلاق متحرك (Flying Sprint)","Flying Sprint",["spd"],{goal:"تطوير السرعة القصوى",ab:"السرعة القصوى",mu:"الأوتار الخلفية والألوية",lv:"متقدم",age:"لمن أتقن الجري السريع",eq:"أقماع",sp:"40 م",how:"تسارع تدريجي في منطقة تهيئة ثم ركض بأقصى سرعة في منطقة قياس محددة.",dose:["2-4","1","3-5 د","أقصى"],err:"تسارع مفاجئ",fix:"منطقة تهيئة أطول",prog:"تهيئة 10-20 م",easy:"تهيئة أطول",hard:"أطول مسافة",ref:["haugen2014","rumpf2016"],pat:"sprint",unfit:"بدون إحماء أو مع ألم هامسترنج."});
+E("resisted","عدو بمقاومة (Resisted Sprint)","Resisted Sprint",["acc"],{goal:"دعم التسارع بدفع أفقي",ab:"التسارع",mu:"الرجلان والألوية",lv:"متوسط إلى متقدم",age:"بحسب النضج والتقنية",eq:"حبل مقاومة أو مزلاج خفيف",sp:"20 م",how:"عدو قصير بحمل خفيف يحافظ على تقنية الجري.",dose:["3-5","1","2 د","خفيف"],err:"حمل ثقيل جداً",fix:"قلّل الحمل",prog:"حمل خفيف",easy:"بلا حمل",hard:"حمل أثقل بحذر",ref:["rumpf2016"],pat:"sprint"});
+E("assisted","عدو بمساعدة (Assisted Sprint)","Assisted Sprint",["spd"],{goal:"تعريض الجسم لسرعة أعلى",ab:"السرعة القصوى",mu:"الأوتار والألوية",lv:"متقدم فقط",age:"للبالغين أو ناضجين بدنياً",eq:"حبل مساعدة",sp:"40 م",how:"تحت إشراف مدرب مؤهل وسرعة مساعدة صغيرة جداً.",dose:["2-3","1","4-5 د","محدودة"],err:"مساعدة مفرطة",fix:"خفض المساعدة",prog:"مساعدة صغيرة",easy:"لا ينصح للمبتدئ",hard:"—",ref:["rumpf2016"],pat:"sprint",safe:"مخصص للمتقدمين وبإشراف خبير فقط، ويتوقف فوراً عند أي شد.",unfit:"للمبتدئين أو الناشئين غير الناضجين، ومع أي إصابة أوتار."});
+E("wallDrill","وضع الميل على الحائط","Wall Drill",["acc","crd"],{goal:"تعليم وضع التسارع وقوة الدفع",ab:"التسارع",mu:"الرجلان والجذع",lv:"مبتدئ",age:"لكل الأعمار",eq:"حائط",sp:"2 م",how:"ميل بزاوية مع الاستناد على الحائط ورفع ركبة بالتبديل مع الحفاظ على خط الجسم.",dose:["2-3","6-8 لكل رجل","45 ث","خفيف"],err:"ميل الورك",fix:"شد الجذع",prog:"ثابت ثم تبديل",easy:"ركبة واحدة",hard:"تبديل سريع",ref:["haugen2014"],pat:"sprint"});
+
+// ---- رشاقة ----
+E("cut45","قطع 45 درجة","45 Degree Cut",["agi"],{goal:"تعلم قطع بزاوية بسيطة",ab:"تغيير الاتجاه",mu:"الرجلان والجذع",lv:"مبتدئ إلى متوسط",age:"بحسب الإتقان",eq:"أقماع",sp:"10 م",how:"اجرِ نحو قمع ثم اضغط بقدم خارجية وانطلق بزاوية 45 درجة بوضع منخفض.",dose:["3-4","2-4 لكل جانب","60-90 ث","سرعة متدرجة"],err:"انهيار الركبة",fix:"سرعة أقل",prog:"سرعة منخفضة ثم أعلى",easy:"سرعة بطيئة",hard:"سرعة أعلى",ref:["sheppard2006","dossantos2019"],pat:"cut"});
+E("cut90","قطع 90 درجة","90 Degree Cut",["agi"],{goal:"قطع حاد",ab:"تغيير الاتجاه والكبح",mu:"الرجلان والجذع",lv:"متوسط",age:"بحسب الإتقان",eq:"أقماع",sp:"10 م",how:"اجرِ ثم اكبح وادفع بقدم خارجية للانتقال لاتجاه جديد بزاوية 90.",dose:["3-4","2-4 لكل جانب","60-90 ث","متدرجة"],err:"كبح متأخر",fix:"ابدأ بالسرعة البطيئة",prog:"متدرج",easy:"سرعة بطيئة",hard:"سرعة عالية",ref:["sheppard2006","dossantos2019"],pat:"cut"});
+E("turn180","دوران 180 درجة","180 Degree Turn",["agi"],{goal:"تحسين الكبح والدوران",ab:"الكبح",mu:"الرجلان والجذع",lv:"متوسط",age:"بحسب الإتقان",eq:"أقماع",sp:"10 م",how:"اجرِ 5 م، توقف بتحكم، لف وعد للانطلاق.",dose:["3-4","3-4","60-90 ث","متدرجة"],err:"خطوات كثيرة للتوقف",fix:"خطوات أخيرة أقصر",prog:"سرعة بطيئة ثم أعلى",easy:"من جري خفيف",hard:"من جري سريع",ref:["sheppard2006","dossantos2019"],pat:"cut"});
+E("mirror","تمرين المرآة","Mirror Drill",["agi"],{goal:"رشاقة تفاعلية",ab:"الرشاقة التفاعلية",mu:"الرجلان والجذع",lv:"مبتدئ إلى متوسط",age:"لكل الأعمار",eq:"أقماع",sp:"5 × 5 م",how:"لاعبان وجهاً لوجه، الأول يتحرك والثاني يتبعه جانبياً.",dose:["3-4","10-15 ث","45-60 ث","متوسطة"],err:"النظر للقدمين",fix:"النظر للجذع",prog:"مساحة صغيرة ثم كبيرة",easy:"اتجاه واحد",hard:"اتجاهات متعددة",ref:["sheppard2006"],pat:"agility"});
+E("reaction","تمرين رد الفعل","Reaction Drill",["agi","crd"],{goal:"استجابة لمثير",ab:"رد الفعل",mu:"الرجلان",lv:"مبتدئ",age:"لكل الأعمار",eq:"أقماع ملونة أو إشارة",sp:"5 × 5 م",how:"المدرب يشير لون قمع أو اتجاه واللاعب ينطلق إليه.",dose:["3-5","6-8","45 ث","متدرجة"],err:"توقع مسبق",fix:"إشارة عشوائية",prog:"إشارة بسيطة ثم معقدة",easy:"اتجاهان",hard:"أربعة اتجاهات",ref:["sheppard2006"],pat:"agility"});
+E("cone","تمرين مخروطات","Cone Drill",["agi"],{goal:"تغيير اتجاه مخطط",ab:"تغيير الاتجاه",mu:"الرجلان",lv:"مبتدئ",age:"لكل الأعمار",eq:"أقماع",sp:"10 م",how:"مسار أقماع محدد، اجتزه بسرعة متحكم فيها.",dose:["3-4","2-4","60 ث","متدرجة"],err:"سرعة قبل التحكم",fix:"تباطؤ",prog:"مسار بسيط ثم معقد",easy:"أقماع أقل",hard:"أقماع أكثر",ref:["sheppard2006"],pat:"agility"});
+E("ballAgi","رشاقة بالكرة","Ball-Based Agility",["agi","fb"],{goal:"ربط الرشاقة بالكرة",ab:"الرشاقة",mu:"الرجلان",lv:"متوسط",age:"بحسب المهارة",eq:"كرة وأقماع",sp:"10 م",how:"مسار أقماع مع كرة ثم مثير لإنهاء بتمريرة أو تسديدة.",dose:["3-4","2-3","60 ث","متدرجة"],err:"النظر للكرة فقط",fix:"رفع الرأس",prog:"بدون كرة ثم بالكرة",easy:"بدون كرة",hard:"مع خصم",ref:["sheppard2006"],pat:"agility"});
+E("decel","تمرين الكبح","Deceleration Drill",["agi","prv"],{goal:"تعليم الإيقاف بثبات",ab:"الكبح",mu:"الفخذان والورك",lv:"مبتدئ إلى متوسط",age:"بحسب الإتقان",eq:"أقماع",sp:"10 م",how:"اجرِ 5 م، ثم توقف في منطقة محددة بثبات 2 ثانية.",dose:["3-4","3-5","60 ث","سرعات متدرجة"],err:"خطوات كثيرة",fix:"سرعة أقل",prog:"من جري خفيف إلى سريع",easy:"مشي سريع",hard:"جري سريع",ref:["dossantos2019"],pat:"cut"});
+
+// ---- قدرة انفجارية وبليومتري ----
+E("landing","تعليم الهبوط","Landing Drill",["pow","prv"],{goal:"تعليم هبوط آمن",ab:"التحكم",mu:"الرجلان والجذع",lv:"مبتدئ",age:"لكل الأعمار بإشراف",eq:"صندوق منخفض",sp:"2 م",how:"قفزة قصيرة من ارتفاع منخفض ثم هبوط ثابت بثني الورك والركبة والكاحل مع التوقف 2 ثانية.",dose:["2-3","4-6","60 ث","منخفضة"],err:"انهيار الركبة",fix:"ارتفاع أقل",prog:"من مكان ثم من ارتفاع منخفض",easy:"قفزة صغيرة",hard:"أحادي",ref:["lloyd2014","grimm2014"],pat:"jump"});
+E("cmj","قفزة بحركة مضادة (CMJ)","Countermovement Jump",["pow"],{goal:"قدرة رجلين عمودية",ab:"القدرة",mu:"الفخذان والألوية والسمانة",lv:"مبتدئ إلى متقدم",age:"بحسب التحكم",eq:"أرض مستوية",sp:"2 م",how:"نزول سريع قصير ثم دفع للأعلى بأقصى قوة وهبوط بتحكم.",dose:["2-3","3-6","60-90 ث","أقصى جودة"],err:"هبوط ثقيل",fix:"ارتفاع أقل",prog:"من هبوط ثابت",easy:"قفزة صغيرة",hard:"بوزن إضافي خفيف",ref:["markovic2007"],pat:"jump"});
+E("broad","قفزة طويلة (Broad Jump)","Broad Jump",["pow"],{goal:"قدرة أفقية",ab:"القدرة",mu:"الرجلان",lv:"مبتدئ إلى متوسط",age:"بحسب التحكم",eq:"شريط قياس",sp:"4 م",how:"قفزة أمامية بأقصى مسافة وهبوط ثابت.",dose:["2-3","3-5","60-90 ث","أقصى"],err:"هبوط بلا تحكم",fix:"قفز أقصر",prog:"ثنائي ثم أحادي",easy:"مسافة قصيرة",hard:"أحادي",ref:["markovic2007"],pat:"jump"});
+E("boxjump","قفز على صندوق","Box Jump",["pow"],{goal:"قدرة رأسية مع تحكم الهبوط",ab:"القدرة",mu:"الرجلان",lv:"متوسط",age:"بإشراف",eq:"صندوق ثابت",sp:"2 م",how:"قفزة لصندوق ثابت بارتفاع مناسب وهبوط ثابت ثم نزول بالخطو.",dose:["3","3-5","60-90 ث","ارتفاع مناسب"],err:"قفز من الصندوق",fix:"النزول خطوة",prog:"ارتفاع منخفض ثم أعلى",easy:"ارتفاع منخفض",hard:"ارتفاع أعلى",ref:["ramirez2020"],pat:"jump",safe:DEF.safe+" استخدم صندوقاً مستقراً وانزل بالخطو ولا تقفز للأسفل."});
+E("hopbound","قفز متتابع (Hops)","Hops and Bounds",["pow"],{goal:"قوة تفاعلية",ab:"القوة التفاعلية",mu:"الرجلان والكاحل",lv:"متوسط إلى متقدم",age:"بعد إتقان الهبوط",eq:"أرض مناسبة",sp:"10-15 م",how:"قفزات متتابعة بملامسة قصيرة للأرض مع وضع جذع منتصب.",dose:["3","6-10 ملامسات","90 ث","تدريجية"],err:"ملامسة طويلة",fix:"قلل المسافة",prog:"ثنائي ثم أحادي",easy:"مسافة قصيرة",hard:"أحادي",ref:["ramirez2020","beato2018"],pat:"jump"});
+E("medball","رمي كرة طبية","Medicine Ball Throw",["pow"],{goal:"قدرة الجزء العلوي",ab:"القدرة",mu:"الصدر، الأكتاف، الجذع",lv:"مبتدئ إلى متوسط",age:"بوزن خفيف",eq:"كرة طبية خفيفة",sp:"3 م",how:"ادفع الكرة بقوة ولكن بتحكم في وضع ثابت.",dose:["3","4-6","60 ث","خفيف"],err:"استعمال وزن ثقيل",fix:"أخف",prog:"من الصدر ثم فوق الرأس",easy:"كرة أخف",hard:"رمي دوراني",ref:["haff2012"],pat:"push"});
+
+// ---- تحمل ----
+E("yoyo","جري متقطع (Interval Run)","Interval Running",["end"],{goal:"تحمل هوائي متقطع",ab:"التحمل",mu:"الجهاز الدوري",lv:"مبتدئ إلى متوسط",age:"بحسب الحالة",eq:"أقماع وساعة",sp:"20-40 م",how:"فترات جري بشدة محددة تتخللها راحة نشطة أو ساكنة.",dose:["حسب الخطة","—","—","RPE مناسب"],err:"شدة مفرطة",fix:"خفض الشدة",prog:"تدرج في المدة",easy:"مدة قصيرة",hard:"مدة أطول",ref:["buchheit2013","imp2005"],pat:"run"});
+E("hiit","HIIT بالجري","HIIT Running",["end"],{goal:"تحمل عالي الشدة",ab:"التحمل",mu:"الجهاز الدوري",lv:"متوسط",age:"بعد قاعدة هوائية",eq:"أقماع وساعة",sp:"30 م",how:"فترات جري سريعة تتخللها فترات راحة.",dose:["حسب الخطة","—","—","RPE عالٍ مضبوط"],err:"تكرار بدون قاعدة",fix:"قاعدة هوائية أولاً",prog:"فترات قصيرة",easy:"فترات أقصر",hard:"فترات أطول",ref:["buchheit2013"],pat:"run"});
+E("rsa","تكرار الانطلاقات (RSA)","Repeated Sprints",["end","spd"],{goal:"تكرار الانطلاقات",ab:"التحمل السريع",mu:"الرجلان",lv:"متوسط إلى متقدم",age:"بعد قاعدة",eq:"أقماع وساعة",sp:"30 م",how:"عدة انطلاقات قصيرة براحة قصيرة، نسجل أول وآخر زمن.",dose:["1-3","4-8","3-5 د بين السلاسل","أقصى"],err:"راحة غير مناسبة",fix:"خفض العدد",prog:"عدد قليل",easy:"عدد أقل",hard:"راحة أقصر",ref:["girard2011","bishop2011"],pat:"sprint"});
+E("ssg","لعبة مصغرة","Small-Sided Game",["end","fb"],{goal:"تحمل مع كرة",ab:"التحمل",mu:"الجهاز الدوري",lv:"كل المستويات",age:"لكل الأعمار",eq:"كرة وأقماع",sp:"حسب اللعبة",how:"لعبة بعدد قليل من اللاعبين ومساحة محددة وفترات.",dose:["3-5 فترات","2-4 د","1-2 د","حسب القواعد"],err:"مساحة غير مناسبة",fix:"عدل المساحة",prog:"تغيير المساحة",easy:"مساحة أكبر",hard:"مساحة أصغر",ref:["imp2005"],pat:"game"});
+
+// ---- توازن وثبات ----
+E("slbalance","توازن على قدم","Single Leg Balance",["bal"],{goal:"توازن ساكن",ab:"التوازن",mu:"الكاحل والورك",lv:"مبتدئ",age:"لكل الأعمار",eq:"بدون",sp:"1 م²",how:"قف على قدم واحدة بثبات مع عينين مفتوحتين ثم تدرج.",dose:["2-3","20-40 ث","30 ث","—"],err:"سقوط الورك",fix:"قدم قريبة",prog:"عينان مفتوحتان ثم مغمضتان",easy:"دعم",hard:"مع رمي كرة",ref:["steffen2013","plisky2006"],pat:"balance"});
+E("ybalance","تمرين Y Balance","Y Balance Reach",["bal"],{goal:"توازن ديناميكي",ab:"التوازن",mu:"الكاحل والورك والجذع",lv:"متوسط",age:"بحسب التحكم",eq:"شريط",sp:"2 م",how:"قف على قدم وأمدد الأخرى في ثلاثة اتجاهات مع الحفاظ على الاتزان.",dose:["2","3 لكل اتجاه","30 ث","—"],err:"لمس الأرض بالقدم",fix:"حرك أقل",prog:"مدى صغير ثم أكبر",easy:"اتجاه واحد",hard:"ثلاثة اتجاهات",ref:["plisky2006"],pat:"balance"});
+E("plank","بلانك","Plank",["stb"],{goal:"ثبات الجذع",ab:"الثبات",mu:"عضلات الجذع",lv:"مبتدئ",age:"لكل الأعمار",eq:"بدون",sp:"1 × 2 م",how:"استند على الساعدين والقدمين بجسم مستقيم مع شد البطن.",dose:["2-3","20-40 ث","30-45 ث","—"],err:"هبوط الورك",fix:"مدة أقصر",prog:"ثانية فثانية",easy:"على الركبتين",hard:"رفع رجل",ref:["turner2014"],pat:"core"});
+E("sideplank","بلانك جانبي","Side Plank",["stb"],{goal:"ثبات جانبي",ab:"الثبات",mu:"الجذع الجانبي والورك",lv:"مبتدئ إلى متوسط",age:"لكل الأعمار",eq:"بدون",sp:"1 × 2 م",how:"استند على ساعد وقدم بجسم مستقيم من الرأس للقدم.",dose:["2-3","15-30 ث لكل جانب","30 ث","—"],err:"سقوط الورك",fix:"ركبة مثنية",prog:"ركبة مثنية",easy:"ركبة",hard:"رفع رجل",ref:["turner2014"],pat:"core"});
+E("pallof","بالوف برس","Pallof Press",["stb","str"],{goal:"مقاومة الدوران",ab:"الثبات",mu:"الجذع",lv:"متوسط",age:"بإشراف",eq:"رباط مطاطي",sp:"1 م²",how:"أمسك الرباط على الصدر وادفع للأمام دون السماح للجذع بالدوران.",dose:["2-3","8-12 لكل جانب","60 ث","خفيفة"],err:"دوران الجذع",fix:"مقاومة أخف",prog:"قصير ثم طويل",easy:"مقاومة خفيفة",hard:"مقاومة أكبر",ref:["turner2014"],pat:"core"});
+E("deadbug","ديد بج","Dead Bug",["stb","crd"],{goal:"ثبات الجذع مع حركة الأطراف",ab:"الثبات",mu:"الجذع",lv:"مبتدئ",age:"لكل الأعمار",eq:"أرض",sp:"1 × 2 م",how:"استلق على الظهر وحرك ذراعاً ورجلاً معاكستين ببطء مع ثبات أسفل الظهر.",dose:["2-3","6-10","45 ث","—"],err:"تقوس الظهر",fix:"مدى أصغر",prog:"ذراعان فقط",easy:"رجل فقط",hard:"ذراع ورجل",ref:["turner2014"],pat:"core"});
+
+// ---- مرونة ----
+E("worldgreat","أعظم تمدد في العالم","World's Greatest Stretch",["mob"],{goal:"حركية الورك والعمود الصدري",ab:"الحركية",mu:"الورك، العمود الصدري",lv:"مبتدئ",age:"لكل الأعمار",eq:"بدون",sp:"2 م",how:"خطوة طعن مع دوران الجذع ورفع اليد ثم تبديل.",dose:["1-2","4-6 لكل جانب","—","خفيفة"],err:"سرعة",fix:"بطء",prog:"مدى صغير",easy:"مدى أصغر",hard:"مدى أكبر",ref:["turner2014"],pat:"mob"});
+E("hip90","حركية الورك 90/90","90/90 Hip Mobility",["mob"],{goal:"مدى حركة الورك",ab:"الحركية",mu:"الورك",lv:"مبتدئ",age:"لكل الأعمار",eq:"بدون",sp:"1 م²",how:"جلوس مع ثني الركبتين 90 درجة وتحويل الركبتين من جانب لآخر.",dose:["1-2","6-8 لكل جانب","—","خفيفة"],err:"سرعة",fix:"بطء",prog:"مدى صغير",easy:"مدى أصغر",hard:"مدى أكبر",ref:["turner2014"],pat:"mob"});
+E("ankleMob","حركية الكاحل","Ankle Mobility",["mob","prv"],{goal:"زيادة ثني الكاحل",ab:"الحركية",mu:"الكاحل",lv:"مبتدئ",age:"لكل الأعمار",eq:"حائط",sp:"1 م",how:"قدم أمام الحائط وادفع الركبة للأمام دون رفع الكعب.",dose:["2","8-10","—","خفيفة"],err:"رفع الكعب",fix:"مسافة أقصر",prog:"مسافة قريبة ثم أبعد",easy:"قريبة",hard:"أبعد",ref:["turner2014"],pat:"mob"});
+
+// ---- وقاية ----
+E("copenhagen","كوبنهاجن","Copenhagen Adduction",["prv","stb"],{goal:"تقوية عضلات الأربية",ab:"الوقاية",mu:"المقربات",lv:"متوسط",age:"بإشراف",eq:"مقعد",sp:"1 × 2 م",how:"بلانك جانبي مع رجل علوية على مقعد وارفع الرجل السفلية.",dose:["2","6-10 لكل جانب","60 ث","خفيفة"],err:"مدى زائد",fix:"نسخة أسهل (ركبة)",prog:"ركبة ثم قدم",easy:"ركبة",hard:"قدم",ref:["steffen2013"],pat:"core",unfit:"ألم أربية حاد."});
+E("singleLegLand","هبوط أحادي مع ثبات","Single Leg Landing Hold",["prv","bal"],{goal:"ثبات الهبوط على قدم",ab:"الوقاية",mu:"الرجلان والجذع",lv:"متوسط",age:"بعد إتقان الهبوط",eq:"أرض",sp:"2 م",how:"قفزة قصيرة وهبوط على رجل واحدة مع التوقف 2 ثانية.",dose:["2-3","3-5 لكل رجل","60 ث","منخفضة"],err:"انهيار الركبة",fix:"ارتفاع أقل",prog:"قفزة صغيرة",easy:"قفزة صغيرة",hard:"ارتفاع أعلى",ref:["grimm2014","soligard2008"],pat:"jump"});
+E("bridgeWalk","جسر بخطوات","Bridge March",["prv","stb"],{goal:"تقوية الألوية والأوتار الخلفية",ab:"الوقاية",mu:"الألوية والأوتار",lv:"مبتدئ",age:"لكل الأعمار",eq:"أرض",sp:"1 × 2 م",how:"جسر وثني ركبة وبدل الرجلين.",dose:["2-3","8-12","45 ث","—"],err:"تقوس الظهر",fix:"مدى أصغر",prog:"جسر ثابت",easy:"جسر ثابت",hard:"رجل واحدة",ref:["turner2014"],pat:"hinge"});
+
+// ---- خاصة بكرة القدم ----
+E("shuttleBall","انطلاقات مع الكرة","Sprint with Ball",["fb","spd"],{goal:"سرعة مع الكرة",ab:"السرعة",mu:"الرجلان",lv:"متوسط",age:"بحسب المهارة",eq:"كرة وأقماع",sp:"20 م",how:"استلام كرة وانطلاقة 10 م ثم تمريرة.",dose:["3-5","2-4","90 ث","أقصى"],err:"إهمال الكرة",fix:"ركز على الكرة",prog:"بدون كرة ثم بالكرة",easy:"كرة ثابتة",hard:"كرة متحركة",ref:["turner2014"],pat:"sprint"});
+E("jumpHeader","قفز لضربة رأس","Jump Header Practice",["fb","pow"],{goal:"قفز مع كرة هوائية",ab:"القدرة",mu:"الرجلان والجذع",lv:"متوسط",age:"بحسب الإتقان",eq:"كرة",sp:"3 م",how:"قفزة عمودية مع استلام الكرة وهبوط ثابت.",dose:["3","3-5","60 ث","متدرجة"],err:"هبوط على قدم واحدة بلا تحكم",fix:"ارتفاع أقل",prog:"بدون كرة ثم بكرة",easy:"بلا كرة",hard:"مع خصم",ref:["turner2014"],pat:"jump"});
+E("defShuffle","حركة دفاعية جانبية","Defensive Shuffle",["fb","agi"],{goal:"حركة دفاعية",ab:"الرشاقة",mu:"الفخذان والورك",lv:"مبتدئ",age:"لكل الأعمار",eq:"أقماع",sp:"5 م",how:"خطوات جانبية سريعة مع وضع منخفض وقاعدة مناسبة.",dose:["3-4","10 ث","45 ث","متوسطة"],err:"تقاطع القدمين",fix:"مدى صغير",prog:"قصير ثم طويل",easy:"مدى قصير",hard:"مع كرة",ref:["sheppard2006"],pat:"agility"});
+E("ladderFoot","سلم رشاقة (Ladder)","Agility Ladder",["crd","fb"],{goal:"توافق وسرعة القدم",ab:"التوافق",mu:"الرجلان",lv:"مبتدئ",age:"لكل الأعمار",eq:"سلم أرضي",sp:"5 م",how:"أنماط خطوات داخل السلم بتحكم.",dose:["3","2-4","30-45 ث","خفيفة"],err:"النظر للقدمين دوماً",fix:"رفع الرأس",prog:"نمط بسيط ثم معقد",easy:"نمط بسيط",hard:"مع كرة",ref:["sheppard2006"],pat:"agility"});
+E("passRun","تمريرة وجري","Pass and Go",["fb","end"],{goal:"تحمل متقطع مع مهارة",ab:"التحمل",mu:"الجهاز الدوري",lv:"مبتدئ",age:"لكل الأعمار",eq:"كرة وأقماع",sp:"20 م",how:"تمرير وجري إلى مكان جديد بدوران.",dose:["3-5","2-3 د","1-2 د","متوسطة"],err:"جري بلا قرار",fix:"تعليمات",prog:"بسيط",easy:"بدون ضغط",hard:"مع ضغط",ref:["imp2005"],pat:"game"});
+
+// ربط بالأنماط الحركية للرسوم
+window.PATS = {squat:"قرفصاء",hinge:"مفصلة",lunge:"طعن",push:"دفع",pull:"سحب",carry:"حمل",core:"جذع",jump:"قفز",sprint:"عدو",cut:"قطع",agility:"رشاقة",run:"جري",game:"لعبة",balance:"توازن",mob:"حركية",calf:"سمانة",nordic:"نوردك"};
+})();
+</script><script>window.TRACKS = {
+ L1:["المستوى 1: مبادئ التدريب","Level 1"],L2:["المستوى 2: فسيولوجيا التدريب","Level 2"],L3:["المستوى 3: الميكانيكا الحيوية","Level 3"],L4:["المستوى 4: علم الحركة","Level 4"],
+ BM:["مختبر القدرات البدنية","Biomotor Lab"],ST:["مختبر القوة","Strength Lab"],SP:["مركز تطوير السرعة","Speed Center"],PL:["مختبر البليومتري","Plyometrics Lab"],
+ AG:["مختبر الرشاقة وتغيير الاتجاه","Agility Lab"],EN:["مختبر التحمل","Endurance Lab"],YT:["إعداد الناشئين","Youth"],TS:["مركز الاختبارات","Testing"],PR:["التخطيط وإدارة الأحمال","Periodization"],IN:["الوقاية والأداء","Prevention"]
+};
+// متطلبات المراكز: وصفية عامة، بلا أرقام ثابتة
+window.POS = [
+ ["gk","حارس المرمى","Goalkeeper","قفزات ومدّ جانبي سريع، قدرة انفجارية قصيرة، رشاقة وتفاعل، تحمل تكراري للحركات القصيرة."],
+ ["cb","قلب الدفاع","Centre Back","قوة في الالتحام والقفز، تسارع قصير وكبح، سرعة في الارتداد للخلف، أحمال أقل نسبياً في الجري عالي السرعة المتكرر."],
+ ["fb","الظهير","Full Back","تحمل متقطع مرتفع وجري بسرعات عالية متكرر، تسارع وتغيير اتجاه، دعم هجومي ودفاعي."],
+ ["cm","لاعب الوسط","Midfielder","تحمل متقطع عالٍ وقدرة على تكرار الجهد، تغيير اتجاه متكرر، التحامات متوسطة."],
+ ["w","الجناح","Winger","تسارع وسرعة قصوى، انطلاقات متكررة، تغيير اتجاه بالكرة، قدرة على تكرار الانطلاقات."],
+ ["st","المهاجم","Striker","تسارع قصير وقفز والتحام، سرعة رد فعل، انطلاقات قصيرة متكررة براحة متفاوتة."]
+];
+window.POSCOLS = ["السرعة","القوة","التحمل","التسارع","تغيير الاتجاه","القفز","الالتحامات","الأداء المتكرر"];
+window.POSNOTE = "هذه أوصاف عامة مبنية على مراجعات (Stølen 2005، Turner 2014، Haugen 2014)، ومتطلبات المراكز تختلف حسب أسلوب اللعب ومستوى المنافسة. لا توجد هنا تصنيفات رقمية ثابتة.";
+window.YOUTH = [
+ ["3-5","3–5 سنوات","اللعب الحر، الجري والقفز والتسلق والتوازن بشكل ممتع. لا برامج بدنية رسمية؛ ألعاب قصيرة متنوعة.","تعلم الحركة الأساسية بالألعاب: مطاردة، تقليد حيوانات، قفز بين حلقات، دحرجة.","تقييم بالملاحظة فقط: هل يجري ويقفز ويتوازن بثقة؟"],
+ ["6-9","6–9 سنوات","بناء المهارات الحركية الأساسية: توافق، توازن، قفز بتحكم، سرعة قصيرة بالألعاب.","ألعاب سباق قصيرة، قفز بتحكم، تمارين بوزن الجسم بشكل ممتع، تغيير اتجاه بسيط.","ملاحظة جودة الحركة، واختبارات لعبية بسيطة بدون ضغط."],
+ ["10-12","10–12 سنة","تعلم تقنية الجري والهبوط، قوة بوزن الجسم، رشاقة بالكرة، تحمل بالألعاب. نراقب بداية النمو السريع.","تمارين وزن الجسم بتقنية، تعليم الهبوط، سرعة قصيرة، ألعاب مصغرة.","قياس الطول والوزن دورياً وملاحظة التقنية، واختبارات سهلة مقارنة اللاعب بنفسه."],
+ ["13-15","13–15 سنة","مرحلة نمو سريع عند كثيرين: نراعي النضج، التوافق المؤقت، تحميل تدريجي، تقوية الجذع والأوتار.","قوة بإشراف بحمل متدرج، قفز متدرج، سرعة وتسارع، تحمل متقطع.","اختبارات قوة وقفز وسرعة مع مقارنة ذاتية وملاحظة النمو."],
+ ["16-18","16–18 سنة","انتقال إلى برامج أكثر تخصصاً بحسب النضج والخبرة. لا نطبق برامج البالغين تلقائياً.","قوة متدرجة وبليومتري وسرعة وتحمل محدد، تخطيط أسبوعي حول المباريات.","اختبارات أوسع ومتابعة الأحمال والاستشفاء."]
+];
+window.YOUTH_COLS = ["أهداف النمو الحركي","الألعاب والتمارين","التقييم"];
+// الاختبارات: بدون معايير عمرية جاهزة
+window.TESTS = [
+ {id:"s5",g:"السرعة",n:"عدو 5 م",en:"5m Sprint",u:"s",dir:"low",aim:"تقييم التسارع القصير",eq:"ساعة توقيت أو خلايا ضوئية، أقماع",steps:"ضع خطي بداية ونهاية على 5 م. اللاعب يبدأ من وضع ثابت بقدم أمامية خلف خط البداية. سجل الزمن لأقرب 0.01 ث.",rec:"أفضل محاولة من 2-3 محاولات براحة كافية.",std:"نفس الأرضية والحذاء وطريقة البداية ونفس القائم بالتوقيت.",err:"بداية مبكرة، اختلاف طريقة التوقيت اليدوي، مسافة غير دقيقة.",ref:["haugen2014","rumpf2016"]},
+ {id:"s10",g:"السرعة",n:"عدو 10 م",en:"10m Sprint",u:"s",dir:"low",aim:"تسارع",eq:"ساعة أو خلايا ضوئية",steps:"نفس بروتوكول 5 م لمسافة 10 م.",rec:"أفضل محاولة.",std:"نفس الظروف.",err:"توقيت يدوي غير دقيق.",ref:["haugen2014"]},
+ {id:"s20",g:"السرعة",n:"عدو 20 م",en:"20m Sprint",u:"s",dir:"low",aim:"تسارع وسرعة",eq:"ساعة أو خلايا",steps:"نفس البروتوكول لمسافة 20 م.",rec:"أفضل محاولة.",std:"نفس الظروف.",err:"إحماء غير كافٍ.",ref:["haugen2014"]},
+ {id:"s30",g:"السرعة",n:"عدو 30 م",en:"30m Sprint",u:"s",dir:"low",aim:"سرعة قصوى",eq:"ساعة أو خلايا",steps:"نفس البروتوكول لمسافة 30 م مع إحماء كامل.",rec:"أفضل محاولة.",std:"نفس الظروف.",err:"شد أوتار عند عدم الإحماء.",ref:["haugen2014"]},
+ {id:"t505",g:"الرشاقة",n:"اختبار 505",en:"505 Test",u:"s",dir:"low",aim:"تغيير الاتجاه 180 درجة",eq:"ساعة، أقماع",steps:"اجرِ 10 م تجاه خط، ثم 5 م بعده وعد، سجل زمن الـ 5+5. يُجرى لكل رجل.",rec:"زمن كل جانب والفرق بينهما.",std:"نفس المسافات والأرضية.",err:"تجاوز الخط، اختلاف المسافة.",ref:["sheppard2006","dossantos2019"]},
+ {id:"ttest",g:"الرشاقة",n:"T-Test",en:"T-Test",u:"s",dir:"low",aim:"رشاقة متعددة الاتجاهات",eq:"4 أقماع، ساعة",steps:"أقماع على شكل T. جري أمامي ثم جانبي ثم رجوع، حسب البروتوكول المعتمد لديك.",rec:"أفضل محاولة.",std:"قياس المسافات الدقيق.",err:"تقاطع القدمين، لمس القمع.",ref:["sheppard2006"]},
+ {id:"illinois",g:"الرشاقة",n:"اختبار إلينوي",en:"Illinois Agility Test",u:"s",dir:"low",aim:"رشاقة مخططة",eq:"8 أقماع، ساعة",steps:"مسار مخطط حسب البروتوكول المعتمد. (تحتاج مراجعة: لا مصدر محكم مضمن في التطبيق لهذا الاختبار).",rec:"أفضل محاولة.",std:"نفس المسار.",err:"قياسات المسار.",ref:[],review:true},
+ {id:"cmj",g:"القدرة",n:"قفزة CMJ",en:"Countermovement Jump",u:"cm",dir:"high",aim:"قدرة الرجلين العمودية",eq:"جهاز قفز أو تطبيق، أو شريط",steps:"اللاعب بيدين على الوسط ينزل ويقفز لأقصى ارتفاع ويهبط بثبات. سجل الارتفاع (cm).",rec:"أفضل 2-3 محاولات.",std:"اليدان على الوسط، نفس الحذاء، نفس طريقة القياس.",err:"ثني الركبتين في الهواء.",ref:["markovic2007"]},
+ {id:"sj",g:"القدرة",n:"قفزة SJ",en:"Squat Jump",u:"cm",dir:"high",aim:"قدرة بدون حركة مضادة",eq:"نفس CMJ",steps:"ثبات 2 ث في وضع القرفصاء ثم قفزة بدون نزول مسبق.",rec:"أفضل محاولة.",std:"ثبات بدون حركة مضادة.",err:"حركة مضادة مخفية.",ref:["markovic2007"]},
+ {id:"broad",g:"القدرة",n:"القفز الطويل",en:"Broad Jump",u:"cm",dir:"high",aim:"قدرة أفقية",eq:"شريط قياس",steps:"قفزة أمامية من وقوف وقياس المسافة من خط البداية إلى أقرب نقطة هبوط.",rec:"أفضل محاولة.",std:"قياس من الكعب الخلفي.",err:"سقوط للخلف.",ref:["markovic2007"]},
+ {id:"vj",g:"القدرة",n:"القفز العمودي",en:"Vertical Jump",u:"cm",dir:"high",aim:"قدرة عمودية",eq:"حائط وطباشير أو جهاز",steps:"قياس الوصول ثم قفزة وقياس أعلى لمسة.",rec:"أفضل محاولة.",std:"نفس الطريقة.",err:"خطأ الوصول.",ref:["markovic2007"]},
+ {id:"yoyo",g:"التحمل",n:"Yo-Yo IR1",en:"Yo-Yo Intermittent Recovery",u:"m",dir:"high",aim:"تحمل متقطع",eq:"أقماع، صوت الاختبار الرسمي",steps:"جري 2×20 م بإشارات صوتية متصاعدة مع راحة نشطة 10 ث. توقف عند فشل متتالٍ. سجل المسافة الكلية.",rec:"المسافة بالمتر.",std:"نفس الصوت والأرضية.",err:"صوت غير رسمي.",ref:["bangsbo2008"]},
+ {id:"beep",g:"التحمل",n:"Beep Test (20 m Shuttle)",en:"Multistage Shuttle Run",u:"level",dir:"high",aim:"قدرة هوائية",eq:"صوت الاختبار، أقماع",steps:"جري ذهاباً وإياباً على 20 م مع إشارات متسارعة. سجل المستوى والتكرار.",rec:"المستوى (مثل 9.5).",std:"نفس الصوت والأرضية.",err:"خطأ العد.",ref:["leger1988"]},
+ {id:"cooper",g:"التحمل",n:"اختبار كوبر",en:"Cooper 12-min Run",u:"m",dir:"high",aim:"قدرة هوائية",eq:"مضمار أو مسافة معلمة",steps:"جري أقصى مسافة في 12 دقيقة مع توزيع الجهد. سجل المسافة. مناسب عند ملاءمته للاعب.",rec:"المسافة بالمتر.",std:"نفس المضمار.",err:"بداية سريعة جداً.",ref:[],review:true},
+ {id:"grip",g:"القوة",n:"قوة القبضة",en:"Grip Strength",u:"kg",dir:"high",aim:"قوة عامة للقبضة",eq:"Dynamometer",steps:"قياس بوضعية موحدة للذراع وعدة محاولات.",rec:"أفضل محاولة لكل يد.",std:"نفس الوضعية.",err:"تغير الوضعية.",ref:[],review:true},
+ {id:"iso",g:"القوة",n:"قوة ثابتة",en:"Isometric Strength Test",u:"kg",dir:"high",aim:"قوة ثابتة",eq:"جهاز قياس قوة",steps:"حسب بروتوكول الجهاز والوضعية المعتمدة.",rec:"أفضل محاولة.",std:"نفس الوضعية.",err:"تغير زاوية المفصل.",ref:[],review:true},
+ {id:"submax",g:"القوة",n:"اختبار تحت أقصى",en:"Submaximal Strength Test",u:"kg",dir:"high",aim:"تقدير القوة بأمان",eq:"أوزان",steps:"أداء تكرارات بحمل تحت أقصى بإشراف مؤهل. لا تقدير لـ 1RM هنا.",rec:"الوزن والتكرارات.",std:"نفس التمرين والإيقاع.",err:"تقنية ضعيفة.",ref:["faig2009"],review:true},
+ {id:"slb",g:"التوازن",n:"توازن على قدم",en:"Single Leg Balance",u:"s",dir:"high",aim:"توازن ساكن",eq:"ساعة",steps:"الوقوف على قدم واحدة بعينين مفتوحتين وتسجيل الزمن حتى فقدان الثبات.",rec:"زمن كل رجل.",std:"نفس الأرضية.",err:"عدم تحديد معيار الفقد.",ref:[],review:true},
+ {id:"yb",g:"التوازن",n:"Y Balance",en:"Y Balance Test",u:"cm",dir:"high",aim:"توازن ديناميكي",eq:"جهاز Y أو شريط",steps:"وقوف على قدم ومد الأخرى في ثلاثة اتجاهات وقياس المسافة.",rec:"أبعد مسافة لكل اتجاه.",std:"نفس البروتوكول.",err:"لمس الأرض.",ref:["plisky2006"]}
+];
+window.VID = [
+ ["nhoikoUEI8U","Starting Strength","Learning to Squat","القوة","مبتدئ"],
+ ["LmkXGA8_bkk","The Strength Co.","The Right Way to Squat: Coach's Step-by-Step Breakdown","القوة","مبتدئ"],
+ ["5bJEigM5iVg","Squat University","FIX Your RDL Form! (Ultimate Romanian Deadlift Tutorial)","القوة","متوسط"],
+ ["xDmFkJxPzeM","Jeff Nippard","How To Build Great Glutes with Perfect Hip Thrust Technique","القوة","مبتدئ"],
+ ["alnu4OwjB1E","The Musculoskeletal Clinic","Nordic drops | The MSK Physio","الوقاية","متوسط"],
+ ["2Jx3V9bWP-s","How To Run Faster - By Performance Lab","Sprint Mechanics Coaching Live With Coach Morey","السرعة","متوسط"],
+ ["JyFqGo6_jDI","Vernon Griffith II","Exploring Acceleration and Change of Direction with Michael Drach","السرعة","متقدم"],
+ ["xeR4RprByc4","The Movement System","A Coaches Guide to Plyometric Training","البليومتري","متوسط"],
+ ["Q-zGIZJOmic","Razor's Edge Performance","Training Plyometrics Part 1, Landing Mechanics","البليومتري","مبتدئ"],
+ ["J-bNaQli_1U","Sportsmith","Improving change of direction ability, deceleration drills and coaching transitional movements","الرشاقة","متقدم"],
+ ["3GTczG3CCrw","The Physical Performance Hub","The Ultimate Change of Direction Drill: From Beginner to Pro","الرشاقة","متوسط"],
+ ["KVCI8HOOSGE","Soccer Wizdom - Pierce Hugh Campbell","Soccer Player Training - 7 Minute HIIT (Intermediate)","التحمل","متوسط"],
+ ["GaRvQf229AA","wod-science","Why Football's FASTEST Players Have High VO2max","التحمل","متوسط"],
+ ["2fwomr0mWlc","Park Pediatrics","When Can Kids Start Lifting Weights? Pediatrician Explains Safe Strength Training","الناشئون","مبتدئ"],
+ ["uds2GhjON2o","Football Canada","Long-Term Athlete Development","الناشئون","مبتدئ"],
+ ["St37NwTocc0","Coach Tony Holler","How to Develop Athletic Kids: Speed Training, Movement Skills & Multi-Sport Athletes","الناشئون","مبتدئ"],
+ ["CSZKowV145o","Sport Rehab Guide","Countermovement Jump Test Protocol","الاختبارات","متوسط"],
+ ["XOkNXwFq_k8","MAT","How to perform the Y Balance Test (YBT) using the MAT","الاختبارات","متوسط"],
+ ["-qbXjsPxCo4","Chris Kruger","T-Test Agility","الاختبارات","مبتدئ"],
+ ["9E0faOGaOnU","Juman Ali","Yo-Yo Intermittent Recovery Test to find Aerobic Capacity","الاختبارات","متوسط"],
+ ["q_0fKHYFV6I","Human Kinetics","Explaining Periodization and why it is valuable","التخطيط","متوسط"],
+ ["z53YuD3VrlU","NSCA","Periodization and Programming for Strength Power Sports, with Mike Stone and Meg Stone","التخطيط","متقدم"],
+ ["EcKgszFkomk","Sebastian Oreb","Periodization - Explained Simply","التخطيط","مبتدئ"],
+ ["RSJIp7e7fyY","FIFA","The 11+ Warm-up: Part 1","الوقاية","مبتدئ"]
+];
+window.VIDNOTE = "الفيديوهات روابط يوتيوب حقيقية تم التحقق من وجودها واسم القناة والعنوان عبر خدمة oEmbed الرسمية. المستوى المكتوب تقدير داخلي ويحتاج مراجعة، ومحتوى الفيديو لم يُراجَع علمياً بالكامل. تُفتح خارج التطبيق.";
+window.EXTRA_LINKS = [
+ ["دليل تنفيذ FIFA 11+ (F-MARC)","https://www.f-marc.com/files/downloads/implementation/implementation_e.pdf"],
+ ["الموقع الرسمي F-MARC","https://www.f-marc.com/"],
+ ["NSCA: Youth Training and Long-Term Athletic Development (بيان موقف)","https://www.nsca.com/about-us/position-statements/youth-training-and-long-term-athletic-development"]
+];
+</script><script>(function(){
+"use strict";
+const $=(s,r)=> (r||document).querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const REF={}; (window.REFS||[]).forEach(r=>REF[r.id]=r);
+const LSB={}; LS.forEach(l=>LSB[l.id]=l);
+const EXB={}; EX.forEach(e=>EXB[e.id]=e);
+// ===== قاعدة البيانات المحلية =====
+const TABLES=["Users","Athletes","Teams","AgeGroups","PhysicalPrograms","TrainingSessions","Exercises","ExerciseCategories","TrainingPlans","PeriodizationPlans","TrainingLoads","PhysicalTests","TestResults","PerformanceProfiles","Attendance","Videos","Courses","Lessons","References","ProgressRecords"];
+let DB; try{DB=JSON.parse(localStorage.getItem("scpro_db")||"{}")}catch(e){DB={}}
+TABLES.forEach(t=>{if(!Array.isArray(DB[t]))DB[t]=[]});
+if(!DB.Settings)DB.Settings={pin:null,privacy:false};
+if(!DB.Users.length)DB.Users.push({id:"u1",name:"المدرب",role:"coach"});
+if(!DB.Teams.length)DB.Teams.push({id:"t1",name:"فريقي"});
+const save=()=>localStorage.setItem("scpro_db",JSON.stringify(DB));
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const today=()=>new Date().toISOString().slice(0,10);
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return String(h)}
+function pname(a){if(!DB.Settings.privacy)return a.name;return a.name.split(" ").map(x=>x[0]||"").join(".")+"."}
+function refsHtml(ids){ids=ids||[];if(!ids.length)return '<div class="note warn">لا مرجع محكم مضمن لهذا العنصر: تحتاج مراجعة.</div>';
+ return '<ul class="refs">'+ids.map(i=>{const r=REF[i];return r?`<li><a href="${esc(r.url)}">${esc(r.authors)} (${r.year}). ${esc(r.title)}. <i>${esc(r.journal)}</i>.</a><br><small>${esc(r.type)} · ${esc(r.limits)}</small></li>`:""}).join("")+"</ul>"}
+function lineChart(pts,unit){ // pts [{x:label,y:number}]
+ if(pts.length<1)return '<div class="note">لا بيانات كافية للرسم.</div>';
+ const W=320,H=140,p=26,ys=pts.map(a=>a.y),mn=Math.min(...ys),mx=Math.max(...ys),rg=(mx-mn)||1;
+ const X=i=>p+(pts.length==1?(W-2*p)/2:i*(W-2*p)/(pts.length-1)),Y=v=>H-p-((v-mn)/rg)*(H-2*p);
+ let d=pts.map((a,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(a.y).toFixed(1)).join(" ");
+ return `<svg viewBox="0 0 ${W} ${H}" class="chart" dir="ltr"><path d="${d}" fill="none" stroke="#F59E0B" stroke-width="2.5"/>`+pts.map((a,i)=>`<circle cx="${X(i)}" cy="${Y(a.y)}" r="4" fill="#FB923C"/><text x="${X(i)}" y="${Y(a.y)-8}" font-size="10" fill="#e5e9f5" text-anchor="middle">${a.y}</text><text x="${X(i)}" y="${H-6}" font-size="8" fill="#8b95b3" text-anchor="middle">${esc(a.x.slice(5))}</text>`).join("")+`<text x="4" y="12" font-size="9" fill="#8b95b3">${esc(unit||"")}</text></svg>`}
+function barChart(items){const mx=Math.max(1,...items.map(i=>i.v));return '<div class="bars">'+items.map(i=>`<div class="bar"><div class="fill" style="height:${Math.round(i.v/mx*100)}%"></div><b>${Math.round(i.v)}</b><small>${esc(i.l)}</small></div>`).join("")+"</div>"}
+// ===== الواجهة =====
+const view=$("#view"),nav=$("#nav");
+const NAV=[["#/","الرئيسية","⌂"],["#/academy","الأكاديمية","▤"],["#/exercises","التمارين","◈"],["#/tools","الأدوات","⚙"],["#/more","المزيد","☰"]];
+function shell(title,body,back){return `<header class="top">${back?`<a class="back" href="${back}">›</a>`:""}<h1>${esc(title)}</h1></header><main>${body}</main>`}
+function draw(t,b,back){view.innerHTML=shell(t,b,back);window.scrollTo(0,0);const hh=location.hash||"#/";nav.innerHTML=NAV.map(n=>`<a href="${n[0]}" class="${(n[0]=="#/"?hh=="#/":hh.startsWith(n[0]))?"on":""}"><span>${n[2]}</span>${n[1]}</a>`).join("")}
+const card=(href,t,s,ic)=>`<a class="card" href="${href}"><div class="ic">${ic||"◆"}</div><div><b>${esc(t)}</b><small>${esc(s||"")}</small></div></a>`;
+const progress=()=>{const p={};DB.ProgressRecords.forEach(r=>{if(r.kind=="lesson")p[r.id]=r});return p};
+
+const R={};
+R["/"]=()=>{
+ const pl=DB.Athletes.length,lessons=progress(),done=Object.keys(lessons).length;
+ const lastT=DB.TestResults.slice(-3).reverse(),lastL=DB.TrainingLoads.slice(-3).reverse();
+ const wk=weekStats(null);
+ draw("S&C PRO",`<div class="hero"><small>BUILD STRENGTH. DEVELOP SPEED. MAXIMIZE PERFORMANCE.</small><b>مركز قيادة الأداء البدني</b></div>
+ <div class="kpis"><div><b>${pl}</b>لاعبون</div><div><b>${DB.PhysicalPrograms.length}</b>برامج محفوظة</div><div><b>${DB.TrainingSessions.length}</b>حصص محفوظة</div><div><b>${done}/${LS.length}</b>دروس مكتملة</div></div>
+ <div class="quick"><a href="#/program">+ برنامج</a><a href="#/test-log">+ اختبار</a><a href="#/player-new">+ لاعب</a><a href="#/session">+ حصة</a></div>
+ <h3>الأحمال التدريبية (آخر أسبوع مسجل)</h3>${wk?`<div class="note">الحمل الأسبوعي: <b>${wk.load}</b> AU · الرتابة ${wk.mono} · الجهد ${wk.strain}</div>`:'<div class="note">لا أحمال مسجلة بعد. <a href="#/loads">سجّل حصة</a></div>'}
+ <h3>آخر الاختبارات</h3>${lastT.length?lastT.map(r=>{const t=TESTS.find(x=>x.id==r.test),a=DB.Athletes.find(x=>x.id==r.athlete);return `<div class="row"><span>${esc(a?pname(a):"—")} · ${esc(t?t.n:"")}</span><b>${r.value} ${t?t.u:""}</b><small>${r.date}</small></div>`}).join(""):'<div class="note">لا اختبارات بعد.</div>'}
+ <h3>آخر الدروس</h3>${LS.filter(l=>lessons[l.id]).slice(-3).map(l=>`<a class="row" href="#/lesson/${l.id}"><span>${esc(l.ar)}</span></a>`).join("")||'<div class="note">لم تكمل أي درس بعد. <a href="#/academy">ابدأ الأكاديمية</a></div>'}
+ <h3>أقسام التطبيق</h3><div class="grid">${card("#/academy","الأكاديمية","4 مستويات",'▤')}${card("#/biomotor","القدرات البدنية","7 قدرات",'⚡')}${card("#/football","كرة القدم","المراكز",'⚽')}${card("#/exercises","مكتبة التمارين",EX.length+" تمرين",'◈')}${card("#/lab/ST","مختبر القوة","",'▣')}${card("#/lab/SP","السرعة","",'➤')}${card("#/lab/PL","البليومتري","",'⤒')}${card("#/lab/AG","الرشاقة","",'↯')}${card("#/lab/EN","التحمل","",'∞')}${card("#/youth","الناشئون","5 فئات",'☺')}${card("#/tests","الاختبارات",TESTS.length+" اختبار",'⏱')}${card("#/loads","الأحمال","sRPE",'▥')}</div>
+ <div class="note warn">الصفحة تعرض بيانات حقيقية فقط: ما سجلته أنت. لا توجد أرقام تجريبية.</div>`)};
+
+// الأكاديمية
+R["/academy"]=()=>{const p=progress();draw("الأكاديمية",["L1","L2","L3","L4"].map(k=>{const ls=LS.filter(l=>l.t==k),d=ls.filter(l=>p[l.id]).length;return `<h3>${TRACKS[k][0]} <small>${d}/${ls.length}</small></h3>`+ls.map(l=>`<a class="row" href="#/lesson/${l.id}"><span>${p[l.id]?"✓ ":""}${esc(l.ar)}<small>${esc(l.en)}</small></span></a>`).join("")}).join("")+'<div class="note">كل درس يحتوي: شرح، مصطلحات بالإنجليزية والعربية والنطق، مثال رياضي، تطبيق عملي، أسئلة، ومراجع مُتحقق منها.</div>')};
+R["/lesson"]=id=>{const l=LSB[id];if(!l)return R["/academy"]();const p=progress()[id];
+ const back=({L1:"#/academy",L2:"#/academy",L3:"#/academy",L4:"#/academy",BM:"#/biomotor"})[l.t]||"#/lab/"+l.t;
+ const rel=EX.filter(e=>(l.t=="ST"&&e.cats.includes("str"))||(l.t=="SP"&&(e.cats.includes("spd")||e.cats.includes("acc")))||(l.t=="PL"&&e.cats.includes("pow"))||(l.t=="AG"&&e.cats.includes("agi"))||(l.t=="EN"&&e.cats.includes("end"))||(l.t=="IN"&&e.cats.includes("prv"))).slice(0,6);
+ draw(l.ar,`<div class="note en">${esc(l.en)}</div>${l.p.map(x=>`<p>${esc(x)}</p>`).join("")}<h3>نقاط أساسية</h3><ul>${l.k.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+ <h3>المصطلحات</h3><table class="tb"><tr><th>English</th><th>عربي</th><th>النطق</th></tr>${l.terms.map(t=>`<tr><td dir="ltr">${esc(t[0])}</td><td>${esc(t[1])}</td><td>${esc(t[2])}</td></tr>`).join("")}</table>
+ <h3>مثال رياضي</h3><p>${esc(l.ex)}</p><h3>تطبيق عملي</h3><p>${esc(l.pr)}</p>
+ ${rel.length?`<h3>تمارين مرتبطة</h3>${rel.map(e=>`<a class="row" href="#/ex/${e.id}"><span>${esc(e.ar)}<small dir="ltr">${esc(e.en)}</small></span></a>`).join("")}`:""}
+ <h3>أسئلة</h3><div id="quiz">${l.q.map((q,i)=>`<div class="q"><b>${esc(q[0])}</b>${q[1].map((o,j)=>`<button class="opt" data-q="${i}" data-j="${j}">${esc(o)}</button>`).join("")}</div>`).join("")}</div>
+ <h3>المراجع</h3>${refsHtml(l.r)}
+ <button class="btn" id="done">${p?"✓ مكتمل":"تحديد الدرس كمكتمل"}</button>`,back);
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const q=l.q[+b.dataset.q],ok=+b.dataset.j==q[2];b.classList.add(ok?"ok":"bad");if(!ok){const g=b.parentNode.querySelectorAll(".opt")[q[2]];g.classList.add("ok")}b.parentNode.querySelectorAll(".opt").forEach(x=>x.disabled=true)});
+ $("#done").onclick=()=>{if(!DB.ProgressRecords.find(r=>r.kind=="lesson"&&r.id==id)){DB.ProgressRecords.push({kind:"lesson",id,date:today()});save()}toast("تم الحفظ");R["/lesson"](id)}};
+const labPage=(t,title,extra)=>{const ls=LS.filter(l=>l.t==t);draw(title,ls.map(l=>`<a class="row" href="#/lesson/${l.id}"><span>${esc(l.ar)}<small>${esc(l.en)}</small></span></a>`).join("")+(extra||""),"#/tools")};
+R["/biomotor"]=()=>labPage("BM","مختبر القدرات البدنية",'<div class="note">كل قدرة مرتبطة بمتطلبات كرة القدم الفعلية داخل درسها.</div>');
+R["/lab"]=t=>{const m={ST:"مختبر القوة",SP:"مركز تطوير السرعة",PL:"مختبر البليومتري",AG:"مختبر الرشاقة",EN:"مختبر التحمل",PR:"التخطيط وإدارة الأحمال",IN:"الوقاية والأداء",TS:"مركز الاختبارات"};
+ const cmap={ST:["str"],SP:["spd","acc"],PL:["pow"],AG:["agi"],EN:["end"],IN:["prv"]}[t];
+ const ex=cmap?EX.filter(e=>e.cats.some(c=>cmap.includes(c))):[];
+ labPage(t,m[t]||"مختبر",ex.length?`<h3>تمارين المختبر</h3>`+ex.map(e=>`<a class="row" href="#/ex/${e.id}"><span>${esc(e.ar)}<small dir="ltr">${esc(e.en)}</small></span></a>`).join(""):"")};
+R["/football"]=()=>draw("الأداء البدني في كرة القدم",`<div class="note warn">${esc(POSNOTE)}</div>`+POS.map(p=>`<div class="pcard"><b>${p[1]} <small dir="ltr">${p[2]}</small></b><p>${esc(p[3])}</p><small>المحاور التي نراجعها لكل مركز: ${POSCOLS.join("، ")}</small></div>`).join("")+`<h3>المراجع</h3>${refsHtml(["stolen2005","turner2014","haugen2014"])}`,"#/tools");
+R["/youth"]=()=>draw("إعداد البراعم والناشئين",`<div class="note warn">راعِ النضج البيولوجي والفروق الفردية وليس العمر الزمني وحده. للصغار التعلم يقوم على اللعب والحركة الآمنة. لا نمنع القوة عن الأطفال ولا نطبق عليهم برامج البالغين، والتدريب تحت إشراف مؤهل.</div>`+YOUTH.map(y=>`<div class="pcard"><b>${y[1]}</b><p><b>${YOUTH_COLS[0]}:</b> ${esc(y[2])}</p><p><b>${YOUTH_COLS[1]}:</b> ${esc(y[3])}</p><p><b>${YOUTH_COLS[2]}:</b> ${esc(y[4])}</p></div>`).join("")+LS.filter(l=>l.t=="YT").map(l=>`<a class="row" href="#/lesson/${l.id}"><span>${esc(l.ar)}</span></a>`).join("")+`<h3>المراجع</h3>${refsHtml(["lloyd2014","faig2009","lloyd2012","lesinski2020","meylan2014"])}<p><a href="${EXTRA_LINKS[2][1]}">${EXTRA_LINKS[2][0]}</a></p>`,"#/tools");
+
+// مكتبة التمارين
+let exF={q:"",c:""};
+R["/exercises"]=()=>{const all=EX.concat(DB.Exercises.map(e=>Object.assign({custom:1},e)));
+ const f=all.filter(e=>(!exF.c||e.cats.includes(exF.c))&&(!exF.q||(e.ar+e.en).toLowerCase().includes(exF.q.toLowerCase())));
+ draw("مكتبة التمارين",`<input id="q" placeholder="بحث بالعربي أو English" value="${esc(exF.q)}"><div class="chips"><a data-c="" class="${exF.c?"":"on"}">الكل</a>${CATS.map(c=>`<a data-c="${c[0]}" class="${exF.c==c[0]?"on":""}">${c[1]}</a>`).join("")}</div><small>${f.length} تمرين · <a href="#/ex-new">+ إضافة تمرين</a></small>`+f.map(e=>`<a class="row" href="#/ex/${e.id}"><span>${esc(e.ar)}${e.custom?" (مخصص)":""}<small dir="ltr">${esc(e.en)}</small></span><small>${esc(e.lv||"")}</small></a>`).join(""));
+ $("#q").oninput=ev=>{exF.q=ev.target.value;const p=ev.target.selectionStart;R["/exercises"]();const q=$("#q");q.focus();q.setSelectionRange(p,p)};
+ document.querySelectorAll(".chips a").forEach(a=>a.onclick=()=>{exF.c=a.dataset.c;R["/exercises"]()})};
+const pic=e=>`<div class="pic">${({squat:"⤓",hinge:"⟂",lunge:"⇣",push:"⇧",pull:"⇩",carry:"⇄",core:"▭",jump:"⤒",sprint:"➤",cut:"↯",agility:"✥",run:"∞",game:"⚽",balance:"⊥",mob:"∿",calf:"⇡",nordic:"⌐"})[e.pat]||"◈"}<small>${esc(window.PATS[e.pat]||"")}</small></div>`;
+R["/ex"]=id=>{const e=EXB[id]||DB.Exercises.find(x=>x.id==id);if(!e)return R["/exercises"]();
+ const cats=e.cats.map(c=>(CATS.find(x=>x[0]==c)||[0,c])[1]).join("، ");
+ const L=(a,b)=>b?`<tr><th>${a}</th><td>${esc(b)}</td></tr>`:"";
+ draw(e.ar,`<div class="note en" dir="ltr">${esc(e.en)}</div>${e.pat?pic(e):""}<div class="note">الرسم رمز لنمط الحركة فقط، وليس تصوير الأداء. للفيديو: ${e.vid?`<a href="https://www.youtube.com/watch?v=${e.vid}">فيديو توضيحي (يوتيوب)</a>`:"لا فيديو موثق لهذا التمرين بعد"}.</div>
+ <table class="tb v">${L("التصنيف",cats)}${L("الهدف",e.goal)}${L("القدرة المستهدفة",e.ab)}${L("العضلات",e.mu)}${L("المستوى",e.lv)}${L("العمر المناسب",e.age)}${L("الأدوات",e.eq)}${L("مساحة التنفيذ",e.sp)}${L("طريقة الأداء",e.how)}${e.dose?L("المجموعات",e.dose[0])+L("التكرارات",e.dose[1])+L("زمن الراحة",e.dose[2])+L("الشدة",e.dose[3]):""}${L("الأخطاء الشائعة",e.err)}${L("طرق التصحيح",e.fix)}${L("التدرج",e.prog)}${L("التسهيل",e.easy)}${L("التصعيب",e.hard)}${L("معايير الجودة",e.qual)}${L("احتياطات السلامة",e.safe)}${L("متى لا يناسب",e.unfit)}</table>
+ <div class="note warn">الأرقام نقطة بداية قابلة للتعديل حسب العمر والمستوى والهدف والخبرة، وليست جرعة ثابتة لكل اللاعبين.</div><h3>المراجع</h3>${refsHtml(e.ref)}`,"#/exercises")};
+R["/ex-new"]=()=>{draw("إضافة تمرين",`<form id="f"><input name="ar" placeholder="الاسم العربي" required><input name="en" placeholder="English name"><select name="cat">${CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("")}</select><input name="goal" placeholder="الهدف"><textarea name="how" placeholder="طريقة الأداء"></textarea><input name="sets" placeholder="المجموعات"><input name="reps" placeholder="التكرارات"><input name="rest" placeholder="الراحة"><input name="err" placeholder="أخطاء شائعة"><button class="btn">حفظ</button></form>`,"#/exercises");
+ $("#f").onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));DB.Exercises.push({id:uid("x"),ar:d.ar,en:d.en||d.ar,cats:[d.cat],goal:d.goal,how:d.how,dose:[d.sets,d.reps,d.rest,"—"],err:d.err,ref:[],safe:"تنبيه: تمرين أضافه المستخدم ولم يُراجع علمياً.",lv:"—",unfit:"—"});save();toast("تمت الإضافة");location.hash="#/exercises"}};
+
+// اللاعبون
+R["/players"]=()=>draw("اللاعبون",`<a class="btn" href="#/player-new">+ إضافة لاعب</a>`+(DB.Athletes.length?DB.Athletes.map(a=>`<a class="row" href="#/player/${a.id}"><span>${esc(pname(a))}<small>${a.age||"?"} سنة · ${esc(a.pos||"")}</small></span></a>`).join(""):'<div class="note">لا لاعبين بعد.</div>')+`<div class="note">بيانات اللاعبين، خصوصاً الأطفال، محفوظة على هذا الجهاز فقط. فعّل وضع الخصوصية والقفل من الإعدادات.</div>`,"#/tools");
+R["/player-new"]=()=>{draw("لاعب جديد",`<form id="f"><input name="name" placeholder="الاسم (يمكن استخدام اسم مختصر للأطفال)" required><input name="age" type="number" placeholder="العمر"><select name="pos"><option>حارس مرمى</option><option>قلب دفاع</option><option>ظهير</option><option>وسط</option><option>جناح</option><option>مهاجم</option></select><input name="h" type="number" step="0.1" placeholder="الطول سم (اختياري)"><input name="w" type="number" step="0.1" placeholder="الوزن كجم (اختياري)"><button class="btn">حفظ</button></form>`,"#/players");
+ $("#f").onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));d.id=uid("a");d.team="t1";DB.Athletes.push(d);save();toast("تم إنشاء اللاعب");location.hash="#/player/"+d.id}};
+R["/player"]=id=>{const a=DB.Athletes.find(x=>x.id==id);if(!a)return R["/players"]();
+ const res=DB.TestResults.filter(r=>r.athlete==id);const byT={};res.forEach(r=>(byT[r.test]=byT[r.test]||[]).push(r));
+ const prof=Object.keys(byT).map(tid=>{const t=TESTS.find(x=>x.id==tid),rs=byT[tid].sort((a,b)=>a.date.localeCompare(b.date)),f=rs[0],l=rs[rs.length-1];let st="قياس واحد فقط";if(rs.length>1){const ch=(l.value-f.value)/f.value*100;const better=t.dir=="low"?ch<0:ch>0;st=(Math.abs(ch)<0.5?"بدون تغير يذكر":(better?"تحسن":"تراجع")+" "+Math.abs(ch).toFixed(1)+"% عن أول قياس")}
+  return `<div class="pcard"><b>${esc(t.n)}</b> <small>${t.g}</small><p>آخر نتيجة: ${l.value} ${t.u} (${l.date}) · ${st}</p>${lineChart(rs.map(r=>({x:r.date,y:r.value})),t.u)}</div>`}).join("");
+ const ex=DB.PerformanceProfiles.find(p=>p.athlete==id)||{};
+ draw(pname(a),`<div class="note">${a.age||"?"} سنة · ${esc(a.pos||"")}${a.h?` · ${a.h} سم`:""}${a.w?` · ${a.w} كجم`:""}</div><a class="btn" href="#/test-log/${id}">+ تسجيل اختبار</a>${prof||'<div class="note">لا اختبارات مسجلة. التقييم هنا مقارنة اللاعب بنفسه فقط، بلا معايير عمرية مخترعة.</div>'}
+ <h3>نقاط القوة / التحسين / الأهداف (ملاحظات المدرب)</h3><textarea id="s" placeholder="نقاط القوة">${esc(ex.s||"")}</textarea><textarea id="i" placeholder="نقاط التحسين">${esc(ex.i||"")}</textarea><textarea id="g" placeholder="الأهداف القادمة">${esc(ex.g||"")}</textarea><button class="btn" id="sv">حفظ الملاحظات</button><button class="btn danger" id="del">حذف اللاعب وبياناته</button>`,"#/players");
+ $("#sv").onclick=()=>{DB.PerformanceProfiles=DB.PerformanceProfiles.filter(p=>p.athlete!=id);DB.PerformanceProfiles.push({athlete:id,s:$("#s").value,i:$("#i").value,g:$("#g").value});save();toast("تم الحفظ")};
+ $("#del").onclick=()=>{if(!confirm("حذف اللاعب وكل اختباراته وأحماله؟"))return;DB.Athletes=DB.Athletes.filter(x=>x.id!=id);DB.TestResults=DB.TestResults.filter(r=>r.athlete!=id);DB.TrainingLoads=DB.TrainingLoads.filter(r=>r.athlete!=id);save();location.hash="#/players"}};
+
+// الاختبارات
+R["/tests"]=()=>{const g={};TESTS.forEach(t=>(g[t.g]=g[t.g]||[]).push(t));draw("مركز الاختبارات البدنية",`<div class="note warn">لا توجد هنا معايير عمرية أو مستويات احترافية جاهزة لأنها غير موثقة. نفسّر النتائج بمقارنة اللاعب بنفسه عبر الزمن. الاختبارات المعلّمة "تحتاج مراجعة" ليس لها مرجع محكم مضمن.</div><a class="btn" href="#/test-log">+ تسجيل نتيجة اختبار</a>`+Object.keys(g).map(k=>`<h3>${k}</h3>`+g[k].map(t=>`<a class="row" href="#/test/${t.id}"><span>${esc(t.n)}${t.review?' <em class="rv">تحتاج مراجعة</em>':""}<small dir="ltr">${esc(t.en)}</small></span></a>`).join("")).join(""),"#/tools")};
+R["/test"]=id=>{const t=TESTS.find(x=>x.id==id);if(!t)return R["/tests"]();draw(t.n,`<div class="note en" dir="ltr">${esc(t.en)}</div><table class="tb v"><tr><th>الهدف</th><td>${esc(t.aim)}</td></tr><tr><th>الأدوات</th><td>${esc(t.eq)}</td></tr><tr><th>خطوات التنفيذ</th><td>${esc(t.steps)}</td></tr><tr><th>تسجيل النتيجة</th><td>${esc(t.rec)} (الوحدة: ${t.u})</td></tr><tr><th>توحيد الظروف</th><td>${esc(t.std)}</td></tr><tr><th>أخطاء محتملة</th><td>${esc(t.err)}</td></tr><tr><th>التفسير</th><td>قارن اللاعب بنتائجه السابقة بنفس البروتوكول. ${t.dir=="low"?"الأقل زمناً أفضل.":"الأعلى قيمة أفضل."} لا معايير عمرية جاهزة.</td></tr></table>${t.review?'<div class="note warn">تحتاج مراجعة: لا مرجع محكم مضمن.</div>':""}<h3>المراجع</h3>${refsHtml(t.ref)}<a class="btn" href="#/test-log/_/${t.id}">تسجيل نتيجة</a>`,"#/tests")};
+R["/test-log"]=(aid,tid)=>{if(!DB.Athletes.length){draw("تسجيل اختبار",'<div class="note">أضف لاعباً أولاً.</div><a class="btn" href="#/player-new">+ لاعب</a>',"#/tests");return}
+ draw("تسجيل نتيجة",`<form id="f"><select name="athlete">${DB.Athletes.map(a=>`<option value="${a.id}" ${a.id==aid?"selected":""}>${esc(pname(a))}</option>`).join("")}</select><select name="test">${TESTS.map(t=>`<option value="${t.id}" ${t.id==tid?"selected":""}>${t.n} (${t.u})</option>`).join("")}</select><input name="value" type="number" step="0.01" placeholder="القيمة" required><input name="date" type="date" value="${today()}"><input name="note" placeholder="ملاحظات الظروف"><button class="btn">حفظ</button></form><div id="calc"></div>`,"#/tests");
+ $("#f").onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));d.value=parseFloat(d.value);d.id=uid("r");DB.TestResults.push(d);save();toast("تم تسجيل النتيجة");location.hash="#/player/"+d.athlete}};
+
+// الأحمال
+function weekKey(d){const x=new Date(d);const day=(x.getDay()+1)%7;x.setDate(x.getDate()-day);return x.toISOString().slice(0,10)}
+function weekStats(aid){const L=DB.TrainingLoads.filter(l=>!aid||l.athlete==aid);if(!L.length)return null;const wk=weekKey(L.map(l=>l.date).sort().pop());return calcWeek(L.filter(l=>weekKey(l.date)==wk))}
+function calcWeek(L){const days={};const s=new Date(weekKey(L[0].date));for(let i=0;i<7;i++){const d=new Date(s);d.setDate(d.getDate()+i);days[d.toISOString().slice(0,10)]=0}L.forEach(l=>days[l.date]=(days[l.date]||0)+l.rpe*l.min);const v=Object.values(days),m=v.reduce((a,b)=>a+b,0)/7,sd=Math.sqrt(v.reduce((a,b)=>a+(b-m)*(b-m),0)/7);const load=v.reduce((a,b)=>a+b,0);const mono=sd?m/sd:null;return{load:Math.round(load),mono:mono?mono.toFixed(2):"—",strain:mono?Math.round(load*mono):"—"}}
+R["/loads"]=()=>{const sel=DB.Athletes;draw("الأحمال التدريبية",`<div class="note warn">الحمل = RPE × مدة الحصة بالدقائق (Foster 2001). لا يوجد مؤشر منفرد يتنبأ بالإصابة، والأرقام للمتابعة واتخاذ قرار بشري فقط.</div><form id="f"><select name="athlete"><option value="">الفريق كله</option>${sel.map(a=>`<option value="${a.id}">${esc(pname(a))}</option>`).join("")}</select><input name="date" type="date" value="${today()}"><input name="min" type="number" placeholder="مدة الحصة بالدقائق" required><input name="rpe" type="number" min="0" max="10" step="0.5" placeholder="RPE من 0 إلى 10" required><input name="acc" type="number" placeholder="عدد التسارعات (إن توفرت)"><input name="spr" type="number" placeholder="عدد الانطلاقات السريعة (إن توفرت)"><label>التعب (1 قليل - 5 شديد)<input name="fat" type="number" min="1" max="5"></label><input name="sleep" type="number" step="0.5" placeholder="ساعات النوم"><label>الاستشفاء (1 ضعيف - 5 ممتاز)<input name="rec" type="number" min="1" max="5"></label><button class="btn">حفظ</button></form><div id="out"></div>`,"#/tools");
+ $("#f").onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));["min","rpe","acc","spr","fat","sleep","rec"].forEach(k=>d[k]=d[k]===""?null:parseFloat(d[k]));d.id=uid("l");DB.TrainingLoads.push(d);save();toast("تم الحفظ");R["/loads"]()};
+ const L=DB.TrainingLoads;const groups={};L.forEach(l=>(groups[l.athlete||""]=groups[l.athlete||""]||[]).push(l));
+ $("#out").innerHTML=Object.keys(groups).map(k=>{const a=DB.Athletes.find(x=>x.id==k),ws={};groups[k].forEach(l=>(ws[weekKey(l.date)]=ws[weekKey(l.date)]||[]).push(l));const keys=Object.keys(ws).sort().slice(-8);const st=keys.map(w=>Object.assign({w},calcWeek(ws[w])));return `<h3>${a?esc(pname(a)):"الفريق"}</h3>${barChart(st.map(s=>({l:s.w.slice(5),v:s.load})))}<table class="tb"><tr><th>الأسبوع</th><th>الحمل AU</th><th>الرتابة</th><th>الجهد</th><th>التغير</th></tr>${st.map((s,i)=>`<tr><td>${s.w}</td><td>${s.load}</td><td>${s.mono}</td><td>${s.strain}</td><td>${i&&st[i-1].load?Math.round((s.load-st[i-1].load)/st[i-1].load*100)+"%":"—"}</td></tr>`).join("")}</table>`}).join("")+(L.length?`<div class="note">الرتابة = متوسط الحمل اليومي ÷ الانحراف المعياري (7 أيام). الجهد = الحمل الأسبوعي × الرتابة. لا نعرض ACWR كإنذار لأنه موضع نقد منهجي (Impellizzeri 2020).</div>${refsHtml(["foster2001","foster2017","imp2019","imp2020","gabbett2016"])}`:"")};
+
+// مصمم البرامج
+const GOALS={speed:["سرعة وتسارع",["acc","spd","str","stb","prv"]],strength:["قوة",["str","stb","prv","mob"]],power:["قدرة انفجارية",["pow","str","acc","prv"]],agility:["رشاقة",["agi","bal","stb","prv"]],endurance:["تحمل",["end","fb","stb","prv"]],prev:["وقاية وتهيئة",["prv","bal","stb","mob","str"]],general:["إعداد عام",["str","spd","agi","end","stb","mob"]]};
+function pickEx(cats,age,level,seed,eq){let pool=EX.filter(e=>e.cats.some(c=>cats.includes(c)));
+ pool=pool.filter(e=>{if(e.id=="assisted")return age>=18&&level=="adv";if(age<10)return ["bal","crd","mob","agi","stb","fb"].some(c=>e.cats.includes(c))&&!/ثقل|بار|دمبل/.test(e.eq);if(age<13&&/بار/.test(e.eq)&&!/وزن الجسم/.test(e.eq))return false;if(level=="beg"&&/متقدم/.test(e.lv)&&!/مبتدئ/.test(e.lv))return false;if(eq=="none"&&!/بدون|وزن الجسم|أقماع|أرض|حائط|كرة/.test(e.eq))return false;return true});return pool}
+function buildProgram(o){const g=GOALS[o.goal],days=[],age=o.age,rnd=(a,n)=>{let s=o.seed+n;return a[Math.abs(Math.floor(Math.sin(s*9301+49297)*233280))%a.length]};
+ const slots=[["إحماء وتهيئة",["prv","mob","bal"]],["محور اليوم",null],["محور ثانٍ",null],["ثبات / وقاية",["stb","prv"]]];
+ for(let d=0;d<o.days;d++){const main=g[1][d%g[1].length],sec=g[1][(d+1)%g[1].length];const items=[];const used={};
+  [["prv","mob","bal"],[main],[sec],["stb","prv"]].forEach((cs,i)=>{const pool=pickEx(cs,age,o.level,o.seed,o.eq).filter(e=>!used[e.id]);if(!pool.length)return;const e=rnd(pool,d*7+i);used[e.id]=1;items.push(e.id)});
+  days.push({name:"اليوم "+(d+1),ex:items})}
+ return days}
+let PG=null;
+R["/program"]=()=>{draw("مصمم البرامج",`<form id="f"><label>العمر<input name="age" type="number" value="14" min="5" max="60"></label><label>الجنس (عند الحاجة العلمية)<select name="sex"><option value="">غير محدد</option><option>ذكر</option><option>أنثى</option></select></label><label>المستوى التدريبي<select name="level"><option value="beg">مبتدئ</option><option value="mid">متوسط</option><option value="adv">متقدم</option></select></label><label>المركز<select name="pos"><option value="">غير محدد</option>${POS.map(p=>`<option>${p[1]}</option>`).join("")}</select></label><label>الهدف<select name="goal">${Object.keys(GOALS).map(k=>`<option value="${k}">${GOALS[k][0]}</option>`).join("")}</select></label><label>أيام التدريب أسبوعياً<input name="days" type="number" min="1" max="6" value="3"></label><label>مدة البرنامج (أسابيع)<input name="weeks" type="number" min="2" max="16" value="6"></label><label>الأدوات المتاحة<select name="eq"><option value="none">بدون أدوات تقريباً</option><option value="gym">أدوات متاحة</option></select></label><label>جدول المباريات (يوم المباراة)<input name="match" placeholder="مثال: السبت"></label><label>تاريخ آخر اختبار<input name="test" type="date"></label><button class="btn">إنشاء البرنامج</button></form><div id="out"></div><h3>برامج محفوظة</h3>${DB.PhysicalPrograms.map(p=>`<a class="row" href="#/prog/${p.id}"><span>${esc(p.title)}<small>${p.date}</small></span></a>`).join("")||'<div class="note">لا برامج محفوظة.</div>'}${DB.PhysicalPrograms.length>1?'<a class="btn" href="#/compare">مقارنة برنامجين</a>':""}`,"#/tools");
+ $("#f").onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));d.age=+d.age;d.days=+d.days;d.weeks=+d.weeks;d.seed=1;PG={meta:d,days:buildProgram(d)};showProg()}};
+function progMeta(m){return `العمر ${m.age} · ${({beg:"مبتدئ",mid:"متوسط",adv:"متقدم"})[m.level]} · ${GOALS[m.goal][0]} · ${m.days} أيام/أسبوع · ${m.weeks} أسابيع${m.pos?" · "+m.pos:""}${m.match?" · مباراة: "+m.match:""}`}
+function progHtml(p,edit){const m=p.meta;
+ const wk=[];for(let w=1;w<=m.weeks;w++){const dl=w%4==0;wk.push(`<tr><td>${w}</td><td>${dl?"أخف (تخفيف الحمل)":(w==1?"أساس: جودة التقنية":"زيادة تدريجية صغيرة إن كانت التقنية ثابتة")}</td><td>${dl?"قلّل الحجم نحو الثلث تقريباً (تقدير، عدّله)":"حجم تدريجي حسب الاستجابة"}</td></tr>`)}
+ return `<div class="note">${esc(progMeta(m))}</div>`+(m.age<10?'<div class="note warn">أقل من 10 سنوات: التمارين ألعاب وحركة آمنة بوزن الجسم فقط.</div>':"")+(m.age<18?'<div class="note warn">لاعب ناشئ: يُنفذ بإشراف مؤهل، والجرعات بداية تُعدّل حسب النضج.</div>':"")+p.days.map((d,di)=>`<div class="pcard"><b>${esc(d.name)}</b>${d.ex.map((id,i)=>{const e=EXB[id]||{ar:id,dose:[]};return `<div class="prow"><a href="#/ex/${id}">${esc(e.ar)}</a><small>${e.dose?esc(e.dose[0])+" مجموعات × "+esc(e.dose[1])+" · راحة "+esc(e.dose[2])+" · "+esc(e.dose[3]):""}</small>${edit?`<select data-d="${di}" data-i="${i}">${EX.filter(x=>x.cats.some(c=>e.cats&&e.cats.includes(c))).map(x=>`<option value="${x.id}" ${x.id==id?"selected":""}>${esc(x.ar)}</option>`).join("")}</select><button class="x" data-rd="${di}" data-ri="${i}">حذف</button>`:""}</div>`}).join("")}</div>`).join("")+`<h3>التدرج الأسبوعي</h3><table class="tb"><tr><th>الأسبوع</th><th>التركيز</th><th>الحجم</th></tr>${wk.join("")}</table><h3>مؤشرات التقييم</h3><p>${esc(m.test?"إعادة اختبار مماثل لآخر اختبار ("+m.test+") بعد نهاية البرنامج":"اختر اختباراً مناسباً للهدف وسجله قبل البرنامج وبعده")} ومقارنة اللاعب بنفسه، مع متابعة RPE والتقنية.</p><div class="note warn">البرنامج مولّد بقواعد بسيطة من مكتبة التمارين، وهو اقتراح عملي للمدرب وليس وصفة علمية فردية. راجعه قبل التطبيق.</div>`}
+function showProg(){const hh=progHtml(PG,true);$("#out").innerHTML=`<h3>البرنامج</h3>${hh}<button class="btn" id="alt">إنشاء برنامج بديل</button><button class="btn" id="sv">حفظ</button><button class="btn" id="pdf">تصدير PDF / طباعة</button>`;
+ $("#out").querySelectorAll("select[data-d]").forEach(s=>s.onchange=()=>{PG.days[+s.dataset.d].ex[+s.dataset.i]=s.value;showProg()});
+ $("#out").querySelectorAll("button.x").forEach(b=>b.onclick=()=>{PG.days[+b.dataset.rd].ex.splice(+b.dataset.ri,1);showProg()});
+ $("#alt").onclick=()=>{PG.meta.seed=(PG.meta.seed||1)+1;PG.days=buildProgram(PG.meta);showProg()};
+ $("#sv").onclick=()=>{DB.PhysicalPrograms.push({id:uid("p"),title:GOALS[PG.meta.goal][0]+" · "+PG.meta.age+" سنة",date:today(),meta:PG.meta,days:PG.days});save();toast("تم حفظ البرنامج")};
+ $("#pdf").onclick=printPage}
+function printPage(){document.body.classList.add("printing");setTimeout(()=>{try{if(window.AndroidBridge&&AndroidBridge.printPage)AndroidBridge.printPage();else window.print()}catch(e){toast("الطباعة غير متاحة")}setTimeout(()=>document.body.classList.remove("printing"),1500)},100)}
+R["/prog"]=id=>{const p=DB.PhysicalPrograms.find(x=>x.id==id);if(!p)return R["/program"]();draw(p.title,progHtml(p,false)+`<button class="btn" id="cp">نسخ البرنامج</button><button class="btn" id="pdf">تصدير PDF / طباعة</button><button class="btn danger" id="del">حذف</button>`,"#/program");
+ $("#cp").onclick=()=>{DB.PhysicalPrograms.push(Object.assign(JSON.parse(JSON.stringify(p)),{id:uid("p"),title:p.title+" (نسخة)",date:today()}));save();toast("تم النسخ");location.hash="#/program"};$("#pdf").onclick=printPage;$("#del").onclick=()=>{if(confirm("حذف؟")){DB.PhysicalPrograms=DB.PhysicalPrograms.filter(x=>x.id!=id);save();location.hash="#/program"}}};
+R["/compare"]=()=>{const P=DB.PhysicalPrograms;const opts=P.map(p=>`<option value="${p.id}">${esc(p.title)} (${p.date})</option>`).join("");draw("مقارنة البرامج",`<select id="a">${opts}</select><select id="b">${opts}</select><div id="o"></div>`,"#/program");
+ const go=()=>{const a=P.find(x=>x.id==$("#a").value),b=P.find(x=>x.id==$("#b").value);const sum=p=>{const ids=[].concat(...p.days.map(d=>d.ex));const cats={};ids.forEach(i=>(EXB[i]?EXB[i].cats:[]).forEach(c=>cats[c]=(cats[c]||0)+1));return `<div class="pcard"><b>${esc(p.title)}</b><p>${esc(progMeta(p.meta))}</p><p>عدد التمارين: ${ids.length} · مميزة: ${new Set(ids).size}</p><p>${Object.keys(cats).map(c=>(CATS.find(x=>x[0]==c)||[0,c])[1]+": "+cats[c]).join(" · ")}</p></div>`};$("#o").innerHTML='<div class="two">'+sum(a)+sum(b)+"</div>"};$("#a").onchange=$("#b").onchange=go;if(P.length>1)$("#b").selectedIndex=1;go()};
+
+// مصمم الحصص
+const BLK=[["warm","إحماء",["prv","mob","bal"]],["spd","سرعة",["spd","acc"]],["str","قوة",["str"]],["agi","رشاقة",["agi"]],["pow","قدرة انفجارية",["pow"]],["end","تحمل",["end","fb"]],["prv","وقاية",["prv","stb"]],["rec","استشفاء",["mob"]]];
+let SS={total:60,blocks:[]};
+R["/session"]=()=>{draw("مصمم حصة الإعداد البدني",`<form id="g"><input id="goal" placeholder="هدف الحصة"><input id="age" placeholder="الفئة العمرية" value="U14"><label>زمن الحصة (دقيقة)<input id="tot" type="number" value="${SS.total}"></label></form><div class="chips">${BLK.map(b=>`<a data-b="${b[0]}">+ ${b[1]}</a>`).join("")}</div><div id="bl"></div><div id="sum"></div>`,"#/tools");
+ const rend=()=>{$("#bl").innerHTML=SS.blocks.map((b,i)=>{const bk=BLK.find(x=>x[0]==b.k);const ex=EX.filter(e=>e.cats.some(c=>bk[2].includes(c)));return `<div class="pcard"><b>${bk[1]}</b><select data-i="${i}" data-f="ex"><option value="">اختر تمرين</option>${ex.map(e=>`<option value="${e.id}" ${e.id==b.ex?"selected":""}>${esc(e.ar)}</option>`).join("")}</select><div class="three"><input data-i="${i}" data-f="min" type="number" value="${b.min}" placeholder="دقائق"><input data-i="${i}" data-f="sets" value="${esc(b.sets||"")}" placeholder="مجموعات"><input data-i="${i}" data-f="reps" value="${esc(b.reps||"")}" placeholder="تكرارات"><input data-i="${i}" data-f="rest" value="${esc(b.rest||"")}" placeholder="راحة"><input data-i="${i}" data-f="int" value="${esc(b.int||"")}" placeholder="شدة"></div><input data-i="${i}" data-f="ins" value="${esc(b.ins||"")}" placeholder="تعليمات / تدرج"><button class="x" data-r="${i}">حذف</button></div>`}).join("");
+  const s=SS.blocks.reduce((a,b)=>a+(+b.min||0),0),ok=s==SS.total;$("#sum").innerHTML=`<div class="note ${ok?"":"warn"}">مجموع الأزمنة: <b>${s}</b> من ${SS.total} دقيقة ${ok?"✓ متوافق":"✗ غير متوافق"}</div><button class="btn" id="fit">ضبط الأزمنة تلقائياً</button><button class="btn" id="sv">حفظ الحصة</button><div class="note warn">احتياطات السلامة: إحماء كافٍ، سطح مناسب، راحة كافية قبل التمارين السريعة، وتوقف عند الألم. قسم الحصة هنا تخطيطي ولا يغني عن إشراف مؤهل.</div>`;
+  $("#fit").onclick=()=>{const s=SS.blocks.reduce((a,b)=>a+(+b.min||0),0)||1;let acc=0;SS.blocks.forEach((b,i)=>{b.min=i==SS.blocks.length-1?SS.total-acc:Math.max(1,Math.round(b.min*SS.total/s));acc+=b.min});rend()};
+  $("#sv").onclick=()=>{if(s!=SS.total)return toast("مجموع الأزمنة لا يطابق زمن الحصة");DB.TrainingSessions.push({id:uid("s"),date:today(),goal:$("#goal").value,age:$("#age").value,total:SS.total,blocks:SS.blocks});save();toast("تم حفظ الحصة")}};
+ document.querySelectorAll(".chips a").forEach(a=>a.onclick=()=>{SS.blocks.push({k:a.dataset.b,min:10});rend()});
+ $("#tot").oninput=e=>{SS.total=+e.target.value||0;rend()};
+ $("#bl").addEventListener("change",e=>{const t=e.target;if(t.dataset.f){const b=SS.blocks[+t.dataset.i];b[t.dataset.f]=t.value;if(t.dataset.f=="ex"&&EXB[t.value]){const d=EXB[t.value].dose;b.sets=d[0];b.reps=d[1];b.rest=d[2];b.int=d[3]}rend()}});
+ $("#bl").addEventListener("click",e=>{const r=e.target.dataset.r;if(r!=null){SS.blocks.splice(+r,1);rend()}});rend();
+ const sv=DB.TrainingSessions;if(sv.length){view.querySelector("main").insertAdjacentHTML("beforeend","<h3>حصص محفوظة</h3>"+sv.slice(-5).reverse().map(s=>`<div class="row"><span>${esc(s.goal||"حصة")} · ${s.total} د<small>${s.date} · ${esc(s.age)}</small></span></div>`).join(""))}};
+
+// المساعد
+const QS=["صمم برنامج سرعة للاعبي كرة القدم","كيف أطور التسارع؟","اشرح الفرق بين القوة والقدرة العضلية","كيف أختبر الرشاقة؟","ما الفرق بين HIIT وRepeated Sprint Training؟","كيف أضع برنامج إعداد بدني لعمر 14 سنة؟","كيف أنظم القوة مع مباريات الأسبوع؟"];
+const QMAP=[[/برنامج.*سرعة|speed program/i,"form:speed"],[/تسارع/,"sp2"],[/قوة.*قدرة|قدرة.*قوة/,"bm3"],[/رشاقة.*اخت|اخت.*رشاقة|اختبر/,"ag1|ttest"],[/hiit|rsa|انطلاقات/i,"en2"],[/14|عمر|ناشئ/,"form:general"],[/مباري|أسبوع/,"pr3"]];
+R["/assistant"]=()=>{draw("المساعد الذكي (قائم على قواعد)",`<div class="note warn">هذا مساعد يعمل بدون إنترنت أو API مدفوع، ويعتمد على دروس التطبيق ومراجعه وقواعد بسيطة. ليس نموذج ذكاء اصطناعي توليدياً، ولا يخترع نتائج. يفرّق بين الأدلة (مراجع الدرس) والاقتراحات العملية.</div><div class="chips">${QS.map((q,i)=>`<a data-q="${i}">${q}</a>`).join("")}</div><input id="ask" placeholder="اكتب سؤالك"><button class="btn" id="go">اسأل</button><div id="ans"></div>`,"#/tools");
+ const answer=t=>{let hit=null;for(const [re,v] of QMAP)if(re.test(t)){hit=v;break}
+  if(!hit){const w=t.split(/\s+/).filter(x=>x.length>2);let best=null,bs=0;LS.forEach(l=>{const tx=l.ar+" "+l.en+" "+l.p.join(" ");let s=0;w.forEach(x=>{if(tx.toLowerCase().includes(x.toLowerCase()))s++});if(s>bs){bs=s;best=l}});if(best)hit=best.id}
+  if(!hit){$("#ans").innerHTML='<div class="note">لم أجد درساً مطابقاً. جرّب كلمات مثل: تسارع، قوة، رشاقة، تحمل، بليومتري. لا أخمّن إجابة بلا مصدر.</div>';return}
+  if(hit.startsWith("form:")){const goal=hit=="form:speed"?"speed":"general";$("#ans").innerHTML=`<div class="pcard"><b>أحتاج بيانات قبل التصميم</b><form id="af"><label>العمر<input name="age" type="number" value="${/14/.test(t)?14:15}"></label><label>المستوى<select name="level"><option value="beg">مبتدئ</option><option value="mid">متوسط</option></select></label><label>أيام أسبوعياً<input name="days" type="number" value="3"></label><label>أدوات<select name="eq"><option value="none">بدون</option><option value="gym">متاحة</option></select></label><button class="btn">صمم</button></form><div id="ao"></div></div>`;
+   $("#af").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.age=+d.age;d.days=+d.days;d.goal=goal;d.weeks=6;d.seed=1;const days=buildProgram(d);$("#ao").innerHTML=`<p><b>لماذا هذه التمارين؟</b> تغطي هدف "${GOALS[goal][0]}" مع إحماء وثبات ووقاية، وتستبعد التمارين غير المناسبة للعمر والمستوى. <b>اقتراح عملي</b> وليس حكماً علمياً.</p>`+progHtml({meta:d,days},false)};return}
+  const ids=hit.split("|");const out=ids.map(i=>{const l=LSB[i];if(l)return `<div class="pcard"><b>${esc(l.ar)}</b><p>${esc(l.p[0])}</p><ul>${l.k.map(k=>`<li>${esc(k)}</li>`).join("")}</ul><p><b>الدليل (مراجع الدرس):</b></p>${refsHtml(l.r)}<a class="btn" href="#/lesson/${l.id}">افتح الدرس</a></div>`;const t=TESTS.find(x=>x.id==i);return t?`<div class="pcard"><b>${esc(t.n)}</b><p>${esc(t.steps)}</p><a class="btn" href="#/test/${t.id}">تفاصيل الاختبار</a></div>`:""}).join("");$("#ans").innerHTML=out};
+ document.querySelectorAll(".chips a").forEach(a=>a.onclick=()=>{$("#ask").value=QS[+a.dataset.q];answer(QS[+a.dataset.q])});$("#go").onclick=()=>answer($("#ask").value)};
+
+// فيديو ومراجع وإعدادات
+R["/videos"]=()=>{const g={};VID.forEach(v=>(g[v[3]]=g[v[3]]||[]).push(v));draw("مكتبة الفيديوهات",`<div class="note warn">${esc(VIDNOTE)}</div>`+Object.keys(g).map(k=>`<h3>${k}</h3>`+g[k].map(v=>`<a class="row" href="https://www.youtube.com/watch?v=${v[0]}"><span dir="ltr" style="text-align:left">${esc(v[2])}<small>${esc(v[1])} · المستوى: ${v[4]}</small></span></a>`).join("")).join(""),"#/more")};
+R["/refs"]=()=>draw("المراجع العلمية",`<div class="note">${REFS.length} مرجعاً. بيانات كل مرجع (المؤلفون، السنة، العنوان، المجلة، DOI) مأخوذة من سجل Crossref، ونوع الدليل وحدوده كتبتها بصياغتنا وتحتاج مراجعة متخصص. الجهات: NSCA وUKSCA وACSM وBJSM وSports Medicine وغيرها حسب الدراسة؛ لم نُدرج مصدراً لا نستطيع تحديد رابطه.</div>`+REFS.map(r=>`<div class="pcard"><a href="${esc(r.url)}"><b>${esc(r.title)}</b></a><p>${esc(r.authors)} · ${r.year} · <i>${esc(r.journal)}</i></p><small>DOI: ${esc(r.doi)} · ${esc(r.type)}</small><p><small>حدود النتائج: ${esc(r.limits)}</small></p></div>`).join("")+`<h3>روابط رسمية</h3>`+EXTRA_LINKS.map(l=>`<a class="row" href="${l[1]}"><span>${esc(l[0])}</span></a>`).join(""),"#/more");
+R["/tools"]=()=>draw("الأدوات والمختبرات",`<div class="grid">${card("#/players","اللاعبون","ملفات بدنية",'☺')}${card("#/tests","الاختبارات","",'⏱')}${card("#/loads","الأحمال","",'▥')}${card("#/program","مصمم البرامج","",'✎')}${card("#/session","مصمم الحصص","",'⏲')}${card("#/assistant","المساعد","",'✦')}${card("#/biomotor","القدرات","",'⚡')}${card("#/football","كرة القدم","",'⚽')}${card("#/youth","الناشئون","",'☺')}${card("#/lab/SP","السرعة","",'➤')}${card("#/lab/PL","البليومتري","",'⤒')}${card("#/lab/AG","الرشاقة","",'↯')}${card("#/lab/EN","التحمل","",'∞')}${card("#/lab/ST","القوة","",'▣')}${card("#/lab/PR","التخطيط","",'▦')}${card("#/lab/IN","الوقاية","",'✚')}</div>`);
+R["/more"]=()=>draw("المزيد",card("#/videos","مكتبة الفيديو",VID.length+" فيديو موثق",'▶')+card("#/refs","المراجع العلمية",REFS.length+" مرجع",'❡')+card("#/settings","الإعدادات والخصوصية","",'⚙')+card("#/status","حالة التطبيق (المكتمل والناقص)","",'✔'));
+R["/settings"]=()=>{draw("الإعدادات والخصوصية",`<div class="note warn">كل البيانات محفوظة على هذا الجهاز فقط (التخزين المحلي) وتعمل دون اتصال. لا يوجد خادم أو حسابات متعددة، لذلك الصلاحيات هنا محدودة بقفل شخصي ووضع خصوصية.</div><label class="sw"><input type="checkbox" id="pv" ${DB.Settings.privacy?"checked":""}> وضع الخصوصية (إخفاء أسماء اللاعبين واختصارها)</label><h3>قفل التطبيق (رمز PIN)</h3><input id="pin" type="password" placeholder="رمز جديد (4 أرقام أو أكثر)"><button class="btn" id="spin">${DB.Settings.pin?"تغيير الرمز":"تفعيل القفل"}</button>${DB.Settings.pin?'<button class="btn" id="rpin">إلغاء القفل</button>':""}<div class="note">القفل بسيط لمنع الاطلاع العابر، وليس تشفيراً قوياً للبيانات.</div><h3>البيانات</h3><button class="btn" id="exp">نسخ البيانات كنص (JSON)</button><textarea id="jx" style="display:none" readonly></textarea><button class="btn danger" id="wipe">حذف كل بيانات التطبيق</button>`,"#/more");
+ $("#pv").onchange=e=>{DB.Settings.privacy=e.target.checked;save()};$("#spin").onclick=()=>{const v=$("#pin").value;if(v.length<4)return toast("4 أرقام على الأقل");DB.Settings.pin=hash(v);save();toast("تم تفعيل القفل");R["/settings"]()};if($("#rpin"))$("#rpin").onclick=()=>{DB.Settings.pin=null;save();R["/settings"]()};
+ $("#exp").onclick=()=>{const t=$("#jx");t.style.display="block";t.value=JSON.stringify(DB);t.select();try{document.execCommand("copy");toast("تم النسخ")}catch(e){}};$("#wipe").onclick=()=>{if(confirm("حذف كل البيانات نهائياً؟")){localStorage.removeItem("scpro_db");location.reload()}}};
+R["/status"]=()=>draw("حالة التطبيق",`<div class="pcard"><b>مكتمل ومُختبر منطقياً</b><ul><li>لوحة القيادة ببيانات المستخدم فقط</li><li>${LS.length} درساً في 4 مستويات و10 مختبرات مع أسئلة ومراجع</li><li>${EX.length} تمريناً بكل الحقول المطلوبة وإضافة تمرين مخصص</li><li>الاختبارات (${TESTS.length}) مع تسجيل وحساب ورسوم مقارنة</li><li>تسجيل الأحمال وحساب الحمل والرتابة والجهد</li><li>مصمم برامج (تعديل، حفظ، نسخ، مقارنة، بديل، طباعة/PDF)</li><li>مصمم حصص بمطابقة الأزمنة</li><li>ملفات اللاعبين ورسوم التطور</li><li>مساعد قائم على قواعد</li></ul></div><div class="pcard"><b>ناقص أو محدود</b><ul><li>لا رسوم تصوير لأداء كل تمرين، فقط رمز نمط الحركة، والفيديو للبعض فقط</li><li>الفيديوهات تفتح في يوتيوب خارج التطبيق</li><li>لا خادم ولا حسابات وصلاحيات متعددة الأدوار</li><li>لا معايير عمرية للاختبارات (عمداً)</li><li>بعض الاختبارات بلا مرجع محكم: معلّمة تحتاج مراجعة</li><li>المحتوى العلمي كُتب بصياغتنا ويحتاج مراجعة متخصص</li><li>لم يُجرَّب على هاتف حقيقي بعد</li></ul></div>`,"#/more");
+
+// ===== التوجيه والقفل =====
+function route(){const h=(location.hash||"#/").slice(1);const p=h.split("/").filter(Boolean);const base="/"+(p[0]||"");const fn=R[base]||R["/"];try{fn(...p.slice(1))}catch(e){view.innerHTML='<main><div class="note warn">خطأ: '+esc(e.message)+'</div><a class="btn" href="#/">الرئيسية</a></main>'}}
+function lock(){if(!DB.Settings.pin){route();return}view.innerHTML='<main class="lock"><h2>S&C PRO</h2><input id="lp" type="password" placeholder="رمز الدخول"><button class="btn" id="lg">دخول</button></main>';nav.innerHTML="";$("#lg").onclick=()=>{if(hash($("#lp").value)==DB.Settings.pin)route();else toast("رمز خاطئ")}}
+window.addEventListener("hashchange",()=>{if(!DB.Settings.pin||nav.innerHTML)route()});
+lock();
+})();
+</script></body></html>
