@@ -1429,6 +1429,7 @@ R["/session-view"]=id=>{const s=DB.TrainingSessions.find(x=>x.id==id);if(!s)retu
 const DAR=["الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"];
 let WP={week:null};
 let LPREF={min:null,sid:null};
+let AT={date:null};
 const ymd=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
 function wkStart(d){const x=new Date((d||today())+"T00:00:00");const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return ymd(x)}
 function addDays(d,n){const x=new Date(d+"T00:00:00");x.setDate(x.getDate()+n);return ymd(x)}
@@ -1472,7 +1473,7 @@ R["/assistant"]=()=>{draw("المساعد الذكي (قائم على قواعد
 // فيديو ومراجع وإعدادات
 R["/videos"]=()=>{const g={};VID.forEach(v=>(g[v[3]]=g[v[3]]||[]).push(v));draw("مكتبة الفيديوهات",`<div class="note warn">${esc(VIDNOTE)}</div>`+Object.keys(g).map(k=>`<h3>${k}</h3>`+g[k].map(v=>`<a class="row" href="https://www.youtube.com/watch?v=${v[0]}"><span dir="ltr" style="text-align:left">${esc(v[2])}<small>${esc(v[1])} · المستوى: ${v[4]}</small></span></a>`).join("")).join(""),"#/more")};
 R["/refs"]=()=>draw("المراجع العلمية",`<div class="note">${REFS.length} مرجعاً. بيانات كل مرجع (المؤلفون، السنة، العنوان، المجلة، DOI) مأخوذة من سجل Crossref، ونوع الدليل وحدوده كتبتها بصياغتنا وتحتاج مراجعة متخصص. الجهات: NSCA وUKSCA وACSM وBJSM وSports Medicine وغيرها حسب الدراسة؛ لم نُدرج مصدراً لا نستطيع تحديد رابطه.</div>`+REFS.map(r=>`<div class="pcard"><a href="${esc(r.url)}"><b>${esc(r.title)}</b></a><p>${esc(r.authors)} · ${r.year} · <i>${esc(r.journal)}</i></p><small>DOI: ${esc(r.doi)} · ${esc(r.type)}</small><p><small>حدود النتائج: ${esc(r.limits)}</small></p></div>`).join("")+`<h3>روابط رسمية</h3>`+EXTRA_LINKS.map(l=>`<a class="row" href="${l[1]}"><span>${esc(l[0])}</span></a>`).join(""),"#/more");
-R["/tools"]=()=>draw("الأدوات والمختبرات",`<div class="grid">${card("#/players","اللاعبون","ملفات بدنية",'☺')}${card("#/tests","الاختبارات","",'⏱')}${card("#/loads","الأحمال","",'▥')}${card("#/program","مصمم البرامج","",'✎')}${card("#/session","مصمم الحصص","",'⏲')}${card("#/week","خطة الأسبوع","",'▦')}${card("#/assistant","المساعد","",'✦')}${card("#/biomotor","القدرات","",'⚡')}${card("#/football","كرة القدم","",'⚽')}${card("#/youth","الناشئون","",'☺')}${card("#/lab/SP","السرعة","",'➤')}${card("#/lab/PL","البليومتري","",'⤒')}${card("#/lab/AG","الرشاقة","",'↯')}${card("#/lab/EN","التحمل","",'∞')}${card("#/lab/ST","القوة","",'▣')}${card("#/lab/PR","التخطيط","",'▦')}${card("#/lab/IN","الوقاية","",'✚')}${card("#/lab/NU","التغذية","",'◉')}</div>`);
+R["/tools"]=()=>draw("الأدوات والمختبرات",`<div class="grid">${card("#/players","اللاعبون","ملفات بدنية",'☺')}${card("#/attendance","حضور الحصص","تسجيل ومتابعة",'✓')}${card("#/tests","الاختبارات","",'⏱')}${card("#/loads","الأحمال","",'▥')}${card("#/program","مصمم البرامج","",'✎')}${card("#/session","مصمم الحصص","",'⏲')}${card("#/week","خطة الأسبوع","",'▦')}${card("#/assistant","المساعد","",'✦')}${card("#/biomotor","القدرات","",'⚡')}${card("#/football","كرة القدم","",'⚽')}${card("#/youth","الناشئون","",'☺')}${card("#/lab/SP","السرعة","",'➤')}${card("#/lab/PL","البليومتري","",'⤒')}${card("#/lab/AG","الرشاقة","",'↯')}${card("#/lab/EN","التحمل","",'∞')}${card("#/lab/ST","القوة","",'▣')}${card("#/lab/PR","التخطيط","",'▦')}${card("#/lab/IN","الوقاية","",'✚')}${card("#/lab/NU","التغذية","",'◉')}</div>`);
 R["/more"]=()=>draw("المزيد",card("#/search","البحث الشامل","دروس وتمارين واختبارات ومراجع في مكان واحد","⌕")+card("#/videos","مكتبة الفيديو",VID.length+" فيديو موثق",'▶')+card("#/refs","المراجع العلمية",REFS.length+" مرجع",'❡')+card("#/settings","الإعدادات والخصوصية","",'⚙')+card("#/status","حالة التطبيق (المكتمل والناقص)","",'✔'));
 R["/settings"]=()=>{draw("الإعدادات والخصوصية",`<div class="note warn">كل البيانات محفوظة على هذا الجهاز فقط (التخزين المحلي) وتعمل دون اتصال. لا يوجد خادم أو حسابات متعددة، لذلك الصلاحيات هنا محدودة بقفل شخصي ووضع خصوصية.</div><label class="sw"><input type="checkbox" id="pv" ${DB.Settings.privacy?"checked":""}> وضع الخصوصية (إخفاء أسماء اللاعبين واختصارها)</label><h3>قفل التطبيق (رمز PIN)</h3><input id="pin" type="password" aria-label="رمز PIN جديد" placeholder="رمز جديد (4 أرقام أو أكثر)"><button class="btn" id="spin">${DB.Settings.pin?"تغيير الرمز":"تفعيل القفل"}</button>${DB.Settings.pin?'<button class="btn" id="rpin">إلغاء القفل</button>':""}<div class="note">القفل بسيط لمنع الاطلاع العابر، وليس تشفيراً قوياً للبيانات.</div><h3>البيانات</h3><button class="btn" id="exp">نسخ البيانات كنص (JSON)</button><textarea id="jx" style="display:none" readonly></textarea><h3>استعادة نسخة</h3><textarea id="imp" aria-label="نص النسخة الاحتياطية" placeholder="الصق هنا نص النسخة الاحتياطية (JSON)"></textarea><button class="btn" id="restore">استعادة من نسخة</button><div class="note">الاستعادة تستبدل كل البيانات الحالية على هذا الجهاز. تحقق من النسخة قبل المتابعة.</div><button class="btn danger" id="wipe">حذف كل بيانات التطبيق</button>`,"#/more");
  $("#pv").onchange=e=>{DB.Settings.privacy=e.target.checked;save()};$("#spin").onclick=()=>{const v=$("#pin").value;if(v.length<4)return toast("4 أرقام على الأقل");DB.Settings.pin=hash(v);save();toast("تم تفعيل القفل");R["/settings"]()};if($("#rpin"))$("#rpin").onclick=()=>{DB.Settings.pin=null;save();R["/settings"]()};
@@ -1480,6 +1481,29 @@ R["/settings"]=()=>{draw("الإعدادات والخصوصية",`<div class="no
 R["/status"]=()=>draw("حالة التطبيق",`<div class="pcard"><b>مكتمل ومُختبر منطقياً</b><ul><li>لوحة القيادة ببيانات المستخدم فقط</li><li>${LS.length} درساً في 4 مستويات و10 مختبرات مع أسئلة ومراجع</li><li>${EX.length} تمريناً بكل الحقول المطلوبة وإضافة تمرين مخصص</li><li>الاختبارات (${TESTS.length}) مع تسجيل وحساب ورسوم مقارنة</li><li>تسجيل الأحمال وحساب الحمل والرتابة والجهد</li><li>مصمم برامج (تعديل، حفظ، نسخ، مقارنة، بديل، طباعة/PDF)</li><li>مصمم حصص بمطابقة الأزمنة وقوالب جاهزة</li><li>خطة أسبوعية تجمع الحصص المحفوظة على أيام الأسبوع مع الطباعة</li><li>ملفات اللاعبين ورسوم التطور</li><li>تقرير لاعب قابل للطباعة/PDF يجمع آخر النتائج والأحمال وملاحظات المدرب</li><li>مساعد قائم على قواعد</li><li>بحث شامل في الدروس والتمارين والاختبارات والمراجع والصفحات (يتجاهل التشكيل ويوحّد الهمزة)</li></ul></div><div class="pcard"><b>ناقص أو محدود</b><ul><li>الرسوم توضيحية أصلية لنمط الحركة متاحة لكل تمرين (ليست تصويراً دقيقاً للأداء)، والفيديو الموثق لبعض التمارين فقط</li><li>الفيديوهات تفتح في يوتيوب خارج التطبيق</li><li>لا خادم ولا حسابات وصلاحيات متعددة الأدوار</li><li>لا معايير عمرية للاختبارات (عمداً)</li><li>بعض الاختبارات بلا مرجع محكم: معلّمة تحتاج مراجعة</li><li>المحتوى العلمي كُتب بصياغتنا ويحتاج مراجعة متخصص</li><li>لم يُجرَّب على هاتف حقيقي بعد</li></ul></div>`,"#/more");
 
 
+
+
+// حضور الحصص
+const ATT_LBL={present:"حاضر",late:"متأخر",absent:"غائب"};
+function attSummary(aid,days){
+ const since=new Date();since.setDate(since.getDate()-(days||28));const lim=ymd(since);
+ const rs=DB.Attendance.filter(r=>r.athlete==aid&&r.date>=lim);
+ if(!rs.length)return null;
+ const ok=rs.filter(r=>r.st!="absent").length;
+ return {n:rs.length,ok,pc:Math.round(ok/rs.length*100)};
+}
+R["/attendance"]=()=>{
+ const d=AT.date||today();
+ const recs=DB.Attendance.filter(r=>r.date==d);
+ const body=DB.Athletes.length?`<form id="f">${DB.Athletes.map(a=>{const cur=(recs.find(r=>r.athlete==a.id)||{}).st||"present";return `<label>${esc(pname(a))}<select name="a_${a.id}" aria-label="حضور ${esc(pname(a))}">${Object.keys(ATT_LBL).map(k=>`<option value="${k}" ${cur==k?"selected":""}>${ATT_LBL[k]}</option>`).join("")}</select></label>`}).join("")}<button class="btn">حفظ الحضور</button></form>`:'<div class="note">أضف لاعبين أولاً من صفحة اللاعبين.</div>';
+ const sum=DB.Athletes.map(a=>{const st=attSummary(a.id,28);return st?`<tr><td>${esc(pname(a))}</td><td>${st.n}</td><td>${st.ok}</td><td>${st.pc}%</td></tr>`:""}).join("");
+ draw("حضور الحصص",`<div class="note">الحضور يُسجل على هذا الجهاز فقط، ويُحسب كنسبة آخر 28 يوماً. الحضور المنتظم شرط لأي خطة تدريب، لكنه ليس مؤشراً على الأداء.</div><label>التاريخ<input type="date" id="ad" value="${d}"></label>${body}<h3>آخر 28 يوماً</h3>${sum?`<table class="tb"><tr><th>اللاعب</th><th>حصص مسجلة</th><th>حضور</th><th>النسبة</th></tr>${sum}</table>`:'<div class="note">لا حضور مسجل بعد.</div>'}`,"#/tools");
+ $("#ad").onchange=e=>{AT.date=e.target.value||null;R["/attendance"]()};
+ if($("#f"))$("#f").onsubmit=ev=>{ev.preventDefault();const fd=new FormData(ev.target);let n=0;
+  DB.Attendance=DB.Attendance.filter(r=>r.date!=d);
+  DB.Athletes.forEach(a=>{const v=fd.get("a_"+a.id);if(!v)return;DB.Attendance.push({id:uid("at"),athlete:a.id,date:d,st:v});n++});
+  save();toast("تم حفظ حضور "+n+" لاعبين");R["/attendance"]()};
+};
 
 // تقرير اللاعب القابل للطباعة
 R["/report"]=id=>{const a=DB.Athletes.find(x=>x.id==id);if(!a)return R["/players"]();
@@ -1491,6 +1515,7 @@ R["/report"]=id=>{const a=DB.Athletes.find(x=>x.id==id);if(!a)return R["/players
  draw("تقرير اللاعب",`<div class="pcard"><b>${esc(pname(a))}</b><p>${a.age||"?"} سنة${a.pos?" · "+esc(a.pos):""}${a.h?" · "+a.h+" سم":""}${a.w?" · "+a.w+" كجم":""}</p><p><small>تاريخ التقرير: ${today()}</small></p></div>
  <h3>نتائج الاختبارات</h3>${rows?`<table class="tb"><tr><th>الاختبار</th><th>آخر نتيجة</th><th>التاريخ</th><th>التغير</th></tr>${rows}</table>`:'<div class="note">لا اختبارات مسجلة.</div>'}
  <h3>الأحمال (آخر 4 أسابيع)</h3>${weeks.length?`<table class="tb"><tr><th>الأسبوع</th><th>الحمل AU</th><th>منها مباريات</th><th>الرتابة</th><th>الجهد</th></tr>${weeks.map(w=>`<tr><td>${w.w}</td><td>${w.load}</td><td>${w.m}</td><td>${w.mono}</td><td>${w.strain}</td></tr>`).join("")}</table>`:'<div class="note">لا أحمال مسجلة لهذا اللاعب.</div>'}
+ <h3>الحضور (آخر 28 يوماً)</h3>${attSummary(id,28)?`<div class="note">${attSummary(id,28).pc}% حضور من ${attSummary(id,28).n} حصة مسجلة.</div>`:'<div class="note">لا حضور مسجل.</div>'}
  <h3>ملاحظات المدرب</h3><div class="pcard"><p><b>نقاط القوة:</b> ${esc(ex.s||"—")}</p><p><b>نقاط التحسين:</b> ${esc(ex.i||"—")}</p><p><b>الأهداف:</b> ${esc(ex.g||"—")}</p></div>
  <div class="note">هذا التقرير يقارن اللاعب بنفسه عبر الزمن فقط. لا معايير عمرية ولا تصنيفات جاهزة، ولا تنبؤ بالإصابة، والأرقام تُقرأ مع سياق التدريب والنوم.</div>
  <button class="btn" id="rptp">طباعة / PDF</button>`,"#/player/"+id);
@@ -1499,7 +1524,7 @@ R["/report"]=id=>{const a=DB.Athletes.find(x=>x.id==id);if(!a)return R["/players
 
 // ===== البحث الشامل =====
 const NORM=s=>(s==null?"":String(s)).toLowerCase().replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\w\u0600-\u06FF ]+/g," ").replace(/\s+/g," ").trim();
-const PAGES=[["#/academy","الأكاديمية","الدروس والمستويات"],["#/exercises","مكتبة التمارين","بحث وتصفية التمارين"],["#/videos","مكتبة الفيديو","فيديوهات موثقة"],["#/tests","مركز الاختبارات البدنية","الاختبارات وطريقة تنفيذها"],["#/loads","الأحمال التدريبية","الحمل والرتابة والجهد"],["#/week","الخطة الأسبوعية","توزيع الحصص على الأيام"],["#/session","مصمم حصة الإعداد البدني","بناء حصة بمطابقة الأزمنة"],["#/program","مصمم البرامج","بناء برنامج تدريبي"],["#/players","اللاعبون","ملفات اللاعبين وتطورهم"],["#/report","تقرير اللاعب","تقرير قابل للطباعة"],["#/compare","مقارنة البرامج",""],["#/assistant","المساعد","قواعد بسيطة دون إنترنت"],["#/football","الأداء البدني في كرة القدم",""],["#/youth","إعداد البراعم والناشئين",""],["#/biomotor","المختبرات الحيوية",""],["#/refs","المراجع العلمية",""],["#/settings","الإعدادات والخصوصية",""],["#/status","حالة التطبيق",""]];
+const PAGES=[["#/academy","الأكاديمية","الدروس والمستويات"],["#/exercises","مكتبة التمارين","بحث وتصفية التمارين"],["#/videos","مكتبة الفيديو","فيديوهات موثقة"],["#/tests","مركز الاختبارات البدنية","الاختبارات وطريقة تنفيذها"],["#/loads","الأحمال التدريبية","الحمل والرتابة والجهد"],["#/week","الخطة الأسبوعية","توزيع الحصص على الأيام"],["#/session","مصمم حصة الإعداد البدني","بناء حصة بمطابقة الأزمنة"],["#/program","مصمم البرامج","بناء برنامج تدريبي"],["#/players","اللاعبون","ملفات اللاعبين وتطورهم"],["#/report","تقرير اللاعب","تقرير قابل للطباعة"],["#/attendance","حضور الحصص","تسجيل حضور اللاعبين ونسبتهم"],["#/compare","مقارنة البرامج",""],["#/assistant","المساعد","قواعد بسيطة دون إنترنت"],["#/football","الأداء البدني في كرة القدم",""],["#/youth","إعداد البراعم والناشئين",""],["#/biomotor","المختبرات الحيوية",""],["#/refs","المراجع العلمية",""],["#/settings","الإعدادات والخصوصية",""],["#/status","حالة التطبيق",""]];
 function searchAll(q){
  const n=NORM(q);if(n.length<2)return null;
  const m=s=>NORM(s).includes(n);
