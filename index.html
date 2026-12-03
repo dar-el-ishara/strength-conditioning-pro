@@ -969,7 +969,7 @@ input,select,textarea{width:100%;background:var(--c);border:1px solid #26345c;co
   "verified": "Crossref"
  }
 ];
-</script><script src="lessons1.js?v=9e05b876"></script><script src="lessons2.js?v=7921b6d0"></script><script>// تصنيفات المكتبة الاثنا عشر
+</script><script src="lessons1.js?v=9e05b876"></script><script src="lessons2.js?v=7dd25fcf"></script><script>// تصنيفات المكتبة الاثنا عشر
 window.CATS = [
  ["str","تمارين القوة","Strength"],["spd","تمارين السرعة","Speed"],["acc","تمارين التسارع","Acceleration"],["agi","تمارين الرشاقة","Agility"],
  ["pow","تمارين القدرة الانفجارية","Explosive Power"],["end","تمارين التحمل","Endurance"],["bal","تمارين التوازن","Balance"],["crd","تمارين التوافق","Coordination"],
@@ -1420,7 +1420,7 @@ R["/squad"]=()=>{const ids=[...new Set(DB.TestResults.map(r=>r.test))].filter(x=
  const v=rows.map(r=>r.v),n=v.length,mean=v.reduce((a,b)=>a+b,0)/n,sd=n>1?Math.sqrt(v.reduce((a,b)=>a+(b-mean)*(b-mean),0)/(n-1)):0;
  const best=t.dir=="low"?Math.min(...v):Math.max(...v);
  const body=rows.map((r,i)=>{const a=DB.Athletes.find(x=>x.id==r.a),pct=mean?((r.v-mean)/mean*100):0,dz=n>1&&sd?(r.v-mean)/sd:0;
-  return `<tr><td>${i+1}</td><td>${esc(a?pname(a):"لاعب محذوف")}</td><td>${r.v} ${t.u}</td><td>${r.d}</td><td>${pct>0?"+":""}${pct.toFixed(1)}%</td><td>${n>1&&sd?(dz>0?"+":"")+dz.toFixed(1):"—"}</td></tr>`}).join("");
+  return `<tr><td>${i+1}</td><td>${esc(a?pname(a):"لاعب محذوف")}</td><td>${r.v} ${t.u}</td><td>${r.d}</td><td><span dir="ltr">${pct>0?"+":""}${pct.toFixed(1)}%</span></td><td><span dir="ltr">${n>1&&sd?(dz>0?"+":"")+dz.toFixed(1):"—"}</span></td></tr>`}).join("");
  draw("مقارنة الفريق في اختبار",`<form id="sqf"><label>الاختبار<select id="sq" aria-label="اختر الاختبار">${ids.map(x=>{const tt=TESTS.find(y=>y.id==x);return `<option value="${x}" ${x==tid?"selected":""}>${esc(tt.n)} (${tt.u})</option>`}).join("")}</select></label></form>
  <div class="note">مقارنة داخل الفريق فقط: نفس الاختبار ونفس البروتوكول، بأحدث نتيجة لكل لاعب. لا معايير خارجية ولا مستويات عمرية هنا. ${t.dir=="low"?"الأقل زمناً أفضل، والترتيب يبدأ بالأفضل.":"الأعلى قيمة أفضل، والترتيب يبدأ بالأفضل."}</div>
  <div class="kpis"><div><b>${n}</b>لاعبون لديهم نتيجة</div><div><b>${mean.toFixed(2)}</b>متوسط ${t.u}</div><div><b>${sd.toFixed(2)}</b>انحراف معياري</div><div><b>${best}</b>أفضل قيمة</div></div>
