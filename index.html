@@ -967,9 +967,33 @@ input,select,textarea{width:100%;background:var(--c);border:1px solid #26345c;co
   "type": "دراسة موثوقية وصلاحية",
   "limits": "تخص موثوقية الاختبارين والبنية العاملية للقفز، وليست معايير أداء للاعبين.",
   "verified": "Crossref"
+ },
+ {
+  "id": "jayanthi2015",
+  "authors": "Jayanthi NA, LaBella CR, Fischer D, Pasulka J, Dugas LR",
+  "year": 2015,
+  "title": "Sports-specialized intensive training and the risk of injury in young athletes: a clinical case-control study",
+  "journal": "The American Journal of Sports Medicine",
+  "doi": "10.1177/0363546514567298",
+  "url": "https://doi.org/10.1177/0363546514567298",
+  "type": "دراسة حالات وشواهد (مستوى دليل 3)",
+  "limits": "حالات وشواهد من عيادات، اعتماد على استبيان للساعات والتخصص، وليست تجربة؛ تُظهر ارتباطاً لا سببية.",
+  "verified": "Crossref + PubMed 25646361"
+ },
+ {
+  "id": "difiori2014",
+  "authors": "DiFiori JP, Benjamin HJ, Brenner J, Gregory A, Jayanthi N, Landry GL, Luke A",
+  "year": 2014,
+  "title": "Overuse injuries and burnout in youth sports: a position statement from the American Medical Society for Sports Medicine",
+  "journal": "Clinical Journal of Sport Medicine",
+  "doi": "10.1097/JSM.0000000000000060",
+  "url": "https://doi.org/10.1097/JSM.0000000000000060",
+  "type": "بيان موقف (جمعية الطب الرياضي الأمريكية)",
+  "limits": "بيان موقف لخبراء وليس مراجعة منهجية؛ يقدم توجيهات عامة لا بروتوكولات علاج.",
+  "verified": "Crossref + PubMed 24366013"
  }
 ];
-</script><script src="lessons1.js?v=9e05b876"></script><script src="lessons2.js?v=7dd25fcf"></script><script>// تصنيفات المكتبة الاثنا عشر
+</script><script src="lessons1.js?v=9e05b876"></script><script src="lessons2.js?v=3283ddea"></script><script>// تصنيفات المكتبة الاثنا عشر
 window.CATS = [
  ["str","تمارين القوة","Strength"],["spd","تمارين السرعة","Speed"],["acc","تمارين التسارع","Acceleration"],["agi","تمارين الرشاقة","Agility"],
  ["pow","تمارين القدرة الانفجارية","Explosive Power"],["end","تمارين التحمل","Endurance"],["bal","تمارين التوازن","Balance"],["crd","تمارين التوافق","Coordination"],
@@ -1392,10 +1416,11 @@ R["/ex-new"]=()=>{draw("إضافة تمرين",`<form id="f"><input name="ar" pl
 R["/players"]=()=>draw("اللاعبون",`<a class="btn" href="#/player-new">+ إضافة لاعب</a>`+(DB.Athletes.length?DB.Athletes.map(a=>`<a class="row" href="#/player/${a.id}"><span>${esc(pname(a))}<small>${a.age||"?"} سنة · ${esc(a.pos||"")}</small></span></a>`).join(""):'<div class="note">لا لاعبين بعد.</div>')+`<div class="note">بيانات اللاعبين، خصوصاً الأطفال، محفوظة على هذا الجهاز فقط. فعّل وضع الخصوصية والقفل من الإعدادات.</div>`,"#/tools");
 R["/player-new"]=()=>{draw("لاعب جديد",`<form id="f"><input name="name" placeholder="الاسم (يمكن استخدام اسم مختصر للأطفال)" required><input name="age" type="number" placeholder="العمر"><select name="pos"><option>حارس مرمى</option><option>قلب دفاع</option><option>ظهير</option><option>وسط</option><option>جناح</option><option>مهاجم</option></select><input name="h" type="number" step="0.1" placeholder="الطول سم (اختياري)"><input name="w" type="number" step="0.1" placeholder="الوزن كجم (اختياري)"><button class="btn">حفظ</button></form>`,"#/players");
  $("#f").onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));d.id=uid("a");d.team="t1";DB.Athletes.push(d);save();toast("تم إنشاء اللاعب");location.hash="#/player/"+d.id}};
+function rankTxt(aid,tid,val,dir){const latest={};DB.TestResults.filter(r=>r.test==tid).forEach(r=>{const c=latest[r.athlete];if(!c||String(r.date)>String(c.date))latest[r.athlete]=r});const vals=Object.values(latest).map(r=>r.value).sort((x,y)=>dir=="low"?x-y:y-x);if(vals.length<2)return "";const pos=vals.indexOf(val)+1;return pos?" · الترتيب "+pos+" من "+vals.length+" في الفريق":""}
 R["/player"]=id=>{const a=DB.Athletes.find(x=>x.id==id);if(!a)return R["/players"]();
  const res=DB.TestResults.filter(r=>r.athlete==id);const byT={};res.forEach(r=>(byT[r.test]=byT[r.test]||[]).push(r));
  const prof=Object.keys(byT).map(tid=>{const t=TESTS.find(x=>x.id==tid),rs=byT[tid].sort((a,b)=>a.date.localeCompare(b.date)),f=rs[0],l=rs[rs.length-1];let st="قياس واحد فقط";if(rs.length>1){const ch=(l.value-f.value)/f.value*100;const better=t.dir=="low"?ch<0:ch>0;st=(Math.abs(ch)<0.5?"بدون تغير يذكر":(better?"تحسن":"تراجع")+" "+Math.abs(ch).toFixed(1)+"% عن أول قياس")}
-  return `<div class="pcard"><b>${esc(t.n)}</b> <small>${t.g}</small><p>آخر نتيجة: ${l.value} ${t.u} (${l.date}) · ${st}</p>${lineChart(rs.map(r=>({x:r.date,y:r.value})),t.u)}</div>`}).join("");
+  return `<div class="pcard"><b>${esc(t.n)}</b> <small>${t.g}</small><p>آخر نتيجة: ${l.value} ${t.u} (${l.date}) · ${st}${rankTxt(id,tid,l.value,t.dir)}</p>${lineChart(rs.map(r=>({x:r.date,y:r.value})),t.u)}</div>`}).join("");
  const ex=DB.PerformanceProfiles.find(p=>p.athlete==id)||{};
  draw(pname(a),`<div class="note">${a.age||"?"} سنة · ${esc(a.pos||"")}${a.h?` · ${a.h} سم`:""}${a.w?` · ${a.w} كجم`:""}</div><a class="btn" href="#/test-log/${id}">+ تسجيل اختبار</a><a class="btn" href="#/report/${id}">تقرير اللاعب (طباعة/PDF)</a>${prof||'<div class="note">لا اختبارات مسجلة. التقييم هنا مقارنة اللاعب بنفسه فقط، بلا معايير عمرية مخترعة.</div>'}
  <h3>نقاط القوة / التحسين / الأهداف (ملاحظات المدرب)</h3><textarea id="s" placeholder="نقاط القوة">${esc(ex.s||"")}</textarea><textarea id="i" placeholder="نقاط التحسين">${esc(ex.i||"")}</textarea><textarea id="g" placeholder="الأهداف القادمة">${esc(ex.g||"")}</textarea><button class="btn" id="sv">حفظ الملاحظات</button><button class="btn danger" id="del">حذف اللاعب وبياناته</button>`,"#/players");
