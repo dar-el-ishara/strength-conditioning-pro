@@ -1285,7 +1285,7 @@ R["/session"]=()=>{draw("مصمم حصة الإعداد البدني",`<form id=
   $("#sv").onclick=()=>{if(s!=SS.total)return toast("مجموع الأزمنة لا يطابق زمن الحصة");DB.TrainingSessions.push({id:uid("s"),date:today(),goal:$("#goal").value,age:$("#age").value,total:SS.total,blocks:JSON.parse(JSON.stringify(SS.blocks))});save();toast("تم حفظ الحصة");setTimeout(()=>{try{R["/session"]()}catch(e){}},400)}};
  document.querySelectorAll(".blks a").forEach(a=>a.onclick=()=>{SS.blocks.push({k:a.dataset.b,min:10});rend()});
  $("#goal").oninput=e=>{SS.goal=e.target.value};$("#age").oninput=e=>{SS.age=e.target.value};
- document.querySelectorAll(".tpls a[data-t]").forEach(a=>a.onclick=()=>{const t=TPL.find(x=>x.id==a.dataset.t);if(!t)return;SS.total=t.tot;SS.blocks=t.b.map(x=>({k:x[0],min:x[1]}));const ti=$("#tot");if(ti)ti.value=t.tot;const g=$("#goal");if(g&&!g.value){g.value=t.ar;SS.goal=t.ar}rend();toast("تم تطبيق قالب: "+t.ar)});
+ document.querySelectorAll(".tpls a[data-t]").forEach(a=>a.onclick=()=>{const t=TPL.find(x=>x.id==a.dataset.t);if(!t)return;SS.total=t.tot;SS.blocks=t.b.map(x=>({k:x[0],min:x[1]}));const ti=$("#tot");if(ti)ti.value=t.tot;const g=$("#goal"),cur=g?g.value.trim():"";if(g&&(!cur||TPL.some(x=>x.ar==cur))){g.value=t.ar;SS.goal=t.ar}rend();toast("تم تطبيق قالب: "+t.ar)});
  $("#tot").oninput=e=>{SS.total=+e.target.value||0;rend()};
  $("#bl").addEventListener("change",e=>{const t=e.target;if(t.dataset.f){const b=SS.blocks[+t.dataset.i];b[t.dataset.f]=t.value;if(t.dataset.f=="ex"&&EXB[t.value]){const d=EXB[t.value].dose;b.sets=d[0];b.reps=d[1];b.rest=d[2];b.int=d[3]}rend()}});
  $("#bl").addEventListener("click",e=>{const r=e.target.dataset.r;if(r!=null){SS.blocks.splice(+r,1);rend()}});rend();
