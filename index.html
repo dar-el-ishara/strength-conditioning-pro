@@ -33,6 +33,8 @@ input,select,textarea{width:100%;background:var(--c);border:1px solid #26345c;co
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--gd);color:#1a0f00;padding:8px 18px;border-radius:99px;font-weight:700;z-index:99}
 .lock{text-align:center;padding-top:30vh}.sw{display:flex;gap:8px;align-items:center;color:var(--tx)}.sw input{width:auto}
 @media print{body{background:#fff;color:#000}#nav,.top .back,.btn,.x,select{display:none!important}.pcard,.note,.tb{background:#fff;color:#000;border:1px solid #ccc}a{color:#000}.top{position:static;background:#fff;color:#000}h3{color:#000}}
+
+.wkrow{display:flex;gap:8px;align-items:center;border-bottom:1px solid #1f2b4d;padding:4px 0}.wkrow a{flex:1;min-height:40px;display:flex;align-items:center;color:var(--tx);text-decoration:none;font-size:14px}.pcard select{margin-top:8px}
 </style></head><body><div id="view"></div><nav id="nav"></nav>
 <script>window.REFS=[
  {
@@ -1119,7 +1121,7 @@ const REF={}; (window.REFS||[]).forEach(r=>REF[r.id]=r);
 const LSB={}; LS.forEach(l=>LSB[l.id]=l);
 const EXB={}; EX.forEach(e=>EXB[e.id]=e);
 // ===== قاعدة البيانات المحلية =====
-const TABLES=["Users","Athletes","Teams","AgeGroups","PhysicalPrograms","TrainingSessions","Exercises","ExerciseCategories","TrainingPlans","PeriodizationPlans","TrainingLoads","PhysicalTests","TestResults","PerformanceProfiles","Attendance","Videos","Courses","Lessons","References","ProgressRecords"];
+const TABLES=["Users","Athletes","Teams","AgeGroups","PhysicalPrograms","TrainingSessions","Exercises","ExerciseCategories","TrainingPlans","PeriodizationPlans","TrainingLoads","PhysicalTests","TestResults","PerformanceProfiles","Attendance","Videos","Courses","Lessons","References","ProgressRecords","WeekPlans"];
 let DB; try{DB=JSON.parse(localStorage.getItem("scpro_db")||"{}")}catch(e){DB={}}
 TABLES.forEach(t=>{if(!Array.isArray(DB[t]))DB[t]=[]});
 if(!DB.Settings)DB.Settings={pin:null,privacy:false};
@@ -1298,6 +1300,37 @@ R["/session-view"]=id=>{const s=DB.TrainingSessions.find(x=>x.id==id);if(!s)retu
  $("#sprint").onclick=printPage;
  $("#sdel").onclick=()=>{if(confirm("حذف هذه الحصة؟")){DB.TrainingSessions=DB.TrainingSessions.filter(x=>x.id!=id);save();toast("تم الحذف");location.hash="#/session"}}};
 
+// خطة الأسبوع
+const DAR=["الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"];
+let WP={week:null};
+const ymd=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+function wkStart(d){const x=new Date((d||today())+"T00:00:00");const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return ymd(x)}
+function addDays(d,n){const x=new Date(d+"T00:00:00");x.setDate(x.getDate()+n);return ymd(x)}
+R["/week"]=()=>{
+ const wk=WP.week||wkStart(today());
+ let plan=DB.WeekPlans.find(p=>p.week==wk);if(!plan)plan={id:"w"+wk,week:wk,items:[]};
+ const sess=DB.TrainingSessions;
+ const mins=sid=>{const x=sess.find(s=>s.id==sid);return x?(+x.total||0):0};
+ const total=plan.items.reduce((a,i)=>a+mins(i.sid),0);
+ const dayHtml=Array.from({length:7},(_,d)=>{
+  const date=addDays(wk,d),its=plan.items.map((i,ix)=>({i,ix})).filter(o=>o.i.day==d);
+  const dm=its.reduce((a,o)=>a+mins(o.i.sid),0);
+  return `<div class="pcard"><b>${DAR[d]} · ${date.slice(5)}</b>${its.length?`<small> · ${dm} دقيقة</small>`:""}
+   ${its.map(o=>{const x=sess.find(s=>s.id==o.i.sid);return `<div class="wkrow"><a href="#/session-view/${o.i.sid}">${esc(x?(x.goal||"حصة"):"حصة محذوفة")}${x?" · "+x.total+" د":""}</a><button class="x" data-del="${o.ix}">حذف</button></div>`}).join("")}
+   ${sess.length?`<select data-add="${d}" aria-label="أضف حصة إلى ${DAR[d]}"><option value="">أضف حصة...</option>${sess.map(x=>`<option value="${x.id}">${esc((x.goal||"حصة")+" · "+x.total+" د · "+x.date)}</option>`).join("")}</select>`:""}
+  </div>`}).join("");
+ draw("خطة الأسبوع",`<label>بداية الأسبوع (الاثنين)<input id="wk" type="date" value="${wk}"></label>
+  <div class="note ${total?"":"warn"}">مجموع الأسبوع: <b>${total}</b> دقيقة · ${plan.items.length} حصة. الخطة تخطيطية، وتوزيع الحصص على الأيام قرار المدرب.</div>
+  ${sess.length?"":'<div class="note warn">لا حصص محفوظة بعد. أنشئ حصة من مصمم الحصص ثم أضفها هنا.</div>'}${dayHtml}<button class="btn" id="wpr">طباعة / PDF</button>`,"#/tools");
+ $("#wk").onchange=e=>{WP.week=wkStart(e.target.value||today());R["/week"]()};
+ view.querySelectorAll("select[data-add]").forEach(sel=>sel.onchange=e=>{
+  if(!e.target.value)return;
+  if(!DB.WeekPlans.find(p=>p.week==wk))DB.WeekPlans.push(plan);
+  plan.items.push({day:+sel.dataset.add,sid:e.target.value});save();R["/week"]()});
+ view.querySelectorAll("button[data-del]").forEach(b=>b.onclick=()=>{plan.items.splice(+b.dataset.del,1);save();R["/week"]()});
+ $("#wpr").onclick=printPage;
+};
+
 // المساعد
 const QS=["صمم برنامج سرعة للاعبي كرة القدم","كيف أطور التسارع؟","اشرح الفرق بين القوة والقدرة العضلية","كيف أختبر الرشاقة؟","ما الفرق بين HIIT وRepeated Sprint Training؟","كيف أضع برنامج إعداد بدني لعمر 14 سنة؟","كيف أنظم القوة مع مباريات الأسبوع؟"];
 const QMAP=[[/برنامج.*سرعة|speed program/i,"form:speed"],[/تسارع/,"sp2"],[/قوة.*قدرة|قدرة.*قوة/,"bm3"],[/رشاقة.*اخت|اخت.*رشاقة|اختبر/,"ag1|ttest"],[/hiit|rsa|انطلاقات/i,"en2"],[/14|عمر|ناشئ/,"form:general"],[/مباري|أسبوع/,"pr3"],[/تعاف|استشف|recovery/i,"a3"],[/هبوط|الهبوط|القفز|landing/i,"b5"],[/إحماء|احماء|warm.?up/i,"a4"]];
@@ -1313,12 +1346,12 @@ R["/assistant"]=()=>{draw("المساعد الذكي (قائم على قواعد
 // فيديو ومراجع وإعدادات
 R["/videos"]=()=>{const g={};VID.forEach(v=>(g[v[3]]=g[v[3]]||[]).push(v));draw("مكتبة الفيديوهات",`<div class="note warn">${esc(VIDNOTE)}</div>`+Object.keys(g).map(k=>`<h3>${k}</h3>`+g[k].map(v=>`<a class="row" href="https://www.youtube.com/watch?v=${v[0]}"><span dir="ltr" style="text-align:left">${esc(v[2])}<small>${esc(v[1])} · المستوى: ${v[4]}</small></span></a>`).join("")).join(""),"#/more")};
 R["/refs"]=()=>draw("المراجع العلمية",`<div class="note">${REFS.length} مرجعاً. بيانات كل مرجع (المؤلفون، السنة، العنوان، المجلة، DOI) مأخوذة من سجل Crossref، ونوع الدليل وحدوده كتبتها بصياغتنا وتحتاج مراجعة متخصص. الجهات: NSCA وUKSCA وACSM وBJSM وSports Medicine وغيرها حسب الدراسة؛ لم نُدرج مصدراً لا نستطيع تحديد رابطه.</div>`+REFS.map(r=>`<div class="pcard"><a href="${esc(r.url)}"><b>${esc(r.title)}</b></a><p>${esc(r.authors)} · ${r.year} · <i>${esc(r.journal)}</i></p><small>DOI: ${esc(r.doi)} · ${esc(r.type)}</small><p><small>حدود النتائج: ${esc(r.limits)}</small></p></div>`).join("")+`<h3>روابط رسمية</h3>`+EXTRA_LINKS.map(l=>`<a class="row" href="${l[1]}"><span>${esc(l[0])}</span></a>`).join(""),"#/more");
-R["/tools"]=()=>draw("الأدوات والمختبرات",`<div class="grid">${card("#/players","اللاعبون","ملفات بدنية",'☺')}${card("#/tests","الاختبارات","",'⏱')}${card("#/loads","الأحمال","",'▥')}${card("#/program","مصمم البرامج","",'✎')}${card("#/session","مصمم الحصص","",'⏲')}${card("#/assistant","المساعد","",'✦')}${card("#/biomotor","القدرات","",'⚡')}${card("#/football","كرة القدم","",'⚽')}${card("#/youth","الناشئون","",'☺')}${card("#/lab/SP","السرعة","",'➤')}${card("#/lab/PL","البليومتري","",'⤒')}${card("#/lab/AG","الرشاقة","",'↯')}${card("#/lab/EN","التحمل","",'∞')}${card("#/lab/ST","القوة","",'▣')}${card("#/lab/PR","التخطيط","",'▦')}${card("#/lab/IN","الوقاية","",'✚')}${card("#/lab/NU","التغذية","",'◉')}</div>`);
+R["/tools"]=()=>draw("الأدوات والمختبرات",`<div class="grid">${card("#/players","اللاعبون","ملفات بدنية",'☺')}${card("#/tests","الاختبارات","",'⏱')}${card("#/loads","الأحمال","",'▥')}${card("#/program","مصمم البرامج","",'✎')}${card("#/session","مصمم الحصص","",'⏲')}${card("#/week","خطة الأسبوع","",'▦')}${card("#/assistant","المساعد","",'✦')}${card("#/biomotor","القدرات","",'⚡')}${card("#/football","كرة القدم","",'⚽')}${card("#/youth","الناشئون","",'☺')}${card("#/lab/SP","السرعة","",'➤')}${card("#/lab/PL","البليومتري","",'⤒')}${card("#/lab/AG","الرشاقة","",'↯')}${card("#/lab/EN","التحمل","",'∞')}${card("#/lab/ST","القوة","",'▣')}${card("#/lab/PR","التخطيط","",'▦')}${card("#/lab/IN","الوقاية","",'✚')}${card("#/lab/NU","التغذية","",'◉')}</div>`);
 R["/more"]=()=>draw("المزيد",card("#/videos","مكتبة الفيديو",VID.length+" فيديو موثق",'▶')+card("#/refs","المراجع العلمية",REFS.length+" مرجع",'❡')+card("#/settings","الإعدادات والخصوصية","",'⚙')+card("#/status","حالة التطبيق (المكتمل والناقص)","",'✔'));
 R["/settings"]=()=>{draw("الإعدادات والخصوصية",`<div class="note warn">كل البيانات محفوظة على هذا الجهاز فقط (التخزين المحلي) وتعمل دون اتصال. لا يوجد خادم أو حسابات متعددة، لذلك الصلاحيات هنا محدودة بقفل شخصي ووضع خصوصية.</div><label class="sw"><input type="checkbox" id="pv" ${DB.Settings.privacy?"checked":""}> وضع الخصوصية (إخفاء أسماء اللاعبين واختصارها)</label><h3>قفل التطبيق (رمز PIN)</h3><input id="pin" type="password" aria-label="رمز PIN جديد" placeholder="رمز جديد (4 أرقام أو أكثر)"><button class="btn" id="spin">${DB.Settings.pin?"تغيير الرمز":"تفعيل القفل"}</button>${DB.Settings.pin?'<button class="btn" id="rpin">إلغاء القفل</button>':""}<div class="note">القفل بسيط لمنع الاطلاع العابر، وليس تشفيراً قوياً للبيانات.</div><h3>البيانات</h3><button class="btn" id="exp">نسخ البيانات كنص (JSON)</button><textarea id="jx" style="display:none" readonly></textarea><h3>استعادة نسخة</h3><textarea id="imp" aria-label="نص النسخة الاحتياطية" placeholder="الصق هنا نص النسخة الاحتياطية (JSON)"></textarea><button class="btn" id="restore">استعادة من نسخة</button><div class="note">الاستعادة تستبدل كل البيانات الحالية على هذا الجهاز. تحقق من النسخة قبل المتابعة.</div><button class="btn danger" id="wipe">حذف كل بيانات التطبيق</button>`,"#/more");
  $("#pv").onchange=e=>{DB.Settings.privacy=e.target.checked;save()};$("#spin").onclick=()=>{const v=$("#pin").value;if(v.length<4)return toast("4 أرقام على الأقل");DB.Settings.pin=hash(v);save();toast("تم تفعيل القفل");R["/settings"]()};if($("#rpin"))$("#rpin").onclick=()=>{DB.Settings.pin=null;save();R["/settings"]()};
  $("#exp").onclick=()=>{const t=$("#jx");t.style.display="block";t.value=JSON.stringify(DB);t.select();try{document.execCommand("copy");toast("تم النسخ")}catch(e){}};$("#restore").onclick=()=>{const raw=($("#imp").value||"").trim();if(!raw)return toast("الصق نص النسخة أولاً");let o;try{o=JSON.parse(raw)}catch(e){return toast("النص ليس JSON صالحاً")};if(!o||typeof o!=="object"||Array.isArray(o))return toast("الملف لا يحتوي كائناً صالحاً");const known=["Athletes","PhysicalPrograms","TestResults","TrainingLoads","TrainingSessions","PerformanceProfiles","ProgressRecords","Exercises","Users","Teams"];if(!known.some(k=>Array.isArray(o[k]))||typeof o.Settings!=="object")return toast("هذه ليست نسخة من بيانات التطبيق");if(!confirm("استبدال كل البيانات الحالية بهذه النسخة؟"))return;DB=o;save();toast("تمت الاستعادة");setTimeout(()=>location.reload(),600)};$("#wipe").onclick=()=>{if(confirm("حذف كل البيانات نهائياً؟")){localStorage.removeItem("scpro_db");location.reload()}}};
-R["/status"]=()=>draw("حالة التطبيق",`<div class="pcard"><b>مكتمل ومُختبر منطقياً</b><ul><li>لوحة القيادة ببيانات المستخدم فقط</li><li>${LS.length} درساً في 4 مستويات و10 مختبرات مع أسئلة ومراجع</li><li>${EX.length} تمريناً بكل الحقول المطلوبة وإضافة تمرين مخصص</li><li>الاختبارات (${TESTS.length}) مع تسجيل وحساب ورسوم مقارنة</li><li>تسجيل الأحمال وحساب الحمل والرتابة والجهد</li><li>مصمم برامج (تعديل، حفظ، نسخ، مقارنة، بديل، طباعة/PDF)</li><li>مصمم حصص بمطابقة الأزمنة</li><li>ملفات اللاعبين ورسوم التطور</li><li>مساعد قائم على قواعد</li></ul></div><div class="pcard"><b>ناقص أو محدود</b><ul><li>الرسوم توضيحية أصلية لنمط الحركة متاحة لكل تمرين (ليست تصويراً دقيقاً للأداء)، والفيديو الموثق لبعض التمارين فقط</li><li>الفيديوهات تفتح في يوتيوب خارج التطبيق</li><li>لا خادم ولا حسابات وصلاحيات متعددة الأدوار</li><li>لا معايير عمرية للاختبارات (عمداً)</li><li>بعض الاختبارات بلا مرجع محكم: معلّمة تحتاج مراجعة</li><li>المحتوى العلمي كُتب بصياغتنا ويحتاج مراجعة متخصص</li><li>لم يُجرَّب على هاتف حقيقي بعد</li></ul></div>`,"#/more");
+R["/status"]=()=>draw("حالة التطبيق",`<div class="pcard"><b>مكتمل ومُختبر منطقياً</b><ul><li>لوحة القيادة ببيانات المستخدم فقط</li><li>${LS.length} درساً في 4 مستويات و10 مختبرات مع أسئلة ومراجع</li><li>${EX.length} تمريناً بكل الحقول المطلوبة وإضافة تمرين مخصص</li><li>الاختبارات (${TESTS.length}) مع تسجيل وحساب ورسوم مقارنة</li><li>تسجيل الأحمال وحساب الحمل والرتابة والجهد</li><li>مصمم برامج (تعديل، حفظ، نسخ، مقارنة، بديل، طباعة/PDF)</li><li>مصمم حصص بمطابقة الأزمنة وقوالب جاهزة</li><li>خطة أسبوعية تجمع الحصص المحفوظة على أيام الأسبوع مع الطباعة</li><li>ملفات اللاعبين ورسوم التطور</li><li>مساعد قائم على قواعد</li></ul></div><div class="pcard"><b>ناقص أو محدود</b><ul><li>الرسوم توضيحية أصلية لنمط الحركة متاحة لكل تمرين (ليست تصويراً دقيقاً للأداء)، والفيديو الموثق لبعض التمارين فقط</li><li>الفيديوهات تفتح في يوتيوب خارج التطبيق</li><li>لا خادم ولا حسابات وصلاحيات متعددة الأدوار</li><li>لا معايير عمرية للاختبارات (عمداً)</li><li>بعض الاختبارات بلا مرجع محكم: معلّمة تحتاج مراجعة</li><li>المحتوى العلمي كُتب بصياغتنا ويحتاج مراجعة متخصص</li><li>لم يُجرَّب على هاتف حقيقي بعد</li></ul></div>`,"#/more");
 
 // ===== التوجيه والقفل =====
 function route(){const h=(location.hash||"#/").slice(1);const p=h.split("/").filter(Boolean);const base="/"+(p[0]||"");const fn=R[base]||R["/"];try{fn(...p.slice(1))}catch(e){view.innerHTML='<main><div class="note warn">خطأ: '+esc(e.message)+'</div><a class="btn" href="#/">الرئيسية</a></main>'}}
