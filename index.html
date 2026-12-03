@@ -681,9 +681,33 @@ input,select,textarea{width:100%;background:var(--c);border:1px solid #26345c;co
   "type": "مراجعة منهجية",
   "limits": "البروتوكولات المدروسة تختلف في المدة والشدة؛ الأثر يختلف بين الأفراد.",
   "verified": "Crossref"
+ },
+ {
+  "id": "collins2020",
+  "authors": "Collins J, Maughan RJ, Gleeson M وآخرون",
+  "year": 2020,
+  "title": "UEFA expert group statement on nutrition in elite football. Current evidence to inform practical recommendations and guide future research",
+  "journal": "British Journal of Sports Medicine",
+  "doi": "10.1136/bjsports-2019-101961",
+  "url": "https://doi.org/10.1136/bjsports-2019-101961",
+  "type": "بيان خبراء",
+  "limits": "خاص بلاعبي النخبة في أوروبا؛ اللاعب الناشئ أو الهاوي يحتاج كميات أقل، والتطبيق لا يقدم خطة غذائية فردية.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "thomas2016",
+  "authors": "Thomas DT, Erdman KA, Burke LM",
+  "year": 2016,
+  "title": "Nutrition and Athletic Performance (position stand)",
+  "journal": "Medicine & Science in Sports & Exercise",
+  "doi": "10.1249/MSS.0000000000000852",
+  "url": "https://doi.org/10.1249/MSS.0000000000000852",
+  "type": "بيان موقف",
+  "limits": "توصيات عامة للرياضيين؛ الحالات الطبية والحساسيات تحتاج أخصائي تغذية أو طبيباً.",
+  "verified": "Crossref"
  }
 ];
-</script><script src="lessons1.js?v=9e05b876"></script><script src="lessons2.js?v=d417f0f9"></script><script>// تصنيفات المكتبة الاثنا عشر
+</script><script src="lessons1.js?v=9e05b876"></script><script src="lessons2.js?v=051574f3"></script><script>// تصنيفات المكتبة الاثنا عشر
 window.CATS = [
  ["str","تمارين القوة","Strength"],["spd","تمارين السرعة","Speed"],["acc","تمارين التسارع","Acceleration"],["agi","تمارين الرشاقة","Agility"],
  ["pow","تمارين القدرة الانفجارية","Explosive Power"],["end","تمارين التحمل","Endurance"],["bal","تمارين التوازن","Balance"],["crd","تمارين التوافق","Coordination"],
@@ -833,7 +857,7 @@ window.PATS = {squat:"قرفصاء",hinge:"مفصلة",lunge:"طعن",push:"دف
 </script><script>window.TRACKS = {
  L1:["المستوى 1: مبادئ التدريب","Level 1"],L2:["المستوى 2: فسيولوجيا التدريب","Level 2"],L3:["المستوى 3: الميكانيكا الحيوية","Level 3"],L4:["المستوى 4: علم الحركة","Level 4"],
  BM:["مختبر القدرات البدنية","Biomotor Lab"],ST:["مختبر القوة","Strength Lab"],SP:["مركز تطوير السرعة","Speed Center"],PL:["مختبر البليومتري","Plyometrics Lab"],
- AG:["مختبر الرشاقة وتغيير الاتجاه","Agility Lab"],EN:["مختبر التحمل","Endurance Lab"],YT:["إعداد الناشئين","Youth"],TS:["مركز الاختبارات","Testing"],PR:["التخطيط وإدارة الأحمال","Periodization"],IN:["الوقاية والأداء","Prevention"]
+ AG:["مختبر الرشاقة وتغيير الاتجاه","Agility Lab"],EN:["مختبر التحمل","Endurance Lab"],YT:["إعداد الناشئين","Youth"],TS:["مركز الاختبارات","Testing"],PR:["التخطيط وإدارة الأحمال","Periodization"],IN:["الوقاية والأداء","Prevention"],NU:["التغذية والاستشفاء","Nutrition & Recovery"]
 };
 // متطلبات المراكز: وصفية عامة، بلا أرقام ثابتة
 window.POS = [
@@ -1068,10 +1092,10 @@ R["/lesson"]=id=>{const l=LSB[id];if(!l)return R["/academy"]();const p=progress(
  <button class="btn" id="done">${p?"✓ مكتمل":"تحديد الدرس كمكتمل"}</button>`,back);
  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const q=l.q[+b.dataset.q],ok=+b.dataset.j==q[2];b.classList.add(ok?"ok":"bad");if(!ok){const g=b.parentNode.querySelectorAll(".opt")[q[2]];g.classList.add("ok")}b.parentNode.querySelectorAll(".opt").forEach(x=>x.disabled=true)});
  $("#done").onclick=()=>{if(!DB.ProgressRecords.find(r=>r.kind=="lesson"&&r.id==id)){DB.ProgressRecords.push({kind:"lesson",id,date:today()});save()}toast("تم الحفظ");R["/lesson"](id)}};
-const m0=t=>["ST","SP","PL","AG","EN","PR","IN","TS"].includes(t);
+const m0=t=>["ST","SP","PL","AG","EN","PR","IN","NU","TS"].includes(t);
 const labPage=(t,title,extra)=>{const ls=LS.filter(l=>l.t==t);draw(title,ls.map(l=>`<a class="row" href="#/lesson/${l.id}"><span>${esc(l.ar)}<small>${esc(l.en)}</small></span></a>`).join("")+(extra||""),"#/tools")};
 R["/biomotor"]=()=>labPage("BM","مختبر القدرات البدنية",'<div class="note">كل قدرة مرتبطة بمتطلبات كرة القدم الفعلية داخل درسها.</div>');
-R["/lab"]=t=>{if(!m0(t)){location.replace("#/tools");return}const m={ST:"مختبر القوة",SP:"مركز تطوير السرعة",PL:"مختبر البليومتري",AG:"مختبر الرشاقة",EN:"مختبر التحمل",PR:"التخطيط وإدارة الأحمال",IN:"الوقاية والأداء",TS:"مركز الاختبارات"};
+R["/lab"]=t=>{if(!m0(t)){location.replace("#/tools");return}const m={ST:"مختبر القوة",SP:"مركز تطوير السرعة",PL:"مختبر البليومتري",AG:"مختبر الرشاقة",EN:"مختبر التحمل",PR:"التخطيط وإدارة الأحمال",IN:"الوقاية والأداء",NU:"مختبر التغذية والاستشفاء",TS:"مركز الاختبارات"};
  const cmap={ST:["str"],SP:["spd","acc"],PL:["pow"],AG:["agi"],EN:["end"],IN:["prv"]}[t];
  const ex=cmap?EX.filter(e=>e.cats.some(c=>cmap.includes(c))):[];
  labPage(t,m[t]||"مختبر",ex.length?`<h3>تمارين المختبر</h3>`+ex.map(e=>`<a class="row" href="#/ex/${e.id}"><span>${esc(e.ar)}<small dir="ltr">${esc(e.en)}</small></span></a>`).join(""):"")};
@@ -1183,7 +1207,7 @@ R["/assistant"]=()=>{draw("المساعد الذكي (قائم على قواعد
 // فيديو ومراجع وإعدادات
 R["/videos"]=()=>{const g={};VID.forEach(v=>(g[v[3]]=g[v[3]]||[]).push(v));draw("مكتبة الفيديوهات",`<div class="note warn">${esc(VIDNOTE)}</div>`+Object.keys(g).map(k=>`<h3>${k}</h3>`+g[k].map(v=>`<a class="row" href="https://www.youtube.com/watch?v=${v[0]}"><span dir="ltr" style="text-align:left">${esc(v[2])}<small>${esc(v[1])} · المستوى: ${v[4]}</small></span></a>`).join("")).join(""),"#/more")};
 R["/refs"]=()=>draw("المراجع العلمية",`<div class="note">${REFS.length} مرجعاً. بيانات كل مرجع (المؤلفون، السنة، العنوان، المجلة، DOI) مأخوذة من سجل Crossref، ونوع الدليل وحدوده كتبتها بصياغتنا وتحتاج مراجعة متخصص. الجهات: NSCA وUKSCA وACSM وBJSM وSports Medicine وغيرها حسب الدراسة؛ لم نُدرج مصدراً لا نستطيع تحديد رابطه.</div>`+REFS.map(r=>`<div class="pcard"><a href="${esc(r.url)}"><b>${esc(r.title)}</b></a><p>${esc(r.authors)} · ${r.year} · <i>${esc(r.journal)}</i></p><small>DOI: ${esc(r.doi)} · ${esc(r.type)}</small><p><small>حدود النتائج: ${esc(r.limits)}</small></p></div>`).join("")+`<h3>روابط رسمية</h3>`+EXTRA_LINKS.map(l=>`<a class="row" href="${l[1]}"><span>${esc(l[0])}</span></a>`).join(""),"#/more");
-R["/tools"]=()=>draw("الأدوات والمختبرات",`<div class="grid">${card("#/players","اللاعبون","ملفات بدنية",'☺')}${card("#/tests","الاختبارات","",'⏱')}${card("#/loads","الأحمال","",'▥')}${card("#/program","مصمم البرامج","",'✎')}${card("#/session","مصمم الحصص","",'⏲')}${card("#/assistant","المساعد","",'✦')}${card("#/biomotor","القدرات","",'⚡')}${card("#/football","كرة القدم","",'⚽')}${card("#/youth","الناشئون","",'☺')}${card("#/lab/SP","السرعة","",'➤')}${card("#/lab/PL","البليومتري","",'⤒')}${card("#/lab/AG","الرشاقة","",'↯')}${card("#/lab/EN","التحمل","",'∞')}${card("#/lab/ST","القوة","",'▣')}${card("#/lab/PR","التخطيط","",'▦')}${card("#/lab/IN","الوقاية","",'✚')}</div>`);
+R["/tools"]=()=>draw("الأدوات والمختبرات",`<div class="grid">${card("#/players","اللاعبون","ملفات بدنية",'☺')}${card("#/tests","الاختبارات","",'⏱')}${card("#/loads","الأحمال","",'▥')}${card("#/program","مصمم البرامج","",'✎')}${card("#/session","مصمم الحصص","",'⏲')}${card("#/assistant","المساعد","",'✦')}${card("#/biomotor","القدرات","",'⚡')}${card("#/football","كرة القدم","",'⚽')}${card("#/youth","الناشئون","",'☺')}${card("#/lab/SP","السرعة","",'➤')}${card("#/lab/PL","البليومتري","",'⤒')}${card("#/lab/AG","الرشاقة","",'↯')}${card("#/lab/EN","التحمل","",'∞')}${card("#/lab/ST","القوة","",'▣')}${card("#/lab/PR","التخطيط","",'▦')}${card("#/lab/IN","الوقاية","",'✚')}${card("#/lab/NU","التغذية","",'◉')}</div>`);
 R["/more"]=()=>draw("المزيد",card("#/videos","مكتبة الفيديو",VID.length+" فيديو موثق",'▶')+card("#/refs","المراجع العلمية",REFS.length+" مرجع",'❡')+card("#/settings","الإعدادات والخصوصية","",'⚙')+card("#/status","حالة التطبيق (المكتمل والناقص)","",'✔'));
 R["/settings"]=()=>{draw("الإعدادات والخصوصية",`<div class="note warn">كل البيانات محفوظة على هذا الجهاز فقط (التخزين المحلي) وتعمل دون اتصال. لا يوجد خادم أو حسابات متعددة، لذلك الصلاحيات هنا محدودة بقفل شخصي ووضع خصوصية.</div><label class="sw"><input type="checkbox" id="pv" ${DB.Settings.privacy?"checked":""}> وضع الخصوصية (إخفاء أسماء اللاعبين واختصارها)</label><h3>قفل التطبيق (رمز PIN)</h3><input id="pin" type="password" aria-label="رمز PIN جديد" placeholder="رمز جديد (4 أرقام أو أكثر)"><button class="btn" id="spin">${DB.Settings.pin?"تغيير الرمز":"تفعيل القفل"}</button>${DB.Settings.pin?'<button class="btn" id="rpin">إلغاء القفل</button>':""}<div class="note">القفل بسيط لمنع الاطلاع العابر، وليس تشفيراً قوياً للبيانات.</div><h3>البيانات</h3><button class="btn" id="exp">نسخ البيانات كنص (JSON)</button><textarea id="jx" style="display:none" readonly></textarea><h3>استعادة نسخة</h3><textarea id="imp" aria-label="نص النسخة الاحتياطية" placeholder="الصق هنا نص النسخة الاحتياطية (JSON)"></textarea><button class="btn" id="restore">استعادة من نسخة</button><div class="note">الاستعادة تستبدل كل البيانات الحالية على هذا الجهاز. تحقق من النسخة قبل المتابعة.</div><button class="btn danger" id="wipe">حذف كل بيانات التطبيق</button>`,"#/more");
  $("#pv").onchange=e=>{DB.Settings.privacy=e.target.checked;save()};$("#spin").onclick=()=>{const v=$("#pin").value;if(v.length<4)return toast("4 أرقام على الأقل");DB.Settings.pin=hash(v);save();toast("تم تفعيل القفل");R["/settings"]()};if($("#rpin"))$("#rpin").onclick=()=>{DB.Settings.pin=null;save();R["/settings"]()};
