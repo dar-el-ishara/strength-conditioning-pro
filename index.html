@@ -12,7 +12,7 @@ h3{margin:18px 0 6px;font-size:16px;color:var(--gd)}h3 small{color:var(--mu)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .card{background:var(--c);border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;color:var(--tx)}.card b{display:block;font-size:14px}.card small{color:var(--mu);font-size:11px}.ic{width:36px;height:36px;border-radius:10px;background:var(--c2);color:var(--gd);display:grid;place-items:center;font-size:18px;flex:none}
 .row{display:flex;justify-content:space-between;align-items:center;background:var(--c);border-radius:12px;padding:10px 12px;margin:6px 0;color:var(--tx);gap:8px}.row small{display:block;color:var(--mu);font-size:11px}.row b{color:var(--gd)}
-.note{background:var(--c);border-right:3px solid var(--gd);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px}.note.warn{border-color:var(--or);background:#24190f}.note.en{color:var(--mu)}
+.note{background:var(--c);border-right:3px solid var(--gd);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px}.note.warn{border-color:var(--or);background:#24190f}.note.en{color:var(--mu);direction:ltr;text-align:left}
 .pcard{background:var(--c);border-radius:14px;padding:12px;margin:10px 0}.pcard p{margin:6px 0}
 .tb{width:100%;border-collapse:collapse;font-size:13px;background:var(--c);border-radius:10px;overflow:hidden}.tb th,.tb td{padding:6px 8px;border-bottom:1px solid #1f2b4d;text-align:right;vertical-align:top}.tb th{color:var(--gd);white-space:nowrap}
 .tb.v th{width:34%}
@@ -1168,7 +1168,7 @@ R["/academy"]=()=>{const p=progress();draw("الأكاديمية",`<input id="lq
 R["/lesson"]=id=>{const l=LSB[id];if(!l)return R["/academy"]();const p=progress()[id];
  const back=({L1:"#/academy",L2:"#/academy",L3:"#/academy",L4:"#/academy",BM:"#/biomotor"})[l.t]||"#/lab/"+l.t;
  const rel=EX.filter(e=>(l.t=="ST"&&e.cats.includes("str"))||(l.t=="SP"&&(e.cats.includes("spd")||e.cats.includes("acc")))||(l.t=="PL"&&e.cats.includes("pow"))||(l.t=="AG"&&e.cats.includes("agi"))||(l.t=="EN"&&e.cats.includes("end"))||(l.t=="IN"&&e.cats.includes("prv"))).slice(0,6);
- draw(l.ar,`<div class="note en">${esc(l.en)}</div>${l.p.map(x=>`<p>${esc(x)}</p>`).join("")}<h3>نقاط أساسية</h3><ul>${l.k.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+ draw(l.ar,`<div class="note en" dir="ltr">${esc(l.en)}</div>${l.p.map(x=>`<p>${esc(x)}</p>`).join("")}<h3>نقاط أساسية</h3><ul>${l.k.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
  <h3>المصطلحات</h3><table class="tb"><tr><th>English</th><th>عربي</th><th>النطق</th></tr>${l.terms.map(t=>`<tr><td dir="ltr">${esc(t[0])}</td><td>${esc(t[1])}</td><td>${esc(t[2])}</td></tr>`).join("")}</table>
  <h3>مثال رياضي</h3><p>${esc(l.ex)}</p><h3>تطبيق عملي</h3><p>${esc(l.pr)}</p>
  ${rel.length?`<h3>تمارين مرتبطة</h3>${rel.map(e=>`<a class="row" href="#/ex/${e.id}"><span>${esc(e.ar)}<small dir="ltr">${esc(e.en)}</small></span></a>`).join("")}`:""}
