@@ -936,9 +936,10 @@ R["/lesson"]=id=>{const l=LSB[id];if(!l)return R["/academy"]();const p=progress(
  <button class="btn" id="done">${p?"✓ مكتمل":"تحديد الدرس كمكتمل"}</button>`,back);
  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const q=l.q[+b.dataset.q],ok=+b.dataset.j==q[2];b.classList.add(ok?"ok":"bad");if(!ok){const g=b.parentNode.querySelectorAll(".opt")[q[2]];g.classList.add("ok")}b.parentNode.querySelectorAll(".opt").forEach(x=>x.disabled=true)});
  $("#done").onclick=()=>{if(!DB.ProgressRecords.find(r=>r.kind=="lesson"&&r.id==id)){DB.ProgressRecords.push({kind:"lesson",id,date:today()});save()}toast("تم الحفظ");R["/lesson"](id)}};
+const m0=t=>["ST","SP","PL","AG","EN","PR","IN","TS"].includes(t);
 const labPage=(t,title,extra)=>{const ls=LS.filter(l=>l.t==t);draw(title,ls.map(l=>`<a class="row" href="#/lesson/${l.id}"><span>${esc(l.ar)}<small>${esc(l.en)}</small></span></a>`).join("")+(extra||""),"#/tools")};
 R["/biomotor"]=()=>labPage("BM","مختبر القدرات البدنية",'<div class="note">كل قدرة مرتبطة بمتطلبات كرة القدم الفعلية داخل درسها.</div>');
-R["/lab"]=t=>{const m={ST:"مختبر القوة",SP:"مركز تطوير السرعة",PL:"مختبر البليومتري",AG:"مختبر الرشاقة",EN:"مختبر التحمل",PR:"التخطيط وإدارة الأحمال",IN:"الوقاية والأداء",TS:"مركز الاختبارات"};
+R["/lab"]=t=>{if(!m0(t)){location.replace("#/tools");return}const m={ST:"مختبر القوة",SP:"مركز تطوير السرعة",PL:"مختبر البليومتري",AG:"مختبر الرشاقة",EN:"مختبر التحمل",PR:"التخطيط وإدارة الأحمال",IN:"الوقاية والأداء",TS:"مركز الاختبارات"};
  const cmap={ST:["str"],SP:["spd","acc"],PL:["pow"],AG:["agi"],EN:["end"],IN:["prv"]}[t];
  const ex=cmap?EX.filter(e=>e.cats.some(c=>cmap.includes(c))):[];
  labPage(t,m[t]||"مختبر",ex.length?`<h3>تمارين المختبر</h3>`+ex.map(e=>`<a class="row" href="#/ex/${e.id}"><span>${esc(e.ar)}<small dir="ltr">${esc(e.en)}</small></span></a>`).join(""):"")};
