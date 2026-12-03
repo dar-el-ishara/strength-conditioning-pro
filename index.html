@@ -931,9 +931,45 @@ input,select,textarea{width:100%;background:var(--c);border:1px solid #26345c;co
   "type": "مراجعة منهجية بتحليل تلوي",
   "limits": "تخص مكاسب تدريب المقاومة في البالغين الأصحاء، وليست أداء كرة القدم؛ وعدة دراسات ممولة جزئياً من جهات تجارية (مذكور في تضارب المصالح).",
   "verified": "Crossref + PubMed 28698222"
+ },
+ {
+  "id": "claudino2017",
+  "authors": "Claudino JG, Cronin J, Mezêncio B, McMaster DT, McGuigan M, Tricoli V, Amadio AC, Serrão JC",
+  "year": 2017,
+  "title": "The countermovement jump to monitor neuromuscular status: A meta-analysis",
+  "journal": "Journal of Science and Medicine in Sport",
+  "doi": "10.1016/j.jsams.2016.08.011",
+  "url": "https://doi.org/10.1016/j.jsams.2016.08.011",
+  "type": "مراجعة منهجية بتحليل تلوي",
+  "limits": "تحليل تلوي لدراسات متابعة الحالة العصبية العضلية؛ يقارن أعلى قيمة بمتوسط القيم ولا يقدم معايير لكل عمر أو مستوى.",
+  "verified": "Crossref + PubMed 27663764"
+ },
+ {
+  "id": "gathercole2015",
+  "authors": "Gathercole R, Sporer B, Stellingwerff T, Sleivert G",
+  "year": 2015,
+  "title": "Alternative countermovement-jump analysis to quantify acute neuromuscular fatigue",
+  "journal": "International Journal of Sports Physiology and Performance",
+  "doi": "10.1123/ijspp.2013-0413",
+  "url": "https://doi.org/10.1123/ijspp.2013-0413",
+  "type": "دراسة موثوقية وتجربة تعب",
+  "limits": "11 لاعباً من رياضات جماعية بمستوى جامعي، 6 محاولات في 6 زيارات؛ الأرقام تقديرية لعينة صغيرة ولا تُعمَّم على كل الفئات.",
+  "verified": "Crossref + PubMed 24912201"
+ },
+ {
+  "id": "markovic2004",
+  "authors": "Markovic G, Dizdar D, Jukic I, Cardinale M",
+  "year": 2004,
+  "title": "Reliability and factorial validity of squat and countermovement jump tests",
+  "journal": "Journal of Strength and Conditioning Research",
+  "doi": "10.1519/00124278-200408000-00028",
+  "url": "https://doi.org/10.1519/00124278-200408000-00028",
+  "type": "دراسة موثوقية وصلاحية",
+  "limits": "تخص موثوقية الاختبارين والبنية العاملية للقفز، وليست معايير أداء للاعبين.",
+  "verified": "Crossref"
  }
 ];
-</script><script src="lessons1.js?v=9e05b876"></script><script src="lessons2.js?v=d3e56966"></script><script>// تصنيفات المكتبة الاثنا عشر
+</script><script src="lessons1.js?v=9e05b876"></script><script src="lessons2.js?v=7921b6d0"></script><script>// تصنيفات المكتبة الاثنا عشر
 window.CATS = [
  ["str","تمارين القوة","Strength"],["spd","تمارين السرعة","Speed"],["acc","تمارين التسارع","Acceleration"],["agi","تمارين الرشاقة","Agility"],
  ["pow","تمارين القدرة الانفجارية","Explosive Power"],["end","تمارين التحمل","Endurance"],["bal","تمارين التوازن","Balance"],["crd","تمارين التوافق","Coordination"],
@@ -1367,11 +1403,32 @@ R["/player"]=id=>{const a=DB.Athletes.find(x=>x.id==id);if(!a)return R["/players
  $("#del").onclick=()=>{if(!confirm("حذف اللاعب وكل اختباراته وأحماله؟"))return;DB.Athletes=DB.Athletes.filter(x=>x.id!=id);DB.TestResults=DB.TestResults.filter(r=>r.athlete!=id);DB.TrainingLoads=DB.TrainingLoads.filter(r=>r.athlete!=id);save();location.hash="#/players"}};
 
 // الاختبارات
-R["/tests"]=()=>{const g={};TESTS.forEach(t=>(g[t.g]=g[t.g]||[]).push(t));draw("مركز الاختبارات البدنية",`<div class="note warn">لا توجد هنا معايير عمرية أو مستويات احترافية جاهزة لأنها غير موثقة. نفسّر النتائج بمقارنة اللاعب بنفسه عبر الزمن. الاختبارات المعلّمة "تحتاج مراجعة" ليس لها مرجع محكم مضمن.</div><a class="btn" href="#/test-log">+ تسجيل نتيجة اختبار</a>`+Object.keys(g).map(k=>`<h3>${k}</h3>`+g[k].map(t=>`<a class="row" href="#/test/${t.id}"><span>${esc(t.n)}${t.review?' <em class="rv">تحتاج مراجعة</em>':""}<small dir="ltr">${esc(t.en)}</small></span></a>`).join("")).join(""),"#/tools")};
+R["/tests"]=()=>{const g={};TESTS.forEach(t=>(g[t.g]=g[t.g]||[]).push(t));draw("مركز الاختبارات البدنية",`<div class="note warn">لا توجد هنا معايير عمرية أو مستويات احترافية جاهزة لأنها غير موثقة. نفسّر النتائج بمقارنة اللاعب بنفسه عبر الزمن. الاختبارات المعلّمة "تحتاج مراجعة" ليس لها مرجع محكم مضمن.</div><a class="btn" href="#/test-log">+ تسجيل نتيجة اختبار</a><a class="btn" href="#/squad">مقارنة الفريق في اختبار</a>`+Object.keys(g).map(k=>`<h3>${k}</h3>`+g[k].map(t=>`<a class="row" href="#/test/${t.id}"><span>${esc(t.n)}${t.review?' <em class="rv">تحتاج مراجعة</em>':""}<small dir="ltr">${esc(t.en)}</small></span></a>`).join("")).join(""),"#/tools")};
 R["/test"]=id=>{const t=TESTS.find(x=>x.id==id);if(!t)return R["/tests"]();draw(t.n,`<div class="note en" dir="ltr">${esc(t.en)}</div><table class="tb v"><tr><th>الهدف</th><td>${esc(t.aim)}</td></tr><tr><th>الأدوات</th><td>${esc(t.eq)}</td></tr><tr><th>خطوات التنفيذ</th><td>${esc(t.steps)}</td></tr><tr><th>تسجيل النتيجة</th><td>${esc(t.rec)} (الوحدة: ${t.u})</td></tr><tr><th>توحيد الظروف</th><td>${esc(t.std)}</td></tr><tr><th>أخطاء محتملة</th><td>${esc(t.err)}</td></tr><tr><th>التفسير</th><td>قارن اللاعب بنتائجه السابقة بنفس البروتوكول. ${t.dir=="low"?"الأقل زمناً أفضل.":"الأعلى قيمة أفضل."} لا معايير عمرية جاهزة.</td></tr></table>${t.review?'<div class="note warn">تحتاج مراجعة: لا مرجع محكم مضمن.</div>':""}<h3>المراجع</h3>${refsHtml(t.ref)}<a class="btn" href="#/test-log/_/${t.id}">تسجيل نتيجة</a>`,"#/tests")};
 R["/test-log"]=(aid,tid)=>{if(!DB.Athletes.length){draw("تسجيل اختبار",'<div class="note">أضف لاعباً أولاً.</div><a class="btn" href="#/player-new">+ لاعب</a>',"#/tests");return}
  draw("تسجيل نتيجة",`<form id="f"><select name="athlete">${DB.Athletes.map(a=>`<option value="${a.id}" ${a.id==aid?"selected":""}>${esc(pname(a))}</option>`).join("")}</select><select name="test">${TESTS.map(t=>`<option value="${t.id}" ${t.id==tid?"selected":""}>${t.n} (${t.u})</option>`).join("")}</select><input name="value" type="number" step="0.01" placeholder="القيمة" required><input name="date" type="date" value="${today()}"><input name="note" placeholder="ملاحظات الظروف"><button class="btn">حفظ</button></form><div id="calc"></div>`,"#/tests");
  $("#f").onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));d.value=parseFloat(d.value);d.id=uid("r");DB.TestResults.push(d);save();toast("تم تسجيل النتيجة");location.hash="#/player/"+d.athlete}};
+
+// مقارنة الفريق في اختبار واحد (مقارنة داخلية فقط، بلا معايير خارجية)
+let SQUADTEST=null;
+R["/squad"]=()=>{const ids=[...new Set(DB.TestResults.map(r=>r.test))].filter(x=>TESTS.some(t=>t.id==x));
+ if(!ids.length){draw("مقارنة الفريق في اختبار",'<div class="note">لا نتائج مسجلة بعد. سجّل نتائج لاعبين في نفس الاختبار لتظهر المقارنة.</div><a class="btn" href="#/tests">مركز الاختبارات</a>',"#/tests");return}
+ const tid=ids.indexOf(SQUADTEST)>=0?SQUADTEST:ids[0],t=TESTS.find(x=>x.id==tid);
+ const latest={};DB.TestResults.filter(r=>r.test==tid).forEach(r=>{const c=latest[r.athlete];if(!c||String(r.date)>String(c.date))latest[r.athlete]=r});
+ const rows=Object.keys(latest).map(k=>({a:k,v:latest[k].value,d:latest[k].date}));
+ rows.sort((x,y)=>t.dir=="low"?x.v-y.v:y.v-x.v);
+ const v=rows.map(r=>r.v),n=v.length,mean=v.reduce((a,b)=>a+b,0)/n,sd=n>1?Math.sqrt(v.reduce((a,b)=>a+(b-mean)*(b-mean),0)/(n-1)):0;
+ const best=t.dir=="low"?Math.min(...v):Math.max(...v);
+ const body=rows.map((r,i)=>{const a=DB.Athletes.find(x=>x.id==r.a),pct=mean?((r.v-mean)/mean*100):0,dz=n>1&&sd?(r.v-mean)/sd:0;
+  return `<tr><td>${i+1}</td><td>${esc(a?pname(a):"لاعب محذوف")}</td><td>${r.v} ${t.u}</td><td>${r.d}</td><td>${pct>0?"+":""}${pct.toFixed(1)}%</td><td>${n>1&&sd?(dz>0?"+":"")+dz.toFixed(1):"—"}</td></tr>`}).join("");
+ draw("مقارنة الفريق في اختبار",`<form id="sqf"><label>الاختبار<select id="sq" aria-label="اختر الاختبار">${ids.map(x=>{const tt=TESTS.find(y=>y.id==x);return `<option value="${x}" ${x==tid?"selected":""}>${esc(tt.n)} (${tt.u})</option>`}).join("")}</select></label></form>
+ <div class="note">مقارنة داخل الفريق فقط: نفس الاختبار ونفس البروتوكول، بأحدث نتيجة لكل لاعب. لا معايير خارجية ولا مستويات عمرية هنا. ${t.dir=="low"?"الأقل زمناً أفضل، والترتيب يبدأ بالأفضل.":"الأعلى قيمة أفضل، والترتيب يبدأ بالأفضل."}</div>
+ <div class="kpis"><div><b>${n}</b>لاعبون لديهم نتيجة</div><div><b>${mean.toFixed(2)}</b>متوسط ${t.u}</div><div><b>${sd.toFixed(2)}</b>انحراف معياري</div><div><b>${best}</b>أفضل قيمة</div></div>
+ <table class="tb"><tr><th>#</th><th>اللاعب</th><th>آخر نتيجة</th><th>التاريخ</th><th>عن المتوسط</th><th>بالانحرافات</th></tr>${body}</table>
+ ${n<5?'<div class="note warn">عدد اللاعبين قليل: المتوسط والانحراف لا يمثلان الفريق بعد، ولا تُبنى قرارات على مقارنة بين لاعبين فقط.</div>':""}
+ <div class="note">القراءة: قارن اللاعب بخط أساسه أولاً ثم بزملائه في نفس الاختبار. فرق أصغر من خطأ القياس المعتاد للاختبار لا يُقرأ كتغيّر حقيقي.</div>
+ <a class="btn" href="#/test/${tid}">بروتوكول الاختبار</a><a class="btn" href="#/tests">مركز الاختبارات</a>`,"#/tests");
+ if($("#sq"))$("#sq").onchange=e=>{SQUADTEST=e.target.value;R["/squad"]()}};
 
 // الأحمال
 function weekKey(d){const x=new Date(d);const day=(x.getDay()+1)%7;x.setDate(x.getDate()-day);return ymd(x)}
