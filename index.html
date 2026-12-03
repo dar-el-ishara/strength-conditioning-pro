@@ -477,6 +477,30 @@ input,select,textarea{width:100%;background:var(--c);border:1px solid #26345c;co
   "limits": "على أولاد 11-15 سنة؛ توضح أثر النضج على تكيف القوة.",
   "verified": "Crossref"
  }
+, {
+  "id": "cooper1968",
+  "authors": "Cooper KH",
+  "year": 1968,
+  "title": "A Means of Assessing Maximal Oxygen Intake",
+  "journal": "JAMA",
+  "doi": "10.1001/jama.1968.03140030033008",
+  "url": "https://doi.org/10.1001/jama.1968.03140030033008",
+  "type": "ورقة أصلية (تاريخية)",
+  "limits": "تصف الاختبار الأصلي وعلاقته بالقدرة الهوائية؛ بياناتها من عينات محددة تاريخياً ولا تقدم معايير لكل فئة.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "roberts2011",
+  "authors": "Roberts HC, Denison HJ, Martin HJ وآخرون",
+  "year": 2011,
+  "title": "A review of the measurement of grip strength in clinical and epidemiological studies: towards a standardised approach",
+  "journal": "Age and Ageing",
+  "doi": "10.1093/ageing/afr051",
+  "url": "https://doi.org/10.1093/ageing/afr051",
+  "type": "مراجعة منهجية القياس",
+  "limits": "تركز توحيد بروتوكول قياس القبضة في سياقات سريرية ووبائية؛ ليست عن أداء لاعبي كرة القدم.",
+  "verified": "Crossref"
+ }
 ];
 </script><script src="lessons1.js"></script><script src="lessons2.js"></script><script>// تصنيفات المكتبة الاثنا عشر
 window.CATS = [
@@ -640,8 +664,8 @@ window.TESTS = [
  {id:"vj",g:"القدرة",n:"القفز العمودي",en:"Vertical Jump",u:"cm",dir:"high",aim:"قدرة عمودية",eq:"حائط وطباشير أو جهاز",steps:"قياس الوصول ثم قفزة وقياس أعلى لمسة.",rec:"أفضل محاولة.",std:"نفس الطريقة.",err:"خطأ الوصول.",ref:["markovic2007"]},
  {id:"yoyo",g:"التحمل",n:"Yo-Yo IR1",en:"Yo-Yo Intermittent Recovery",u:"m",dir:"high",aim:"تحمل متقطع",eq:"أقماع، صوت الاختبار الرسمي",steps:"جري 2×20 م بإشارات صوتية متصاعدة مع راحة نشطة 10 ث. توقف عند فشل متتالٍ. سجل المسافة الكلية.",rec:"المسافة بالمتر.",std:"نفس الصوت والأرضية.",err:"صوت غير رسمي.",ref:["bangsbo2008"]},
  {id:"beep",g:"التحمل",n:"Beep Test (20 m Shuttle)",en:"Multistage Shuttle Run",u:"level",dir:"high",aim:"قدرة هوائية",eq:"صوت الاختبار، أقماع",steps:"جري ذهاباً وإياباً على 20 م مع إشارات متسارعة. سجل المستوى والتكرار.",rec:"المستوى (مثل 9.5).",std:"نفس الصوت والأرضية.",err:"خطأ العد.",ref:["leger1988"]},
- {id:"cooper",g:"التحمل",n:"اختبار كوبر",en:"Cooper 12-min Run",u:"m",dir:"high",aim:"قدرة هوائية",eq:"مضمار أو مسافة معلمة",steps:"جري أقصى مسافة في 12 دقيقة مع توزيع الجهد. سجل المسافة. مناسب عند ملاءمته للاعب.",rec:"المسافة بالمتر.",std:"نفس المضمار.",err:"بداية سريعة جداً.",ref:[],review:true},
- {id:"grip",g:"القوة",n:"قوة القبضة",en:"Grip Strength",u:"kg",dir:"high",aim:"قوة عامة للقبضة",eq:"Dynamometer",steps:"قياس بوضعية موحدة للذراع وعدة محاولات.",rec:"أفضل محاولة لكل يد.",std:"نفس الوضعية.",err:"تغير الوضعية.",ref:[],review:true},
+ {id:"cooper",g:"التحمل",n:"اختبار كوبر",en:"Cooper 12-min Run",u:"m",dir:"high",aim:"قدرة هوائية",eq:"مضمار أو مسافة معلمة",steps:"جري أقصى مسافة في 12 دقيقة مع توزيع الجهد. سجل المسافة. مناسب عند ملاءمته للاعب.",rec:"المسافة بالمتر.",std:"نفس المضمار.",err:"بداية سريعة جداً.",ref:["cooper1968"]},
+ {id:"grip",g:"القوة",n:"قوة القبضة",en:"Grip Strength",u:"kg",dir:"high",aim:"قوة عامة للقبضة",eq:"Dynamometer",steps:"قياس بوضعية موحدة للذراع وعدة محاولات.",rec:"أفضل محاولة لكل يد.",std:"نفس الوضعية.",err:"تغير الوضعية.",ref:["roberts2011"]},
  {id:"iso",g:"القوة",n:"قوة ثابتة",en:"Isometric Strength Test",u:"kg",dir:"high",aim:"قوة ثابتة",eq:"جهاز قياس قوة",steps:"حسب بروتوكول الجهاز والوضعية المعتمدة.",rec:"أفضل محاولة.",std:"نفس الوضعية.",err:"تغير زاوية المفصل.",ref:[],review:true},
  {id:"submax",g:"القوة",n:"اختبار تحت أقصى",en:"Submaximal Strength Test",u:"kg",dir:"high",aim:"تقدير القوة بأمان",eq:"أوزان",steps:"أداء تكرارات بحمل تحت أقصى بإشراف مؤهل. لا تقدير لـ 1RM هنا.",rec:"الوزن والتكرارات.",std:"نفس التمرين والإيقاع.",err:"تقنية ضعيفة.",ref:["faig2009"],review:true},
  {id:"slb",g:"التوازن",n:"توازن على قدم",en:"Single Leg Balance",u:"s",dir:"high",aim:"توازن ساكن",eq:"ساعة",steps:"الوقوف على قدم واحدة بعينين مفتوحتين وتسجيل الزمن حتى فقدان الثبات.",rec:"زمن كل رجل.",std:"نفس الأرضية.",err:"عدم تحديد معيار الفقد.",ref:[],review:true},
@@ -905,7 +929,7 @@ R["/more"]=()=>draw("المزيد",card("#/videos","مكتبة الفيديو",V
 R["/settings"]=()=>{draw("الإعدادات والخصوصية",`<div class="note warn">كل البيانات محفوظة على هذا الجهاز فقط (التخزين المحلي) وتعمل دون اتصال. لا يوجد خادم أو حسابات متعددة، لذلك الصلاحيات هنا محدودة بقفل شخصي ووضع خصوصية.</div><label class="sw"><input type="checkbox" id="pv" ${DB.Settings.privacy?"checked":""}> وضع الخصوصية (إخفاء أسماء اللاعبين واختصارها)</label><h3>قفل التطبيق (رمز PIN)</h3><input id="pin" type="password" placeholder="رمز جديد (4 أرقام أو أكثر)"><button class="btn" id="spin">${DB.Settings.pin?"تغيير الرمز":"تفعيل القفل"}</button>${DB.Settings.pin?'<button class="btn" id="rpin">إلغاء القفل</button>':""}<div class="note">القفل بسيط لمنع الاطلاع العابر، وليس تشفيراً قوياً للبيانات.</div><h3>البيانات</h3><button class="btn" id="exp">نسخ البيانات كنص (JSON)</button><textarea id="jx" style="display:none" readonly></textarea><button class="btn danger" id="wipe">حذف كل بيانات التطبيق</button>`,"#/more");
  $("#pv").onchange=e=>{DB.Settings.privacy=e.target.checked;save()};$("#spin").onclick=()=>{const v=$("#pin").value;if(v.length<4)return toast("4 أرقام على الأقل");DB.Settings.pin=hash(v);save();toast("تم تفعيل القفل");R["/settings"]()};if($("#rpin"))$("#rpin").onclick=()=>{DB.Settings.pin=null;save();R["/settings"]()};
  $("#exp").onclick=()=>{const t=$("#jx");t.style.display="block";t.value=JSON.stringify(DB);t.select();try{document.execCommand("copy");toast("تم النسخ")}catch(e){}};$("#wipe").onclick=()=>{if(confirm("حذف كل البيانات نهائياً؟")){localStorage.removeItem("scpro_db");location.reload()}}};
-R["/status"]=()=>draw("حالة التطبيق",`<div class="pcard"><b>مكتمل ومُختبر منطقياً</b><ul><li>لوحة القيادة ببيانات المستخدم فقط</li><li>${LS.length} درساً في 4 مستويات و10 مختبرات مع أسئلة ومراجع</li><li>${EX.length} تمريناً بكل الحقول المطلوبة وإضافة تمرين مخصص</li><li>الاختبارات (${TESTS.length}) مع تسجيل وحساب ورسوم مقارنة</li><li>تسجيل الأحمال وحساب الحمل والرتابة والجهد</li><li>مصمم برامج (تعديل، حفظ، نسخ، مقارنة، بديل، طباعة/PDF)</li><li>مصمم حصص بمطابقة الأزمنة</li><li>ملفات اللاعبين ورسوم التطور</li><li>مساعد قائم على قواعد</li></ul></div><div class="pcard"><b>ناقص أو محدود</b><ul><li>لا رسوم تصوير لأداء كل تمرين، فقط رمز نمط الحركة، والفيديو للبعض فقط</li><li>الفيديوهات تفتح في يوتيوب خارج التطبيق</li><li>لا خادم ولا حسابات وصلاحيات متعددة الأدوار</li><li>لا معايير عمرية للاختبارات (عمداً)</li><li>بعض الاختبارات بلا مرجع محكم: معلّمة تحتاج مراجعة</li><li>المحتوى العلمي كُتب بصياغتنا ويحتاج مراجعة متخصص</li><li>لم يُجرَّب على هاتف حقيقي بعد</li></ul></div>`,"#/more");
+R["/status"]=()=>draw("حالة التطبيق",`<div class="pcard"><b>مكتمل ومُختبر منطقياً</b><ul><li>لوحة القيادة ببيانات المستخدم فقط</li><li>${LS.length} درساً في 4 مستويات و10 مختبرات مع أسئلة ومراجع</li><li>${EX.length} تمريناً بكل الحقول المطلوبة وإضافة تمرين مخصص</li><li>الاختبارات (${TESTS.length}) مع تسجيل وحساب ورسوم مقارنة</li><li>تسجيل الأحمال وحساب الحمل والرتابة والجهد</li><li>مصمم برامج (تعديل، حفظ، نسخ، مقارنة، بديل، طباعة/PDF)</li><li>مصمم حصص بمطابقة الأزمنة</li><li>ملفات اللاعبين ورسوم التطور</li><li>مساعد قائم على قواعد</li></ul></div><div class="pcard"><b>ناقص أو محدود</b><ul><li>الرسوم توضيحية أصلية لنمط الحركة متاحة لكل تمرين (ليست تصويراً دقيقاً للأداء)، والفيديو الموثق لبعض التمارين فقط</li><li>الفيديوهات تفتح في يوتيوب خارج التطبيق</li><li>لا خادم ولا حسابات وصلاحيات متعددة الأدوار</li><li>لا معايير عمرية للاختبارات (عمداً)</li><li>بعض الاختبارات بلا مرجع محكم: معلّمة تحتاج مراجعة</li><li>المحتوى العلمي كُتب بصياغتنا ويحتاج مراجعة متخصص</li><li>لم يُجرَّب على هاتف حقيقي بعد</li></ul></div>`,"#/more");
 
 // ===== التوجيه والقفل =====
 function route(){const h=(location.hash||"#/").slice(1);const p=h.split("/").filter(Boolean);const base="/"+(p[0]||"");const fn=R[base]||R["/"];try{fn(...p.slice(1))}catch(e){view.innerHTML='<main><div class="note warn">خطأ: '+esc(e.message)+'</div><a class="btn" href="#/">الرئيسية</a></main>'}}
