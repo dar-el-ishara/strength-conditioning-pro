@@ -160,6 +160,18 @@ input,select,textarea{width:100%;background:var(--c);border:1px solid #26345c;co
   "verified": "Crossref"
  },
  {
+  "id": "ford2010",
+  "authors": "Ford PR, Yates I, Williams AM",
+  "year": 2010,
+  "title": "An analysis of practice activities and instructional behaviours used by youth soccer coaches during practice: Exploring the link between science and application",
+  "journal": "Journal of Sports Sciences",
+  "doi": "10.1080/02640410903582750",
+  "url": "https://doi.org/10.1080/02640410903582750",
+  "type": "دراسة وصفية (تحليل ممارسات تدريب)",
+  "limits": "تحليل وصفي لعينة من حصص مدربي الناشئين في أكاديميات إنجليزية؛ يصف الواقع ولا يثبت أن تغيير الأسلوب يحسّن الأداء تلقائياً.",
+  "verified": "Crossref"
+ },
+ {
   "id": "dossantos2019",
   "authors": "Dos'Santos T, Thomas C, Jones PA وآخرون",
   "year": 2019,
@@ -169,6 +181,18 @@ input,select,textarea{width:100%;background:var(--c);border:1px solid #26345c;co
   "url": "https://doi.org/10.1519/jsc.0000000000002438",
   "type": "دراسة قياسية (تطبيقية)",
   "limits": "ركزت على مؤشر عجز تغيير الاتجاه لدى رياضيي الفرق؛ لا يغني عن تقييم الفرد.",
+  "verified": "Crossref"
+ },
+ {
+  "id": "wulf2016",
+  "authors": "Wulf G, Lewthwaite R",
+  "year": 2016,
+  "title": "Optimizing performance through intrinsic motivation and attention for learning: The OPTIMAL theory of motor learning",
+  "journal": "Psychonomic Bulletin & Review",
+  "doi": "10.3758/s13423-015-0999-9",
+  "url": "https://doi.org/10.3758/s13423-015-0999-9",
+  "type": "مراجعة نظرية (نظرية التعلم الحركي)",
+  "limits": "نظرية تجمع أدلة معظمها مهام حركية بسيطة في المختبر؛ تطبيقها في كرة القدم يحتاج تحققاً ميدانياً ولا تعني أن كل تدريب يجب أن يكون موجهاً خارجياً.",
   "verified": "Crossref"
  },
  {
@@ -1029,7 +1053,7 @@ input,select,textarea{width:100%;background:var(--c);border:1px solid #26345c;co
   "verified": "Crossref + PubMed 29773536 + نص المقال المتاح"
  }
 ];
-</script><script src="lessons1.js?v=9e05b876"></script><script src="lessons2.js?v=c77fd6c3"></script><script>// تصنيفات المكتبة الاثنا عشر
+</script><script src="lessons1.js?v=c5120a7f"></script><script src="lessons2.js?v=c77fd6c3"></script><script>// تصنيفات المكتبة الاثنا عشر
 window.CATS = [
  ["str","تمارين القوة","Strength"],["spd","تمارين السرعة","Speed"],["acc","تمارين التسارع","Acceleration"],["agi","تمارين الرشاقة","Agility"],
  ["pow","تمارين القدرة الانفجارية","Explosive Power"],["end","تمارين التحمل","Endurance"],["bal","تمارين التوازن","Balance"],["crd","تمارين التوافق","Coordination"],
@@ -1639,7 +1663,7 @@ R["/more"]=()=>draw("المزيد",card("#/search","البحث الشامل","د
 R["/settings"]=()=>{draw("الإعدادات والخصوصية",`<div class="note warn">كل البيانات محفوظة على هذا الجهاز فقط (التخزين المحلي) وتعمل دون اتصال. لا يوجد خادم أو حسابات متعددة، لذلك الصلاحيات هنا محدودة بقفل شخصي ووضع خصوصية.</div><label class="sw"><input type="checkbox" id="pv" ${DB.Settings.privacy?"checked":""}> وضع الخصوصية (إخفاء أسماء اللاعبين واختصارها)</label><h3>قفل التطبيق (رمز PIN)</h3><input id="pin" type="password" aria-label="رمز PIN جديد" placeholder="رمز جديد (4 أرقام أو أكثر)"><button class="btn" id="spin">${DB.Settings.pin?"تغيير الرمز":"تفعيل القفل"}</button>${DB.Settings.pin?'<button class="btn" id="rpin">إلغاء القفل</button>':""}<div class="note">القفل بسيط لمنع الاطلاع العابر، وليس تشفيراً قوياً للبيانات.</div><h3>البيانات</h3><button class="btn" id="exp">نسخ البيانات كنص (JSON)</button><textarea id="jx" style="display:none" readonly></textarea><h3>استعادة نسخة</h3><textarea id="imp" aria-label="نص النسخة الاحتياطية" placeholder="الصق هنا نص النسخة الاحتياطية (JSON)"></textarea><button class="btn" id="restore">استعادة من نسخة</button><div class="note">الاستعادة تستبدل كل البيانات الحالية على هذا الجهاز. تحقق من النسخة قبل المتابعة.</div><button class="btn danger" id="wipe">حذف كل بيانات التطبيق</button>`,"#/more");
  $("#pv").onchange=e=>{DB.Settings.privacy=e.target.checked;save()};$("#spin").onclick=()=>{const v=$("#pin").value;if(v.length<4)return toast("4 أرقام على الأقل");DB.Settings.pin=hash(v);save();toast("تم تفعيل القفل");R["/settings"]()};if($("#rpin"))$("#rpin").onclick=()=>{DB.Settings.pin=null;save();R["/settings"]()};
  $("#exp").onclick=()=>{const t=$("#jx");t.style.display="block";t.value=JSON.stringify(DB);t.select();try{document.execCommand("copy");toast("تم النسخ")}catch(e){}};$("#restore").onclick=()=>{const raw=($("#imp").value||"").trim();if(!raw)return toast("الصق نص النسخة أولاً");let o;try{o=JSON.parse(raw)}catch(e){return toast("النص ليس JSON صالحاً")};if(!o||typeof o!=="object"||Array.isArray(o))return toast("الملف لا يحتوي كائناً صالحاً");const known=["Athletes","PhysicalPrograms","TestResults","TrainingLoads","TrainingSessions","PerformanceProfiles","ProgressRecords","Exercises","Users","Teams","WeekPlans","Attendance"];if(!known.some(k=>Array.isArray(o[k]))||typeof o.Settings!=="object")return toast("هذه ليست نسخة من بيانات التطبيق");if(!confirm("استبدال كل البيانات الحالية بهذه النسخة؟"))return;DB=o;save();toast("تمت الاستعادة");setTimeout(()=>location.reload(),600)};$("#wipe").onclick=()=>{if(confirm("حذف كل البيانات نهائياً؟")){localStorage.removeItem("scpro_db");location.reload()}}};
-R["/status"]=()=>draw("حالة التطبيق",`<div class="pcard"><b>مكتمل ومُختبر منطقياً</b><ul><li>لوحة القيادة ببيانات المستخدم فقط</li><li>${LS.length} درساً في 4 مستويات و10 مختبرات مع أسئلة ومراجع</li><li>${EX.length} تمريناً بكل الحقول المطلوبة وإضافة تمرين مخصص</li><li>الاختبارات (${TESTS.length}) مع تسجيل وحساب ورسوم مقارنة</li><li>تسجيل الأحمال وحساب الحمل والرتابة والجهد</li><li>مصمم برامج (تعديل، حفظ، نسخ، مقارنة، بديل، طباعة/PDF)</li><li>مصمم حصص بمطابقة الأزمنة وقوالب جاهزة</li><li>خطة أسبوعية تجمع الحصص المحفوظة على أيام الأسبوع مع الطباعة</li><li>ملفات اللاعبين ورسوم التطور مع ترتيب اللاعب داخل الفريق</li><li>مقارنة الفريق في اختبار واحد (متوسط وانحراف وترتيب)</li><li>لوحة الجاهزية: متوسطات النوم والتعب والاستشفاء من الأحمال المسجلة</li><li>تقرير لاعب قابل للطباعة/PDF يجمع آخر النتائج والأحمال وملاحظات المدرب</li><li>مساعد قائم على قواعد</li><li>بحث شامل في الدروس والتمارين والاختبارات والمراجع والصفحات (يتجاهل التشكيل ويوحّد الهمزة)</li></ul></div><div class="pcard"><b>ناقص أو محدود</b><ul><li>الرسوم توضيحية أصلية لنمط الحركة متاحة لكل تمرين (ليست تصويراً دقيقاً للأداء)، والفيديو الموثق لبعض التمارين فقط</li><li>الفيديوهات تفتح في يوتيوب خارج التطبيق</li><li>لا خادم ولا حسابات وصلاحيات متعددة الأدوار</li><li>لا معايير عمرية للاختبارات (عمداً)</li><li>بعض الاختبارات بلا مرجع محكم: معلّمة تحتاج مراجعة</li><li>المحتوى العلمي كُتب بصياغتنا ويحتاج مراجعة متخصص</li><li>لم يُجرَّب على هاتف حقيقي بعد</li></ul></div>`,"#/more");
+R["/status"]=()=>draw("حالة التطبيق",`<div class="pcard"><b>مكتمل ومُختبر منطقياً</b><ul><li>لوحة القيادة ببيانات المستخدم فقط</li><li>${LS.length} درساً في 4 مستويات و10 مختبرات مع أسئلة ومراجع</li><li>${EX.length} تمريناً بكل الحقول المطلوبة وإضافة تمرين مخصص</li><li>الاختبارات (${TESTS.length}) مع تسجيل وحساب ورسوم مقارنة</li><li>تسجيل الأحمال وحساب الحمل والرتابة والجهد</li><li>مصمم برامج (تعديل، حفظ، نسخ، مقارنة، بديل، طباعة/PDF)</li><li>مصمم حصص بمطابقة الأزمنة وقوالب جاهزة</li><li>خطة أسبوعية تجمع الحصص المحفوظة على أيام الأسبوع مع الطباعة</li><li>ملفات اللاعبين ورسوم التطور مع ترتيب اللاعب داخل الفريق</li><li>مقارنة الفريق في اختبار واحد (متوسط وانحراف وترتيب)</li><li>لوحة الجاهزية: متوسطات النوم والتعب والاستشفاء من الأحمال المسجلة</li><li>تقرير لاعب قابل للطباعة/PDF يجمع آخر النتائج والأحمال وملاحظات المدرب</li><li>مساعد قائم على قواعد</li><li>بحث شامل في الدروس والتمارين والاختبارات والمراجع والصفحات (يتجاهل التشكيل ويوحّد الهمزة)</li></ul></div><div class="pcard"><b>ناقص أو محدود</b><ul><li>الرسوم توضيحية أصلية لنمط الحركة متاحة لكل تمرين (ليست تصويراً دقيقاً للأداء)، والفيديو الموثق لبعض التمارين فقط</li><li>الفيديوهات تفتح في يوتيوب خارج التطبيق</li><li>لا خادم ولا حسابات وصلاحيات متعددة الأدوار</li><li>لا معايير عمرية للاختبارات (عمداً)</li><li>لا معايير مرجعية (نورمز) للاختبارات: التفسير بمقارنة اللاعب بنفسه عبر الزمن. المراجع موجودة لكل اختبار لكن نوع الدليل وحدوده صياغتنا</li><li>المحتوى العلمي كُتب بصياغتنا ويحتاج مراجعة متخصص</li><li>لم يُجرَّب على هاتف حقيقي بعد</li></ul></div>`,"#/more");
 
 
 
