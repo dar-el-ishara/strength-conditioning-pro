@@ -46,6 +46,7 @@ input,select,textarea{width:100%;background:var(--c);border:1px solid #26345c;co
 .gl dt{color:var(--gd);font-weight:700;margin-top:10px}
 .gl dd{margin:2px 0 0;line-height:1.8;opacity:.92}
 .steps h3{margin:14px 0 6px}.stp{display:flex;gap:10px;align-items:center;background:var(--c);border-radius:14px;padding:8px;margin:8px 0}.stp .fig{position:relative;flex:0 0 104px;background:#1A0F0F;border-radius:12px;padding:4px}.stp .fig svg{width:100%;display:block}.stp .nb{position:absolute;top:4px;right:4px;background:var(--rd);color:#fff;font-weight:800;border-radius:50%;width:22px;height:22px;line-height:22px;text-align:center;font-size:13px}.stp p{margin:0;font-size:14px;line-height:1.7}
+.anim{background:#1A0F0F;border-radius:14px;padding:8px;text-align:center}.anim .afig{max-width:250px;margin:0 auto}.anim svg{width:100%;display:block}.actl{display:flex;gap:8px;justify-content:center;margin-top:6px;flex-wrap:wrap}.abtn{background:var(--rd);color:#fff;border:0;border-radius:20px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700}.abtn.vb{background:#7C2D12;color:#fff}.stp.on{outline:2px solid var(--rd)}
 </style></head><body><div id="view"></div><nav id="nav"></nav>
 <script>window.REFS=[
  {
@@ -1370,7 +1371,7 @@ calf:[stand,P({lift:5,foot:[3,4.5]}),P({lift:5,foot:[3,4.5],ua:80,fa:85})],
 nordic:[P({tn:0,sn:-90,t:0,ua:10,fa:30}),P({tn:0,sn:-90,t:45,ua:70,fa:80}),P({tn:0,sn:-90,t:80,ua:90,fa:90})]
 };})();
 window.ARNUM=["","١","٢","٣","٤"];
-window.stepsFig=function(p){
+window.stepsFig=function(p,dxo,mode){
  const r=d=>d*Math.PI/180,v=(a,l)=>[l*Math.sin(r(a)),l*Math.cos(r(a))];
  const hip=[0,0],tv=v(p.t,22),neck=[tv[0],-tv[1]],sh=[tv[0]*.92,-tv[1]*.92],head=[neck[0]+tv[0]*.27,neck[1]-tv[1]*.27];
  const add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
@@ -1380,7 +1381,7 @@ window.stepsFig=function(p){
  const A1=arm(p.ua,p.fa),A2=arm(p.ua2==null?p.ua:p.ua2,p.fa2==null?p.fa:p.fa2),L1=leg(p.tn,p.sn),L2=leg(tf,sf);
  const all=[].concat(A1,A2,L1,L2,[hip,neck,head]);
  let minX=1e9,maxX=-1e9,maxY=-1e9;all.forEach(q=>{minX=Math.min(minX,q[0]);maxX=Math.max(maxX,q[0]);maxY=Math.max(maxY,q[1])});
- const lift=p.lift||0,dx=40-(minX+maxX)/2,dy=80-maxY-lift;
+ if(mode==='b')return [minX,maxX];const lift=p.lift||0,dx=dxo==null?40-(minX+maxX)/2:dxo,dy=80-maxY-lift;
  const pt=q=>(q[0]+dx).toFixed(1)+","+(q[1]+dy).toFixed(1);
  const pl=(a,c,w)=>`<polyline points="${a.map(pt).join(" ")}" stroke="${c}" stroke-width="${w}"/>`;
  const hd=[head[0]+dx,head[1]+dy];
@@ -1392,8 +1393,41 @@ window.stepsHtml=function(e,esc){
  if(!parts.length)return "";
  if(parts.length>3){const n=parts.length,g=[[],[],[]];parts.forEach((x,i)=>g[Math.min(2,Math.floor(i*3/n))].push(x));parts=g.map(a=>a.join("، "))}
  const idx=parts.length==1?[2]:parts.length==2?[0,2]:[0,1,2];
- return `<div class="steps"><h3>خطوات الأداء مصوّرة</h3>`+parts.map((t,i)=>`<div class="stp"><div class="fig">${window.stepsFig(po[idx[i]])}<span class="nb">${ARNUM[i+1]}</span></div><p>${esc(t)}</p></div>`).join("")+`</div>`;
+ return `<div class="steps"><h3>حركة الأداء خطوة بخطوة</h3><div class="anim" data-pat="${esc(e.pat)}" data-idx="${idx.join(",")}"><div class="afig"></div><div class="actl"><button type="button" class="abtn" aria-label="تشغيل أو إيقاف">⏸ إيقاف</button>${e.vid?`<a class="abtn vb" href="https://www.youtube.com/watch?v=${esc(e.vid)}">▶ فيديو (يوتيوب)</a>`:""}</div></div><h3>خطوات الأداء مصوّرة</h3>`+parts.map((t,i)=>`<div class="stp" data-s="${i}"><div class="fig">${window.stepsFig(po[idx[i]])}<span class="nb">${ARNUM[i+1]}</span></div><p>${esc(t)}</p></div>`).join("")+`</div>`;
 };
+
+// ===== محرك الحركة: استيفاء زوايا المفاصل بين الوضعيات بسلاسة (SVG + requestAnimationFrame، يعمل دون اتصال) =====
+(function(){
+const D={t:0,ua:0,fa:0,tn:0,sn:0},KEYS=["t","ua","fa","tn","sn","tf","sf","ua2","fa2","lift"];
+const norm=p=>{const q=Object.assign({},D,p);if(q.tf==null)q.tf=q.tn;if(q.sf==null)q.sf=q.sn;if(q.ua2==null)q.ua2=q.ua;if(q.fa2==null)q.fa2=q.fa;q.lift=q.lift||0;q.foot=q.foot||[5,0];return q};
+const mix=(a,b,k)=>{const o={foot:[a.foot[0]+(b.foot[0]-a.foot[0])*k,a.foot[1]+(b.foot[1]-a.foot[1])*k]};KEYS.forEach(n=>o[n]=a[n]+(b[n]-a[n])*k);return o};
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const H=350,M=1000;
+function start(el){
+ if(el._on)return;el._on=true;
+ const po=(window.POSES||{})[el.dataset.pat];if(!po)return;
+ const P=po.map(norm),idx=el.dataset.idx.split(",").map(Number),three=idx.length>=3;
+ const path=three?[0,1,2,1]:[0,2],cyc=path.length*(H+M);
+ let dx=0;{let a=1e9,b=-1e9;P.forEach(q=>{const r=window.stepsFig(q,null,'b');a=Math.min(a,r[0]);b=Math.max(b,r[1])});dx=40-(a+b)/2}
+ const fig=el.querySelector(".afig"),btn=el.querySelector("button"),rows=[...el.parentNode.querySelectorAll(".stp")];
+ const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let playing=!reduce,t0=performance.now(),off=0,last=-1;
+ const lbl=()=>{btn.textContent=playing?"⏸ إيقاف":"▶ تشغيل"};lbl();
+ btn.onclick=()=>{if(playing){playing=false;off=(performance.now()-t0+off)}else{playing=true;t0=performance.now()}lbl()};
+ const frame=(now)=>{
+  if(!el.isConnected)return;
+  const T=((playing?(now-t0+off):off)%cyc+cyc)%cyc,n=Math.floor(T/(H+M)),r=T-n*(H+M);
+  const a=path[n],b=path[(n+1)%path.length],k=r<H?0:ease((r-H)/M);
+  const pose=mix(P[a],P[b],k),u=a+(b-a)*k;
+  fig.innerHTML=window.stepsFig(pose,dx);
+  let bi=0,bd=1e9;idx.forEach((v,i)=>{const d=Math.abs(u-v);if(d<bd){bd=d;bi=i}});
+  if(bi!==last){last=bi;rows.forEach((x,i)=>x.classList.toggle("on",i===bi))}
+  requestAnimationFrame(frame)};
+ requestAnimationFrame(frame);
+}
+window.poseMix=(a,b,k)=>mix(norm(a),norm(b),k);
+window.animInit=function(){document.querySelectorAll(".anim").forEach(start)};
+})();
 </script><script>(function(){
 "use strict";
 const $=(s,r)=> (r||document).querySelector(s);
@@ -1482,9 +1516,9 @@ const pic=e=>{const ill=(window.ILLS||{})[e.pat];const g=({squat:"⤓",hinge:"�
 R["/ex"]=id=>{const e=EXB[id]||DB.Exercises.find(x=>x.id==id);if(!e)return R["/exercises"]();
  const cats=e.cats.map(c=>(CATS.find(x=>x[0]==c)||[0,c])[1]).join("، ");
  const L=(a,b)=>b?`<tr><th>${a}</th><td>${esc(b)}</td></tr>`:"";
- draw(e.ar,`<div class="note en" dir="ltr">${esc(e.en)}</div>${e.pat?((window.stepsHtml&&window.stepsHtml(e,esc))||pic(e)):""}<div class="note">الرسوم المرقمة تخطيطية أصلية (رُسمت خصيصاً لهذا التطبيق، CC0) وتبيّن الوضعيات الأساسية لنمط الحركة فقط؛ النص المكتوب هو المرجع في التفاصيل. للفيديو: ${e.vid?`<a href="https://www.youtube.com/watch?v=${e.vid}">فيديو توضيحي (يوتيوب)</a>`:"لا فيديو موثق لهذا التمرين بعد"}.</div>
+ draw(e.ar,`<div class="note en" dir="ltr">${esc(e.en)}</div>${e.pat?((window.stepsHtml&&window.stepsHtml(e,esc))||pic(e)):""}<div class="note">الرسوم المرقمة تخطيطية أصلية (رُسمت خصيصاً لهذا التطبيق، CC0) وتبيّن الوضعيات الأساسية لنمط الحركة فقط؛ النص المكتوب هو المرجع في التفاصيل. ${e.vid?"":"لا فيديو موثق لهذا التمرين بعد."}</div>
  <table class="tb v">${L("التصنيف",cats)}${L("الهدف",e.goal)}${L("القدرة المستهدفة",e.ab)}${L("العضلات",e.mu)}${L("المستوى",e.lv)}${L("العمر المناسب",e.age)}${L("الأدوات",e.eq)}${L("مساحة التنفيذ",e.sp)}${L("طريقة الأداء",e.how)}${e.dose?L("المجموعات",e.dose[0])+L("التكرارات",e.dose[1])+L("زمن الراحة",e.dose[2])+L("الشدة",e.dose[3]):""}${L("الأخطاء الشائعة",e.err)}${L("طرق التصحيح",e.fix)}${L("التدرج",e.prog)}${L("التسهيل",e.easy)}${L("التصعيب",e.hard)}${L("معايير الجودة",e.qual)}${L("احتياطات السلامة",e.safe)}${L("متى لا يناسب",e.unfit)}</table>
- <div class="note warn">الأرقام نقطة بداية قابلة للتعديل حسب العمر والمستوى والهدف والخبرة، وليست جرعة ثابتة لكل اللاعبين.</div><h3>المراجع</h3>${refsHtml(e.ref)}`,"#/exercises")};
+ <div class="note warn">الأرقام نقطة بداية قابلة للتعديل حسب العمر والمستوى والهدف والخبرة، وليست جرعة ثابتة لكل اللاعبين.</div><h3>المراجع</h3>${refsHtml(e.ref)}`,"#/exercises");window.animInit&&window.animInit()};
 R["/ex-new"]=()=>{draw("إضافة تمرين",`<form id="f"><input name="ar" placeholder="الاسم العربي" required><input name="en" placeholder="English name"><select name="cat">${CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("")}</select><input name="goal" placeholder="الهدف"><textarea name="how" placeholder="طريقة الأداء"></textarea><input name="sets" placeholder="المجموعات"><input name="reps" placeholder="التكرارات"><input name="rest" placeholder="الراحة"><input name="err" placeholder="أخطاء شائعة"><button class="btn">حفظ</button></form>`,"#/exercises");
  $("#f").onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));DB.Exercises.push({id:uid("x"),ar:d.ar,en:d.en||d.ar,cats:[d.cat],goal:d.goal,how:d.how,dose:[d.sets,d.reps,d.rest,"—"],err:d.err,ref:[],safe:"تنبيه: تمرين أضافه المستخدم ولم يُراجع علمياً.",lv:"—",unfit:"—"});save();toast("تمت الإضافة");location.hash="#/exercises"}};
 
