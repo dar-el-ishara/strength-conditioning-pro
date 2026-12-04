@@ -37,6 +37,7 @@ input,select,textarea{width:100%;background:var(--c);border:1px solid #26345c;co
 .wkrow{display:flex;gap:8px;align-items:center;border-bottom:1px solid #1f2b4d;padding:4px 0}.wkrow a{flex:1;min-height:40px;display:flex;align-items:center;color:var(--tx);text-decoration:none;font-size:14px}.pcard select{margin-top:8px}
 
 .sug{display:block;background:#132443;color:var(--gd);border:1px solid #2a3a63;border-radius:8px;padding:8px 10px;font:inherit;font-size:12px;min-height:40px;margin:6px 0}
+.chips a.ok{background:#14351f;color:#a7f3c0}.chips a.bad{background:#3a1515;color:#ffb4b4}
 </style></head><body><div id="view"></div><nav id="nav"></nav>
 <script>window.REFS=[
  {
@@ -1387,7 +1388,7 @@ const REF={}; (window.REFS||[]).forEach(r=>REF[r.id]=r);
 const LSB={}; LS.forEach(l=>LSB[l.id]=l);
 const EXB={}; EX.forEach(e=>EXB[e.id]=e);
 // ===== قاعدة البيانات المحلية =====
-const TABLES=["Users","Athletes","Teams","AgeGroups","PhysicalPrograms","TrainingSessions","Exercises","ExerciseCategories","TrainingPlans","PeriodizationPlans","TrainingLoads","PhysicalTests","TestResults","PerformanceProfiles","Attendance","Videos","Courses","Lessons","References","ProgressRecords","WeekPlans"];
+const TABLES=["Users","Athletes","Teams","AgeGroups","PhysicalPrograms","TrainingSessions","Exercises","ExerciseCategories","TrainingPlans","PeriodizationPlans","TrainingLoads","PhysicalTests","TestResults","PerformanceProfiles","Attendance","Videos","Courses","Lessons","References","ProgressRecords","WeekPlans","QuizAttempts"];
 let DB; try{DB=JSON.parse(localStorage.getItem("scpro_db")||"{}")}catch(e){DB={}}
 TABLES.forEach(t=>{if(!Array.isArray(DB[t]))DB[t]=[]});
 if(!DB.Settings)DB.Settings={pin:null,privacy:false};
@@ -1658,12 +1659,64 @@ R["/assistant"]=()=>{draw("المساعد الذكي (قائم على قواعد
 // فيديو ومراجع وإعدادات
 R["/videos"]=()=>{const g={};VID.forEach(v=>(g[v[3]]=g[v[3]]||[]).push(v));draw("مكتبة الفيديوهات",`<div class="note warn">${esc(VIDNOTE)}</div>`+Object.keys(g).map(k=>`<h3>${k}</h3>`+g[k].map(v=>`<a class="row" href="https://www.youtube.com/watch?v=${v[0]}"><span dir="ltr" style="text-align:left">${esc(v[2])}<small>${esc(v[1])} · المستوى: ${v[4]}</small></span></a>`).join("")).join(""),"#/more")};
 R["/refs"]=()=>draw("المراجع العلمية",`<div class="note">${REFS.length} مرجعاً. بيانات كل مرجع (المؤلفون، السنة، العنوان، المجلة، DOI) مأخوذة من سجل Crossref، ونوع الدليل وحدوده كتبتها بصياغتنا وتحتاج مراجعة متخصص. الجهات: NSCA وUKSCA وACSM وBJSM وSports Medicine وغيرها حسب الدراسة؛ لم نُدرج مصدراً لا نستطيع تحديد رابطه.</div>`+REFS.map(r=>`<div class="pcard"><a href="${esc(r.url)}"><b>${esc(r.title)}</b></a><p>${esc(r.authors)} · ${r.year} · <i>${esc(r.journal)}</i></p><small>DOI: ${esc(r.doi)} · ${esc(r.type)}</small><p><small>حدود النتائج: ${esc(r.limits)}</small></p></div>`).join("")+`<h3>روابط رسمية</h3>`+EXTRA_LINKS.map(l=>`<a class="row" href="${l[1]}"><span>${esc(l[0])}</span></a>`).join(""),"#/more");
-R["/tools"]=()=>draw("الأدوات والمختبرات",`<div class="grid">${card("#/players","اللاعبون","ملفات بدنية",'☺')}${card("#/attendance","حضور الحصص","تسجيل ومتابعة",'✓')}${card("#/tests","الاختبارات","",'⏱')}${card("#/loads","الأحمال","",'▥')}${card("#/readiness","لوحة الجاهزية","نوم وتعب واستشفاء",'☾')}${card("#/squad","مقارنة الفريق","اختبار واحد لكل اللاعبين",'⇄')}${card("#/program","مصمم البرامج","",'✎')}${card("#/session","مصمم الحصص","",'⏲')}${card("#/week","خطة الأسبوع","",'▦')}${card("#/assistant","المساعد","",'✦')}${card("#/biomotor","القدرات","",'⚡')}${card("#/football","كرة القدم","",'⚽')}${card("#/youth","الناشئون","",'☺')}${card("#/lab/SP","السرعة","",'➤')}${card("#/lab/PL","البليومتري","",'⤒')}${card("#/lab/AG","الرشاقة","",'↯')}${card("#/lab/EN","التحمل","",'∞')}${card("#/lab/ST","القوة","",'▣')}${card("#/lab/PR","التخطيط","",'▦')}${card("#/lab/IN","الوقاية","",'✚')}${card("#/lab/NU","التغذية","",'◉')}</div>`);
+// ===== مراجعة سريعة: أسئلة عشوائية من كل الدروس =====
+const QZ={items:[],i:0,score:0,done:false,answered:false,pick:null};
+function qzShuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+function qzStart(n){
+ const pool=[];
+ LS.forEach(l=>(l.q||[]).forEach(q=>pool.push({lid:l.id,lt:l.ar,q:q})));
+ qzShuffle(pool);
+ QZ.items=pool.slice(0,Math.min(n,pool.length));
+ QZ.i=0;QZ.score=0;QZ.done=false;QZ.answered=false;QZ.pick=null;
+ R["/quiz"]();
+}
+R["/quiz"]=()=>{
+ const total=QZ.items.length;
+ const hist=(DB.QuizAttempts||[]).slice(-8).reverse();
+ if(!total){
+  let body='<div class="note">مراجعة سريعة: أسئلة عشوائية من كل دروس التطبيق ('+LS.length+' درساً). النتيجة تُحفظ على هذا الجهاز فقط، والدرس المرتبط يظهر بعد كل إجابة.</div>'+
+   '<div class="grid"><a class="card" id="q10" href="#/quiz"><div class="ic">10</div><div><b>مراجعة قصيرة</b><small>10 أسئلة</small></div></a>'+
+   '<a class="card" id="q20" href="#/quiz"><div class="ic">20</div><div><b>مراجعة أطول</b><small>20 سؤالاً</small></div></a></div>';
+  if(hist.length) body+='<h3>محاولاتك السابقة</h3><table class="tb"><tr><th>التاريخ</th><th>النتيجة</th><th>النسبة</th></tr>'+hist.map(h=>'<tr><td>'+esc(h.date)+'</td><td>'+h.score+'/'+h.total+'</td><td>'+Math.round(h.score/h.total*100)+'%</td></tr>').join('')+'</table>';
+  draw("مراجعة سريعة",body,"#/tools");
+  $("#q10").onclick=ev=>{ev.preventDefault();qzStart(10)};
+  $("#q20").onclick=ev=>{ev.preventDefault();qzStart(20)};
+  return;
+ }
+ if(QZ.done){
+  const pct=Math.round(QZ.score/total*100);
+  const msg=pct>=80?"ممتاز. جرّب مراجعة أطول أو اقرأ درساً جديداً.":(pct>=50?"جيد. راجع الدروس التي أخطأت فيها ثم أعد المحاولة.":"الأفضل مراجعة الدروس الأساسية أولاً ثم إعادة المحاولة.");
+  const histTbl=hist.length?'<h3>محاولاتك السابقة</h3><table class="tb"><tr><th>التاريخ</th><th>النتيجة</th><th>النسبة</th></tr>'+hist.map(h=>'<tr><td>'+esc(h.date)+'</td><td>'+h.score+'/'+h.total+'</td><td>'+Math.round(h.score/h.total*100)+'%</td></tr>').join('')+'</table>':'';
+  draw("نتيجة المراجعة",'<div class="pcard"><b>النتيجة: '+QZ.score+' من '+total+' ('+pct+'%)</b><p>'+msg+'</p></div><a class="btn" id="again" href="#/quiz">محاولة جديدة</a><a class="btn" href="#/academy">الأكاديمية</a>'+histTbl,"#/tools");
+  $("#again").onclick=ev=>{ev.preventDefault();QZ.items=[];QZ.done=false;R["/quiz"]()};
+  return;
+ }
+ const it=QZ.items[QZ.i], q=it.q, les=LSB[it.lid];
+ let body='<div class="note">سؤال '+(QZ.i+1)+' من '+total+' · النتيجة حتى الآن '+QZ.score+'</div><div class="pcard"><b>'+esc(q[0])+'</b></div><div class="chips">';
+ body+=q[1].map((o,k)=>'<a data-k="'+k+'" class="'+(QZ.answered?(k===q[2]?"ok":(k===QZ.pick?"bad":"")):"")+'">'+esc(o)+'</a>').join('');
+ body+='</div>';
+ if(QZ.answered){
+  body+='<div class="note '+(QZ.pick===q[2]?"":"warn")+'">'+(QZ.pick===q[2]?"إجابة صحيحة.":"الإجابة الصحيحة: "+esc(q[1][q[2]]))+'</div>';
+  body+='<div class="note">الدرس: <a href="#/lesson/'+it.lid+'">'+esc(les?les.ar:it.lt)+'</a></div>';
+  body+='<a class="btn" id="next" href="#/quiz">'+(QZ.i+1<total?"التالي":"عرض النتيجة")+'</a>';
+ }
+ draw("مراجعة سريعة",body,"#/tools");
+ document.querySelectorAll(".chips a[data-k]").forEach(a=>{
+  if(!QZ.answered) a.onclick=()=>{QZ.pick=+a.dataset.k;QZ.answered=true;if(QZ.pick===q[2])QZ.score++;R["/quiz"]()};
+ });
+ if($("#next")) $("#next").onclick=ev=>{
+  ev.preventDefault();
+  if(QZ.i+1<total){QZ.i++;QZ.answered=false;QZ.pick=null;R["/quiz"]()}
+  else{QZ.done=true;DB.QuizAttempts.push({id:uid("qz"),date:today(),score:QZ.score,total:QZ.items.length});save();R["/quiz"]()}
+ };
+};
+
+R["/tools"]=()=>draw("الأدوات والمختبرات",`<div class="grid">${card("#/players","اللاعبون","ملفات بدنية",'☺')}${card("#/attendance","حضور الحصص","تسجيل ومتابعة",'✓')}${card("#/tests","الاختبارات","",'⏱')}${card("#/loads","الأحمال","",'▥')}${card("#/readiness","لوحة الجاهزية","نوم وتعب واستشفاء",'☾')}${card("#/squad","مقارنة الفريق","اختبار واحد لكل اللاعبين",'⇄')}${card("#/program","مصمم البرامج","",'✎')}${card("#/session","مصمم الحصص","",'⏲')}${card("#/week","خطة الأسبوع","",'▦')}${card("#/quiz","مراجعة سريعة","أسئلة عشوائية من كل الدروس",'✓')}${card("#/assistant","المساعد","",'✦')}${card("#/biomotor","القدرات","",'⚡')}${card("#/football","كرة القدم","",'⚽')}${card("#/youth","الناشئون","",'☺')}${card("#/lab/SP","السرعة","",'➤')}${card("#/lab/PL","البليومتري","",'⤒')}${card("#/lab/AG","الرشاقة","",'↯')}${card("#/lab/EN","التحمل","",'∞')}${card("#/lab/ST","القوة","",'▣')}${card("#/lab/PR","التخطيط","",'▦')}${card("#/lab/IN","الوقاية","",'✚')}${card("#/lab/NU","التغذية","",'◉')}</div>`);
 R["/more"]=()=>draw("المزيد",card("#/search","البحث الشامل","دروس وتمارين واختبارات ومراجع في مكان واحد","⌕")+card("#/videos","مكتبة الفيديو",VID.length+" فيديو موثق",'▶')+card("#/refs","المراجع العلمية",REFS.length+" مرجع",'❡')+card("#/settings","الإعدادات والخصوصية","",'⚙')+card("#/status","حالة التطبيق (المكتمل والناقص)","",'✔'));
 R["/settings"]=()=>{draw("الإعدادات والخصوصية",`<div class="note warn">كل البيانات محفوظة على هذا الجهاز فقط (التخزين المحلي) وتعمل دون اتصال. لا يوجد خادم أو حسابات متعددة، لذلك الصلاحيات هنا محدودة بقفل شخصي ووضع خصوصية.</div><label class="sw"><input type="checkbox" id="pv" ${DB.Settings.privacy?"checked":""}> وضع الخصوصية (إخفاء أسماء اللاعبين واختصارها)</label><h3>قفل التطبيق (رمز PIN)</h3><input id="pin" type="password" aria-label="رمز PIN جديد" placeholder="رمز جديد (4 أرقام أو أكثر)"><button class="btn" id="spin">${DB.Settings.pin?"تغيير الرمز":"تفعيل القفل"}</button>${DB.Settings.pin?'<button class="btn" id="rpin">إلغاء القفل</button>':""}<div class="note">القفل بسيط لمنع الاطلاع العابر، وليس تشفيراً قوياً للبيانات.</div><h3>البيانات</h3><button class="btn" id="exp">نسخ البيانات كنص (JSON)</button><textarea id="jx" style="display:none" readonly></textarea><h3>استعادة نسخة</h3><textarea id="imp" aria-label="نص النسخة الاحتياطية" placeholder="الصق هنا نص النسخة الاحتياطية (JSON)"></textarea><button class="btn" id="restore">استعادة من نسخة</button><div class="note">الاستعادة تستبدل كل البيانات الحالية على هذا الجهاز. تحقق من النسخة قبل المتابعة.</div><button class="btn danger" id="wipe">حذف كل بيانات التطبيق</button>`,"#/more");
  $("#pv").onchange=e=>{DB.Settings.privacy=e.target.checked;save()};$("#spin").onclick=()=>{const v=$("#pin").value;if(v.length<4)return toast("4 أرقام على الأقل");DB.Settings.pin=hash(v);save();toast("تم تفعيل القفل");R["/settings"]()};if($("#rpin"))$("#rpin").onclick=()=>{DB.Settings.pin=null;save();R["/settings"]()};
  $("#exp").onclick=()=>{const t=$("#jx");t.style.display="block";t.value=JSON.stringify(DB);t.select();try{document.execCommand("copy");toast("تم النسخ")}catch(e){}};$("#restore").onclick=()=>{const raw=($("#imp").value||"").trim();if(!raw)return toast("الصق نص النسخة أولاً");let o;try{o=JSON.parse(raw)}catch(e){return toast("النص ليس JSON صالحاً")};if(!o||typeof o!=="object"||Array.isArray(o))return toast("الملف لا يحتوي كائناً صالحاً");const known=["Athletes","PhysicalPrograms","TestResults","TrainingLoads","TrainingSessions","PerformanceProfiles","ProgressRecords","Exercises","Users","Teams","WeekPlans","Attendance"];if(!known.some(k=>Array.isArray(o[k]))||typeof o.Settings!=="object")return toast("هذه ليست نسخة من بيانات التطبيق");if(!confirm("استبدال كل البيانات الحالية بهذه النسخة؟"))return;DB=o;save();toast("تمت الاستعادة");setTimeout(()=>location.reload(),600)};$("#wipe").onclick=()=>{if(confirm("حذف كل البيانات نهائياً؟")){localStorage.removeItem("scpro_db");location.reload()}}};
-R["/status"]=()=>draw("حالة التطبيق",`<div class="pcard"><b>مكتمل ومُختبر منطقياً</b><ul><li>لوحة القيادة ببيانات المستخدم فقط</li><li>${LS.length} درساً في 4 مستويات و10 مختبرات مع أسئلة ومراجع</li><li>${EX.length} تمريناً بكل الحقول المطلوبة وإضافة تمرين مخصص</li><li>الاختبارات (${TESTS.length}) مع تسجيل وحساب ورسوم مقارنة</li><li>تسجيل الأحمال وحساب الحمل والرتابة والجهد</li><li>مصمم برامج (تعديل، حفظ، نسخ، مقارنة، بديل، طباعة/PDF)</li><li>مصمم حصص بمطابقة الأزمنة وقوالب جاهزة</li><li>خطة أسبوعية تجمع الحصص المحفوظة على أيام الأسبوع مع الطباعة</li><li>ملفات اللاعبين ورسوم التطور مع ترتيب اللاعب داخل الفريق</li><li>مقارنة الفريق في اختبار واحد (متوسط وانحراف وترتيب)</li><li>لوحة الجاهزية: متوسطات النوم والتعب والاستشفاء من الأحمال المسجلة</li><li>تقرير لاعب قابل للطباعة/PDF يجمع آخر النتائج والأحمال وملاحظات المدرب</li><li>مساعد قائم على قواعد</li><li>بحث شامل في الدروس والتمارين والاختبارات والمراجع والصفحات (يتجاهل التشكيل ويوحّد الهمزة)</li></ul></div><div class="pcard"><b>ناقص أو محدود</b><ul><li>الرسوم توضيحية أصلية لنمط الحركة متاحة لكل تمرين (ليست تصويراً دقيقاً للأداء)، والفيديو الموثق لبعض التمارين فقط</li><li>الفيديوهات تفتح في يوتيوب خارج التطبيق</li><li>لا خادم ولا حسابات وصلاحيات متعددة الأدوار</li><li>لا معايير عمرية للاختبارات (عمداً)</li><li>لا معايير مرجعية (نورمز) للاختبارات: التفسير بمقارنة اللاعب بنفسه عبر الزمن. المراجع موجودة لكل اختبار لكن نوع الدليل وحدوده صياغتنا</li><li>المحتوى العلمي كُتب بصياغتنا ويحتاج مراجعة متخصص</li><li>لم يُجرَّب على هاتف حقيقي بعد</li></ul></div>`,"#/more");
+R["/status"]=()=>draw("حالة التطبيق",`<div class="pcard"><b>مكتمل ومُختبر منطقياً</b><ul><li>لوحة القيادة ببيانات المستخدم فقط</li><li>${LS.length} درساً في 4 مستويات و10 مختبرات مع أسئلة ومراجع</li><li>${EX.length} تمريناً بكل الحقول المطلوبة وإضافة تمرين مخصص</li><li>الاختبارات (${TESTS.length}) مع تسجيل وحساب ورسوم مقارنة</li><li>تسجيل الأحمال وحساب الحمل والرتابة والجهد</li><li>مصمم برامج (تعديل، حفظ، نسخ، مقارنة، بديل، طباعة/PDF)</li><li>مصمم حصص بمطابقة الأزمنة وقوالب جاهزة</li><li>خطة أسبوعية تجمع الحصص المحفوظة على أيام الأسبوع مع الطباعة</li><li>ملفات اللاعبين ورسوم التطور مع ترتيب اللاعب داخل الفريق</li><li>مقارنة الفريق في اختبار واحد (متوسط وانحراف وترتيب)</li><li>لوحة الجاهزية: متوسطات النوم والتعب والاستشفاء من الأحمال المسجلة</li><li>تقرير لاعب قابل للطباعة/PDF يجمع آخر النتائج والأحمال وملاحظات المدرب</li><li>مراجعة سريعة: أسئلة عشوائية من كل الدروس مع نتيجة محفوظة على الجهاز</li><li>مساعد قائم على قواعد</li><li>بحث شامل في الدروس والتمارين والاختبارات والمراجع والصفحات (يتجاهل التشكيل ويوحّد الهمزة)</li></ul></div><div class="pcard"><b>ناقص أو محدود</b><ul><li>الرسوم توضيحية أصلية لنمط الحركة متاحة لكل تمرين (ليست تصويراً دقيقاً للأداء)، والفيديو الموثق لبعض التمارين فقط</li><li>الفيديوهات تفتح في يوتيوب خارج التطبيق</li><li>لا خادم ولا حسابات وصلاحيات متعددة الأدوار</li><li>لا معايير عمرية للاختبارات (عمداً)</li><li>لا معايير مرجعية (نورمز) للاختبارات: التفسير بمقارنة اللاعب بنفسه عبر الزمن. المراجع موجودة لكل اختبار لكن نوع الدليل وحدوده صياغتنا</li><li>المحتوى العلمي كُتب بصياغتنا ويحتاج مراجعة متخصص</li><li>لم يُجرَّب على هاتف حقيقي بعد</li></ul></div>`,"#/more");
 
 
 
