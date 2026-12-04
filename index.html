@@ -45,6 +45,7 @@ input,select,textarea{width:100%;background:var(--c);border:1px solid #26345c;co
 .gl{margin:8px 0 14px}
 .gl dt{color:var(--gd);font-weight:700;margin-top:10px}
 .gl dd{margin:2px 0 0;line-height:1.8;opacity:.92}
+.steps h3{margin:14px 0 6px}.stp{display:flex;gap:10px;align-items:center;background:var(--c);border-radius:14px;padding:8px;margin:8px 0}.stp .fig{position:relative;flex:0 0 104px;background:#1A0F0F;border-radius:12px;padding:4px}.stp .fig svg{width:100%;display:block}.stp .nb{position:absolute;top:4px;right:4px;background:var(--rd);color:#fff;font-weight:800;border-radius:50%;width:22px;height:22px;line-height:22px;text-align:center;font-size:13px}.stp p{margin:0;font-size:14px;line-height:1.7}
 </style></head><body><div id="view"></div><nav id="nav"></nav>
 <script>window.REFS=[
  {
@@ -1170,7 +1171,7 @@ input,select,textarea{width:100%;background:var(--c);border:1px solid #26345c;co
  },
 ];
 </script><script src="lessons1.js?v=0d19d5b1"></script><script src="lessons2.js?v=e2e417a0"></script><script src="lessons3.js?v=42facc0e"></script>
-<script src="lessons_deep.js?v=bdb5b0ce"></script><script src="lessons_deep2.js?v=f38c6084"></script><script src="lessons_deep3.js?v=b2ce561d"></script><script src="lessons_deep4.js?v=7a2af742"></script><script src="lessons_deep5.js?v=893ac9d4"></script><script src="lessons_deep6.js?v=4778c5b8"></script><script src="exercises.js?v=1b583eaf"></script><script>window.TRACKS = {
+<script src="lessons_deep.js?v=bdb5b0ce"></script><script src="lessons_deep2.js?v=f38c6084"></script><script src="lessons_deep3.js?v=b2ce561d"></script><script src="lessons_deep4.js?v=7a2af742"></script><script src="lessons_deep5.js?v=893ac9d4"></script><script src="lessons_deep6.js?v=4778c5b8"></script><script src="exercises.js?v=8c7fca64"></script><script>window.TRACKS = {
  L1:["المستوى 1: مبادئ التدريب","Level 1"],L2:["المستوى 2: فسيولوجيا التدريب","Level 2"],L3:["المستوى 3: الميكانيكا الحيوية","Level 3"],L4:["المستوى 4: علم الحركة","Level 4"],
  BM:["مختبر القدرات البدنية","Biomotor Lab"],ST:["مختبر القوة","Strength Lab"],SP:["مركز تطوير السرعة","Speed Center"],PL:["مختبر البليومتري","Plyometrics Lab"],
  AG:["مختبر الرشاقة وتغيير الاتجاه","Agility Lab"],EN:["مختبر التحمل","Endurance Lab"],YT:["إعداد الناشئين","Youth"],TS:["مركز الاختبارات","Testing"],PR:["التخطيط وإدارة الأحمال","Periodization"],IN:["الوقاية والأداء","Prevention"],NU:["التغذية والاستشفاء","Nutrition & Recovery"]
@@ -1342,6 +1343,57 @@ calf: W(`${H(32,10)}<path d="M32 16v20"/><path d="M32 36l-1 16 3 6"/><path d="M3
 nordic: W(`${H(45,20)}<path d="M41 25 25 52"/><path d="M25 52l-14 5"/><path d="M25 52l-10-4"/><path d="M39 28l8 11"/><path d="M39 28l-3 14"/>`)
 };
 })();
+
+// ===== رسوم الخطوات المرقمة: هياكل عظمية تخطيطية مولّدة من زوايا المفاصل (رُسمت خصيصاً لهذا التطبيق، CC0) =====
+// الرسم يوضح الوضعيات الأساسية لنمط الحركة، والنص المكتوب هو المرجع في التفاصيل.
+window.POSES=(function(){
+const S={t:0,ua:0,fa:0,tn:0,sn:0};
+const P=(o)=>Object.assign({},S,o);
+const stand=P({ua:8,fa:15});
+return {
+squat:[stand,P({t:25,ua:60,fa:75,tn:55,sn:-15}),P({t:40,ua:85,fa:90,tn:85,sn:-5})],
+hinge:[stand,P({t:40,ua:5,fa:5,tn:14,sn:-4}),P({t:75,ua:5,fa:5,tn:12,sn:-3})],
+lunge:[stand,P({tn:50,sn:5,tf:-25,sf:-30,ua:20,fa:30}),P({tn:88,sn:0,tf:-12,sf:-85,ua:20,fa:30})],
+push:[P({t:66,tn:-66,sn:-66}),P({t:73,tn:-73,sn:-73,ua:-45,fa:0}),P({t:79,tn:-79,sn:-79,ua:-90,fa:0})],
+pull:[P({t:55,tn:14,sn:-4,ua:5,fa:3}),P({t:55,tn:14,sn:-4,ua:-35,fa:4}),P({t:55,tn:14,sn:-4,ua:-75,fa:0})],
+carry:[P({tn:0,sn:0}),P({tn:22,sn:6,tf:-20,sf:-26}),P({tn:-20,sn:-26,tf:22,sf:6})],
+core:[P({t:78,tn:-78,sn:-78,ua:0,fa:90}),P({t:78,tn:-78,sn:-78,ua:0,fa:90,tf:-100,sf:-100}),P({t:78,tn:-78,sn:-78,ua:0,fa:90,ua2:80,fa2:90})],
+jump:[P({t:35,ua:-50,fa:-40,tn:60,sn:-25}),P({t:0,ua:160,fa:170,tn:5,sn:-5,lift:9}),P({t:30,ua:40,fa:60,tn:50,sn:-20})],
+sprint:[P({t:50,tn:45,sn:-35,tf:-20,sf:-50,ua:-30,fa:0,ua2:60,fa2:140}),P({t:35,tn:85,sn:10,tf:-35,sf:-70,ua:70,fa:150,ua2:-50,fa2:-10,lift:8}),P({t:10,tn:60,sn:-10,tf:-45,sf:-85,ua:-40,fa:-10,ua2:60,fa2:140,lift:8})],
+cut:[P({t:10,tn:50,sn:-10,tf:-30,sf:-60,ua:-35,fa:-10,ua2:55,fa2:130,lift:4}),P({t:30,tn:50,sn:-35,tf:-5,sf:-10,ua:40,fa:70}),P({t:20,tn:30,sn:-40,tf:-50,sf:-85,ua:50,fa:90,lift:5})],
+agility:[P({t:20,tn:40,sn:-30,ua:50,fa:90}),P({t:15,tn:25,sn:-15,tf:-25,sf:-15,ua:50,fa:90}),P({t:20,tn:40,sn:-30,ua:50,fa:90})],
+run:[P({t:10,tn:50,sn:-10,tf:-25,sf:-60,ua:-45,fa:-20,ua2:50,fa2:120,lift:4}),P({t:8,tn:5,sn:-5,tf:-5,sf:-60,ua:0,fa:90,lift:0}),P({t:10,tn:-25,sn:-60,tf:50,sf:-10,ua:50,fa:120,ua2:-45,fa2:-20,lift:4})],
+game:[P({t:20,tn:35,sn:-25,ua:45,fa:80}),P({t:10,tn:50,sn:-10,tf:-30,sf:-60,ua:-40,fa:-10,ua2:50,fa2:130,lift:4}),P({t:-5,tn:5,sn:0,tf:75,sf:80,ua:60,fa:60,ua2:-40,fa2:-40})],
+balance:[stand,P({ua:50,fa:50,tf:85,sf:0}),P({ua:85,fa:85,tf:85,sf:5})],
+mob:[stand,P({tn:88,sn:0,tf:-12,sf:-85,ua:20,fa:30}),P({tn:88,sn:0,tf:-12,sf:-85,ua:170,fa:175})],
+calf:[stand,P({lift:5,foot:[3,4.5]}),P({lift:5,foot:[3,4.5],ua:80,fa:85})],
+nordic:[P({tn:0,sn:-90,t:0,ua:10,fa:30}),P({tn:0,sn:-90,t:45,ua:70,fa:80}),P({tn:0,sn:-90,t:80,ua:90,fa:90})]
+};})();
+window.ARNUM=["","١","٢","٣","٤"];
+window.stepsFig=function(p){
+ const r=d=>d*Math.PI/180,v=(a,l)=>[l*Math.sin(r(a)),l*Math.cos(r(a))];
+ const hip=[0,0],tv=v(p.t,22),neck=[tv[0],-tv[1]],sh=[tv[0]*.92,-tv[1]*.92],head=[neck[0]+tv[0]*.27,neck[1]-tv[1]*.27];
+ const add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+ const arm=(ua,fa)=>{const e=add(sh,v(ua,11));return [sh,e,add(e,v(fa,10))]};
+ const leg=(a,b)=>{const k=add(hip,v(a,15));const an=add(k,v(b,15));const f=p.foot||[5,0];return [hip,k,an,add(an,f)]};
+ const tf=p.tf==null?p.tn:p.tf,sf=p.sf==null?p.sn:p.sf;
+ const A1=arm(p.ua,p.fa),A2=arm(p.ua2==null?p.ua:p.ua2,p.fa2==null?p.fa:p.fa2),L1=leg(p.tn,p.sn),L2=leg(tf,sf);
+ const all=[].concat(A1,A2,L1,L2,[hip,neck,head]);
+ let minX=1e9,maxX=-1e9,maxY=-1e9;all.forEach(q=>{minX=Math.min(minX,q[0]);maxX=Math.max(maxX,q[0]);maxY=Math.max(maxY,q[1])});
+ const lift=p.lift||0,dx=40-(minX+maxX)/2,dy=80-maxY-lift;
+ const pt=q=>(q[0]+dx).toFixed(1)+","+(q[1]+dy).toFixed(1);
+ const pl=(a,c,w)=>`<polyline points="${a.map(pt).join(" ")}" stroke="${c}" stroke-width="${w}"/>`;
+ const hd=[head[0]+dx,head[1]+dy];
+ return `<svg viewBox="0 0 80 90" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="81.5" x2="76" y2="81.5" stroke="#3A2A2A" stroke-width="1.5"/>${lift?`<ellipse cx="40" cy="83" rx="${10-lift*.2}" ry="1.2" fill="#3A2A2A" stroke="none"/>`:""}${pl(L2,"#9A3412",3)}${pl(A2,"#9A3412",3)}${pl([hip,neck],"#F59E0B",4)}${pl(L1,"#FB923C",3.4)}${pl(A1,"#FB923C",3.4)}<circle cx="${hd[0].toFixed(1)}" cy="${hd[1].toFixed(1)}" r="5.2" stroke="#EF4444" stroke-width="2.4" fill="#1A0F0F"/></svg>`;
+};
+window.stepsHtml=function(e,esc){
+ const po=(window.POSES||{})[e.pat];if(!po||!e.how)return "";
+ let parts=e.how.split(/[،؛.]|\s+ثم\s+/).map(x=>x.trim()).filter(x=>x.length>3);
+ if(!parts.length)return "";
+ if(parts.length>3){const n=parts.length,g=[[],[],[]];parts.forEach((x,i)=>g[Math.min(2,Math.floor(i*3/n))].push(x));parts=g.map(a=>a.join("، "))}
+ const idx=parts.length==1?[2]:parts.length==2?[0,2]:[0,1,2];
+ return `<div class="steps"><h3>خطوات الأداء مصوّرة</h3>`+parts.map((t,i)=>`<div class="stp"><div class="fig">${window.stepsFig(po[idx[i]])}<span class="nb">${ARNUM[i+1]}</span></div><p>${esc(t)}</p></div>`).join("")+`</div>`;
+};
 </script><script>(function(){
 "use strict";
 const $=(s,r)=> (r||document).querySelector(s);
@@ -1430,7 +1482,7 @@ const pic=e=>{const ill=(window.ILLS||{})[e.pat];const g=({squat:"⤓",hinge:"�
 R["/ex"]=id=>{const e=EXB[id]||DB.Exercises.find(x=>x.id==id);if(!e)return R["/exercises"]();
  const cats=e.cats.map(c=>(CATS.find(x=>x[0]==c)||[0,c])[1]).join("، ");
  const L=(a,b)=>b?`<tr><th>${a}</th><td>${esc(b)}</td></tr>`:"";
- draw(e.ar,`<div class="note en" dir="ltr">${esc(e.en)}</div>${e.pat?pic(e):""}<div class="note">الرسم توضيحي أصلي لنمط الحركة فقط (رُسم خصيصاً لهذا التطبيق، CC0)، وليس تصويراً دقيقاً للأداء. للفيديو: ${e.vid?`<a href="https://www.youtube.com/watch?v=${e.vid}">فيديو توضيحي (يوتيوب)</a>`:"لا فيديو موثق لهذا التمرين بعد"}.</div>
+ draw(e.ar,`<div class="note en" dir="ltr">${esc(e.en)}</div>${e.pat?((window.stepsHtml&&window.stepsHtml(e,esc))||pic(e)):""}<div class="note">الرسوم المرقمة تخطيطية أصلية (رُسمت خصيصاً لهذا التطبيق، CC0) وتبيّن الوضعيات الأساسية لنمط الحركة فقط؛ النص المكتوب هو المرجع في التفاصيل. للفيديو: ${e.vid?`<a href="https://www.youtube.com/watch?v=${e.vid}">فيديو توضيحي (يوتيوب)</a>`:"لا فيديو موثق لهذا التمرين بعد"}.</div>
  <table class="tb v">${L("التصنيف",cats)}${L("الهدف",e.goal)}${L("القدرة المستهدفة",e.ab)}${L("العضلات",e.mu)}${L("المستوى",e.lv)}${L("العمر المناسب",e.age)}${L("الأدوات",e.eq)}${L("مساحة التنفيذ",e.sp)}${L("طريقة الأداء",e.how)}${e.dose?L("المجموعات",e.dose[0])+L("التكرارات",e.dose[1])+L("زمن الراحة",e.dose[2])+L("الشدة",e.dose[3]):""}${L("الأخطاء الشائعة",e.err)}${L("طرق التصحيح",e.fix)}${L("التدرج",e.prog)}${L("التسهيل",e.easy)}${L("التصعيب",e.hard)}${L("معايير الجودة",e.qual)}${L("احتياطات السلامة",e.safe)}${L("متى لا يناسب",e.unfit)}</table>
  <div class="note warn">الأرقام نقطة بداية قابلة للتعديل حسب العمر والمستوى والهدف والخبرة، وليست جرعة ثابتة لكل اللاعبين.</div><h3>المراجع</h3>${refsHtml(e.ref)}`,"#/exercises")};
 R["/ex-new"]=()=>{draw("إضافة تمرين",`<form id="f"><input name="ar" placeholder="الاسم العربي" required><input name="en" placeholder="English name"><select name="cat">${CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("")}</select><input name="goal" placeholder="الهدف"><textarea name="how" placeholder="طريقة الأداء"></textarea><input name="sets" placeholder="المجموعات"><input name="reps" placeholder="التكرارات"><input name="rest" placeholder="الراحة"><input name="err" placeholder="أخطاء شائعة"><button class="btn">حفظ</button></form>`,"#/exercises");
