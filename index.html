@@ -1055,7 +1055,7 @@ input,select,textarea{width:100%;background:var(--c);border:1px solid #26345c;co
   "verified": "Crossref + PubMed 29773536 + نص المقال المتاح"
  }
 ];
-</script><script src="lessons1.js?v=5ea8daf7"></script><script src="lessons2.js?v=715c3a34"></script><script src="lessons3.js?v=42facc0e"></script><script>// تصنيفات المكتبة الاثنا عشر
+</script><script src="lessons1.js?v=0d19d5b1"></script><script src="lessons2.js?v=715c3a34"></script><script src="lessons3.js?v=42facc0e"></script><script>// تصنيفات المكتبة الاثنا عشر
 window.CATS = [
  ["str","تمارين القوة","Strength"],["spd","تمارين السرعة","Speed"],["acc","تمارين التسارع","Acceleration"],["agi","تمارين الرشاقة","Agility"],
  ["pow","تمارين القدرة الانفجارية","Explosive Power"],["end","تمارين التحمل","Endurance"],["bal","تمارين التوازن","Balance"],["crd","تمارين التوافق","Coordination"],
@@ -1702,7 +1702,11 @@ R["/quiz"]=()=>{
   const pct=Math.round(QZ.score/total*100);
   const msg=pct>=80?"ممتاز. جرّب مراجعة أطول أو مجالاً آخر.":(pct>=50?"جيد. راجع الدروس التي أخطأت فيها ثم أعد المحاولة.":"الأفضل مراجعة الدروس الأساسية أولاً ثم إعادة المحاولة.");
   let body='<div class="pcard"><b>النتيجة: '+QZ.score+' من '+total+' ('+pct+'%)</b><p>'+msg+'</p></div>';
-  if(QZ.miss.length) body+='<h3>راجع هذه الدروس</h3>'+[...new Set(QZ.miss)].map(id=>'<a class="row" href="#/lesson/'+id+'"><span>'+esc(LSB[id]?LSB[id].ar:id)+'</span></a>').join('');
+  if(QZ.miss.length){
+   const byT={};QZ.miss.forEach(id=>{const l=LSB[id];const k=l?l.t:"—";byT[k]=(byT[k]||0)+1});
+   body+='<h3>أخطاؤك حسب المجال</h3><table class="tb"><tr><th>المجال</th><th>عدد الأخطاء</th></tr>'+Object.keys(byT).sort((a,b)=>byT[b]-byT[a]).map(k=>'<tr><td>'+esc(TRACKS[k]?TRACKS[k][0]:k)+'</td><td>'+byT[k]+'</td></tr>').join('')+'</table>';
+   body+='<h3>راجع هذه الدروس</h3>'+[...new Set(QZ.miss)].map(id=>'<a class="row" href="#/lesson/'+id+'"><span>'+esc(LSB[id]?LSB[id].ar:id)+'</span></a>').join('');
+  }
   body+='<a class="btn" id="again" href="#/quiz">محاولة جديدة</a><a class="btn" href="#/academy">الأكاديمية</a>'+histTbl;
   draw("نتيجة المراجعة",body,"#/tools");
   $("#again").onclick=ev=>{ev.preventDefault();QZ.items=[];QZ.done=false;R["/quiz"]()};
