@@ -39,6 +39,12 @@ input,select,textarea{width:100%;background:var(--c);border:1px solid #26345c;co
 .sug{display:block;background:#132443;color:var(--gd);border:1px solid #2a3a63;border-radius:8px;padding:8px 10px;font:inherit;font-size:12px;min-height:40px;margin:6px 0}
 .chips a.ok{background:#14351f;color:#a7f3c0}.chips a.bad{background:#3a1515;color:#ffb4b4}
 .chips{margin-bottom:10px}
+
+.steps{margin:8px 0 14px;padding-inline-start:22px}
+.steps li{margin:6px 0;line-height:1.85}
+.gl{margin:8px 0 14px}
+.gl dt{color:var(--gd);font-weight:700;margin-top:10px}
+.gl dd{margin:2px 0 0;line-height:1.8;opacity:.92}
 </style></head><body><div id="view"></div><nav id="nav"></nav>
 <script>window.REFS=[
  {
@@ -1055,7 +1061,8 @@ input,select,textarea{width:100%;background:var(--c);border:1px solid #26345c;co
   "verified": "Crossref + PubMed 29773536 + نص المقال المتاح"
  }
 ];
-</script><script src="lessons1.js?v=0d19d5b1"></script><script src="lessons2.js?v=e2e417a0"></script><script src="lessons3.js?v=42facc0e"></script><script src="exercises.js?v=1b583eaf"></script><script>window.TRACKS = {
+</script><script src="lessons1.js?v=0d19d5b1"></script><script src="lessons2.js?v=e2e417a0"></script><script src="lessons3.js?v=42facc0e"></script>
+<script src="lessons_deep.js?v=2dfe1772"></script><script src="exercises.js?v=1b583eaf"></script><script>window.TRACKS = {
  L1:["المستوى 1: مبادئ التدريب","Level 1"],L2:["المستوى 2: فسيولوجيا التدريب","Level 2"],L3:["المستوى 3: الميكانيكا الحيوية","Level 3"],L4:["المستوى 4: علم الحركة","Level 4"],
  BM:["مختبر القدرات البدنية","Biomotor Lab"],ST:["مختبر القوة","Strength Lab"],SP:["مركز تطوير السرعة","Speed Center"],PL:["مختبر البليومتري","Plyometrics Lab"],
  AG:["مختبر الرشاقة وتغيير الاتجاه","Agility Lab"],EN:["مختبر التحمل","Endurance Lab"],YT:["إعداد الناشئين","Youth"],TS:["مركز الاختبارات","Testing"],PR:["التخطيط وإدارة الأحمال","Periodization"],IN:["الوقاية والأداء","Prevention"],NU:["التغذية والاستشفاء","Nutrition & Recovery"]
@@ -1284,7 +1291,8 @@ R["/academy"]=()=>{const p=progress();draw("الأكاديمية",`<input id="lq
 R["/lesson"]=id=>{const l=LSB[id];if(!l)return R["/academy"]();const p=progress()[id];
  const back=({L1:"#/academy",L2:"#/academy",L3:"#/academy",L4:"#/academy",BM:"#/biomotor"})[l.t]||"#/lab/"+l.t;
  const rel=EX.filter(e=>(l.t=="ST"&&e.cats.includes("str"))||(l.t=="SP"&&(e.cats.includes("spd")||e.cats.includes("acc")))||(l.t=="PL"&&e.cats.includes("pow"))||(l.t=="AG"&&e.cats.includes("agi"))||(l.t=="EN"&&e.cats.includes("end"))||(l.t=="IN"&&e.cats.includes("prv"))).slice(0,6);
- draw(l.ar,`<div class="note en" dir="ltr">${esc(l.en)}</div>${l.p.map(x=>`<p>${esc(x)}</p>`).join("")}<h3>نقاط أساسية</h3><ul>${l.k.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+ const wcAll=l.d?(l.p.join(" ")+" "+l.d.map(s=>s[1].join(" ")).join(" ")).split(/\s+/).filter(Boolean).length:0;
+ draw(l.ar,`<div class="note en" dir="ltr">${esc(l.en)}</div>${l.d?`<div class="note">درس موسّع · نحو ${wcAll} كلمة · قراءة ${Math.max(4,Math.round(wcAll/170))} دقيقة</div>`:""}${l.p.map(x=>`<p>${esc(x)}</p>`).join("")}${l.d?l.d.map(s=>`<h3>${esc(s[0])}</h3>${s[1].map(x=>`<p>${esc(x)}</p>`).join("")}`).join(""):""}${l.st?`<h3>خطوات التنفيذ</h3><ol class="steps">${l.st.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}${l.eg?`<h3>أمثلة تطبيقية</h3>${l.eg.map(g=>`<div class="note"><b>${esc(g[0])}</b><br>${esc(g[1])}</div>`).join("")}`:""}${l.mis?`<h3>أخطاء شائعة</h3><table class="tb"><tr><th>الخطأ</th><th>التصحيح</th></tr>${l.mis.map(m=>`<tr><td>${esc(m[0])}</td><td>${esc(m[1])}</td></tr>`).join("")}</table>`:""}${l.gl?`<h3>مصطلحات الدرس</h3><dl class="gl">${l.gl.map(g=>`<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join("")}</dl>`:""}<h3>نقاط أساسية</h3><ul>${l.k.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
  <h3>المصطلحات</h3><table class="tb"><tr><th>English</th><th>عربي</th><th>النطق</th></tr>${l.terms.map(t=>`<tr><td dir="ltr">${esc(t[0])}</td><td>${esc(t[1])}</td><td>${esc(t[2])}</td></tr>`).join("")}</table>
  <h3>مثال رياضي</h3><p>${esc(l.ex)}</p><h3>تطبيق عملي</h3><p>${esc(l.pr)}</p>
  ${rel.length?`<h3>تمارين مرتبطة</h3>${rel.map(e=>`<a class="row" href="#/ex/${e.id}"><span>${esc(e.ar)}<small dir="ltr">${esc(e.en)}</small></span></a>`).join("")}`:""}
