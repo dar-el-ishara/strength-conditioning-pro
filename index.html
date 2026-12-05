@@ -1,52 +1,131 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A1226"><title>القوة والإعداد البدني للمحترفين</title><link rel="stylesheet" href="fonts.css"><style>:root{--bg:#0A1226;--c:#121C38;--c2:#1A2646;--tx:#E9EDF8;--mu:#8B95B3;--or:#FB923C;--gd:#F59E0B;--gr:#22C55E;--rd:#EF4444}
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A1226"><title>القوة والإعداد البدني للمحترفين</title><link rel="stylesheet" href="fonts.css"><style>
+/* نظام تصميم Testing Pro: كريمي/أحمر/برتقالي/فحمي، بلا ظلال، بلا أخضر */
+:root{
+  --bg:#f6f1e7;--card:#fffaf0;--ink:#1f2328;--mut:#5b636b;--pri:#c8102e;--acc:#d97706;
+  --line:#e2d9c6;--chip:#efe6d2;--ok:#c2410c;--bad:#b91c1c;--warn:#b45309;--hd:#1f2328;--hdt:#ffffff;
+  /* أسماء قديمة مستخدمة في الكود */
+  --c:var(--card);--c2:var(--chip);--tx:var(--ink);--mu:var(--mut);--or:var(--pri);--gd:var(--acc);--rd:var(--pri);--gr:var(--ok);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#14171a;--card:#1f2428;--ink:#f1ede4;--mut:#a7afb7;--pri:#ff5a6e;--acc:#fbbf24;
+  --line:#323941;--chip:#2a3038;--ok:#fbbf24;--bad:#ff7b7b;--warn:#fbbf24;--hd:#0c0e10;--hdt:#f1ede4;
+}}
+html{font-size:18px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,system-ui,sans-serif;font-size:15px;line-height:1.7;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
-a{color:var(--gd);text-decoration:none}
-.top{position:sticky;top:0;background:var(--bg);padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #1f2b4d;z-index:5}
-.top h1{font-size:18px;margin:0;font-weight:800}.back{font-size:26px;color:var(--or);padding:0 6px}
-main{padding:12px 14px;max-width:720px;margin:auto}
-h3{margin:18px 0 6px;font-size:16px;color:var(--gd)}h3 small{color:var(--mu)}
-.hero{background:linear-gradient(135deg,#1A2646,#2a1d12);border:1px solid #3a3020;border-radius:16px;padding:16px;margin-bottom:12px}.hero small{display:block;color:var(--gd);font-size:11px;letter-spacing:.5px;direction:ltr}.hero b{font-size:20px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kpis div{background:var(--c);border-radius:12px;padding:8px 4px;text-align:center;font-size:11px;color:var(--mu)}.kpis b{display:block;font-size:20px;color:var(--tx)}
-.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.quick a{background:var(--or);color:#1a0f00;text-align:center;border-radius:12px;padding:10px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.5}.quick a svg{width:18px;height:18px;display:block}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.card{background:var(--c);border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;color:var(--tx)}.card b{display:block;font-size:14px}.card small{color:var(--mu);font-size:11px}.ic{width:36px;height:36px;border-radius:10px;background:var(--c2);color:var(--gd);display:grid;place-items:center;flex:none}.ic svg{width:20px;height:20px;display:block}
-.row{display:flex;justify-content:space-between;align-items:center;background:var(--c);border-radius:12px;padding:10px 12px;margin:6px 0;color:var(--tx);gap:8px}.row small{display:block;color:var(--mu);font-size:11px}.row b{color:var(--gd)}
-.note{background:var(--c);border-right:3px solid var(--gd);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px}.note.warn{border-color:var(--or);background:#24190f}.note.en{color:var(--mu);direction:ltr;text-align:left}
-.pcard{background:var(--c);border-radius:14px;padding:12px;margin:10px 0}.pcard p{margin:6px 0}
-.tb{width:100%;border-collapse:collapse;font-size:13px;background:var(--c);border-radius:10px;overflow:hidden}.tb th,.tb td{padding:6px 8px;border-bottom:1px solid #1f2b4d;text-align:right;vertical-align:top}.tb th{color:var(--gd);white-space:nowrap}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"IBM Plex Arabic","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;font-size:1rem;line-height:1.75;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+a{color:var(--acc);text-decoration:none}
+h1{font-size:1.45rem;font-weight:800;color:var(--pri);margin:.3em 0}
+h2{font-size:1.2rem;color:var(--acc);margin:.4em 0}
+h3{margin:18px 0 6px;font-size:1.05rem;color:var(--ink)}h3 small{color:var(--mut);font-weight:400}
+.mut{color:var(--mut);font-size:.85rem}
+.top{position:sticky;top:0;background:var(--hd);color:var(--hdt);min-height:54px;padding:6px 8px;padding-top:calc(6px + env(safe-area-inset-top));padding-left:calc(8px + env(safe-area-inset-left));padding-right:calc(8px + env(safe-area-inset-right));display:flex;align-items:center;gap:6px;z-index:10}
+.top h1{font-size:15px;line-height:1.6;font-weight:800;color:var(--hdt);margin:0;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl}
+.top a{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--hdt);flex:none}
+.top a svg{width:22px;height:22px;display:block;stroke-linecap:round;stroke-linejoin:round}
+.top .back{margin-inline-start:auto}
+main{padding:12px 12px 90px;max-width:900px;margin:auto}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.hero small{display:block;color:var(--mut);font-size:.78rem;line-height:1.7}
+.hero b{font-size:1.15rem;color:var(--ink);display:block;margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center;font-size:.72rem;color:var(--mut);line-height:1.5}
+.kpis b{display:block;font-size:1.1rem;color:var(--ink)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.quick a{background:var(--pri);color:#fff;text-align:center;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.5}
+.quick a svg{width:20px;height:20px;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--pri);border-radius:18px;padding:14px 10px;min-height:112px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center;color:var(--ink)}
+.card b{display:block;font-size:1rem;font-weight:800;line-height:1.5}
+.card small{color:var(--mut);font-size:.72rem;line-height:1.6}
+.ic{width:34px;height:34px;color:var(--pri);display:grid;place-items:center;flex:none}
+.ic svg{width:34px;height:34px;display:block}
+.grid .card:nth-child(8n+1){border-top-color:#c8102e}.grid .card:nth-child(8n+1) .ic{color:#c8102e}
+.grid .card:nth-child(8n+2){border-top-color:#e11d48}.grid .card:nth-child(8n+2) .ic{color:#e11d48}
+.grid .card:nth-child(8n+3){border-top-color:#ea580c}.grid .card:nth-child(8n+3) .ic{color:#ea580c}
+.grid .card:nth-child(8n+4){border-top-color:#d97706}.grid .card:nth-child(8n+4) .ic{color:#d97706}
+.grid .card:nth-child(8n+5){border-top-color:#b45309}.grid .card:nth-child(8n+5) .ic{color:#b45309}
+.grid .card:nth-child(8n+6){border-top-color:#9a3412}.grid .card:nth-child(8n+6) .ic{color:#9a3412}
+.grid .card:nth-child(8n+7){border-top-color:#8b0a1e}.grid .card:nth-child(8n+7) .ic{color:#8b0a1e}
+.grid .card:nth-child(8n+8){border-top-color:#475569}.grid .card:nth-child(8n+8) .ic{color:#475569}
+.row{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:8px 0;color:var(--ink);gap:8px;min-height:44px}
+.row small{display:block;color:var(--mut);font-size:.72rem;line-height:1.6}
+.row b{color:var(--acc)}
+.note{background:var(--chip);border:1px solid var(--line);border-right:4px solid var(--acc);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.86rem;line-height:1.75}
+.note.warn{border-right-color:var(--warn);background:#fdf3e6}
+.note.en{color:var(--mut);direction:ltr;text-align:left}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.pcard p{margin:6px 0}
+.tb{width:100%;border-collapse:collapse;font-size:.82rem;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tb th,.tb td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.tb th{color:var(--acc);white-space:nowrap}
+.tb td b,.tb .num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed}
 .tb.v th{width:34%}
-input,select,textarea{width:100%;background:var(--c);border:1px solid #26345c;color:var(--tx);border-radius:10px;padding:10px;margin:5px 0;font:inherit}textarea{min-height:70px}label{display:block;font-size:13px;color:var(--mu)}
-.btn{display:block;width:100%;background:var(--or);color:#1a0f00;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:800;text-align:center;margin:10px 0}.btn.danger{background:#3a1515;color:#ffb4b4}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 0}.chips a{white-space:nowrap;background:var(--c);padding:10px 14px;border-radius:99px;font-size:13px;color:var(--tx);display:inline-flex;align-items:center;min-height:40px}
-.note a{display:inline-flex;align-items:center;min-height:40px;padding:6px 10px;border-radius:8px;text-decoration:underline}.chips a.on{background:var(--gd);color:#1a0f00}
-.tpls{display:flex;flex-direction:column;gap:8px;margin:8px 0}.tpl{display:flex;align-items:center;gap:8px;background:var(--c);border:1px solid #24325a;border-radius:12px;padding:8px 10px}.tpl a{flex:1;min-height:44px;display:flex;flex-direction:column;justify-content:center;color:var(--tx);text-decoration:none}.tpl a b{color:var(--gd);font-size:14px}.tpl a small{color:var(--mu);font-size:11px;line-height:1.6}.tpl a.basis{flex:0 0 auto;color:var(--gd);font-size:12px;min-height:40px;align-items:center;justify-content:center;padding:0 8px;text-decoration:underline}
-#nav{position:fixed;bottom:0;left:0;right:0;background:#0d1730;border-top:1px solid #1f2b4d;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 0 calc(10px + env(safe-area-inset-bottom));z-index:9}#nav a{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;text-align:center;color:var(--mu);font-size:11px;line-height:1.6;padding:2px 0 0}#nav a .ni{display:flex;align-items:center;justify-content:center;height:22px}#nav a svg{width:22px;height:22px;display:block}#nav a b{font-weight:400;display:block;line-height:1.6}#nav a.on{color:var(--gd)}
-.opt{display:block;width:100%;text-align:right;background:var(--c);color:var(--tx);border:1px solid #26345c;border-radius:10px;padding:8px 10px;margin:4px 0;font:inherit}.opt.ok{background:#12351f;border-color:var(--gr)}.opt.bad{background:#3a1515;border-color:var(--rd)}
-.refs{padding-right:18px;font-size:13px}.refs li{margin:6px 0}.refs small{color:var(--mu)}
-.pic{background:var(--c);border-radius:14px;text-align:center;font-size:44px;color:var(--gd);padding:10px}.pic small{display:block;font-size:12px;color:var(--mu)}.pic svg{width:64px;height:64px;display:block;margin:0 auto}
-.chart{width:100%;background:#0d1730;border-radius:10px}
-.bars{display:flex;gap:6px;align-items:flex-end;height:130px;background:var(--c);padding:8px;border-radius:10px}.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}.bar .fill{width:70%;background:linear-gradient(var(--gd),var(--or));border-radius:4px 4px 0 0}.bar b{font-size:10px}.bar small{font-size:9px;color:var(--mu)}
-.prow{display:grid;gap:3px;border-bottom:1px solid #1f2b4d;padding:6px 0}.prow small{color:var(--mu)}.x{background:#3a1515;color:#ffb4b4;border:0;border-radius:8px;padding:4px;font:inherit}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.three{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.rv{color:var(--or);font-size:11px;font-style:normal}.q{margin:10px 0}
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--gd);color:#1a0f00;padding:8px 18px;border-radius:99px;font-weight:700;z-index:99}
-.lock{text-align:center;padding-top:30vh}.sw{display:flex;gap:8px;align-items:center;color:var(--tx)}.sw input{width:auto}
-@media print{body{background:#fff;color:#000}#nav,.top .back,.btn,.x,select{display:none!important}.pcard,.note,.tb{background:#fff;color:#000;border:1px solid #ccc}a{color:#000}.top{position:static;background:#fff;color:#000}h3{color:#000}}
-
-.wkrow{display:flex;gap:8px;align-items:center;border-bottom:1px solid #1f2b4d;padding:4px 0}.wkrow a{flex:1;min-height:40px;display:flex;align-items:center;color:var(--tx);text-decoration:none;font-size:14px}.pcard select{margin-top:8px}
-
-.sug{display:block;background:#132443;color:var(--gd);border:1px solid #2a3a63;border-radius:8px;padding:8px 10px;font:inherit;font-size:12px;min-height:40px;margin:6px 0}
-.chips a.ok{background:#14351f;color:#a7f3c0}.chips a.bad{background:#3a1515;color:#ffb4b4}
-.chips{margin-bottom:10px}
-
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 10px;min-height:44px;margin:5px 0;font:inherit}
+textarea{min-height:70px}
+label{display:block;font-size:.82rem;color:var(--mut)}
+.btn{display:block;width:100%;background:var(--pri);color:#fff;border:1px solid var(--pri);border-radius:12px;padding:10px 16px;min-height:44px;font:inherit;font-weight:800;text-align:center;margin:10px 0}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 0;margin-bottom:10px}
+.chips a{white-space:nowrap;background:var(--chip);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:.8rem;color:var(--ink);display:inline-flex;align-items:center;min-height:40px}
+.chips a.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.chips a.ok{background:#fdf1e7;border-color:var(--ok);color:#8a3d0a}
+.chips a.bad{background:#fdecec;border-color:var(--bad);color:var(--bad)}
+.note a{display:inline-flex;align-items:center;min-height:40px;padding:6px 10px;border-radius:8px;text-decoration:underline;color:var(--pri)}
+.tpls{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.tpl{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.tpl a{flex:1;min-height:44px;display:flex;flex-direction:column;justify-content:center;color:var(--ink);text-decoration:none}
+.tpl a b{color:var(--pri);font-size:.92rem}
+.tpl a small{color:var(--mut);font-size:.72rem;line-height:1.6}
+.tpl a.basis{flex:0 0 auto;color:var(--acc);font-size:.76rem;min-height:40px;align-items:center;justify-content:center;padding:0 8px;text-decoration:underline}
+#nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 0 calc(8px + env(safe-area-inset-bottom));z-index:9}
+#nav a{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;text-align:center;color:var(--mut);font-size:.68rem;line-height:1.75;padding:2px 0 0;min-height:44px}
+#nav a .ni{display:flex;align-items:center;justify-content:center;height:24px}
+#nav a svg{width:24px;height:24px;display:block}
+#nav a b{font-weight:400;display:block;line-height:1.75}
+#nav a.on{color:var(--pri)}
+.opt{display:block;width:100%;text-align:right;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;margin:4px 0;font:inherit}
+.opt.ok{background:#fdf1e7;border-color:var(--ok)}
+.opt.bad{background:#fdecec;border-color:var(--bad)}
+.refs{padding-right:18px;font-size:.82rem}.refs li{margin:6px 0}.refs small{color:var(--mut)}
+.pic{background:var(--chip);border:1px solid var(--line);border-radius:16px;text-align:center;color:var(--acc);padding:10px}
+.pic small{display:block;font-size:.76rem;color:var(--mut)}
+.pic svg{width:64px;height:64px;display:block;margin:0 auto}
+.chart{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.bars{display:flex;gap:6px;align-items:flex-end;height:130px;background:var(--card);border:1px solid var(--line);padding:8px;border-radius:12px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar .fill{width:70%;background:var(--pri);border-radius:4px 4px 0 0}
+.bar b{font-size:.62rem}.bar small{font-size:.58rem;color:var(--mut)}
+.prow{display:grid;gap:3px;border-bottom:1px solid var(--line);padding:6px 0}.prow small{color:var(--mut)}
+.x{background:var(--bad);color:#fff;border:0;border-radius:8px;padding:4px;min-height:34px;font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rv{color:var(--acc);font-size:.66rem;font-style:normal}.q{margin:10px 0}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:8px 18px;border-radius:12px;font-weight:700;z-index:99}
+.lock{text-align:center;padding-top:30vh}
+.sw{display:flex;gap:8px;align-items:center;color:var(--ink)}.sw input{width:auto;min-height:0}
+.wkrow{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0}
+.wkrow a{flex:1;min-height:44px;display:flex;align-items:center;color:var(--ink);text-decoration:none;font-size:.86rem}
+.pcard select{margin-top:8px}
+.sug{display:block;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:.76rem;min-height:40px;margin:6px 0;text-align:right;width:100%}
 .steps{margin:8px 0 14px;padding-inline-start:22px}
 .steps li{margin:6px 0;line-height:1.85}
 .gl{margin:8px 0 14px}
-.gl dt{color:var(--gd);font-weight:700;margin-top:10px}
+.gl dt{color:var(--acc);font-weight:700;margin-top:10px}
 .gl dd{margin:2px 0 0;line-height:1.8;opacity:.92}
-.steps h3{margin:14px 0 6px}.stp{display:flex;gap:10px;align-items:center;background:var(--c);border-radius:14px;padding:8px;margin:8px 0}.stp .fig{position:relative;flex:0 0 104px;background:#1A0F0F;border-radius:12px;padding:4px}.stp .fig svg{width:100%;display:block}.stp .nb{position:absolute;top:4px;right:4px;background:var(--rd);color:#fff;font-weight:800;border-radius:50%;width:22px;height:22px;line-height:22px;text-align:center;font-size:13px}.stp p{margin:0;font-size:14px;line-height:1.7}
-.anim{background:#1A0F0F;border-radius:14px;padding:8px;text-align:center}.anim .afig{max-width:250px;margin:0 auto}.anim svg{width:100%;display:block}.actl{display:flex;gap:8px;justify-content:center;margin-top:6px;flex-wrap:wrap}.abtn{background:var(--rd);color:#fff;border:0;border-radius:20px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700}.abtn.vb{background:#7C2D12;color:#fff}.stp.on{outline:2px solid var(--rd)}
+.steps h3{margin:14px 0 6px}
+.stp{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;margin:10px 0}
+.stp .fig{position:relative;flex:0 0 104px;background:var(--chip);border-radius:12px;padding:4px}
+.stp .fig svg{width:100%;display:block}
+.stp .nb{position:absolute;top:4px;right:4px;background:var(--pri);color:#fff;font-weight:800;border-radius:50%;width:22px;height:22px;line-height:22px;text-align:center;font-size:.72rem}
+.stp p{margin:0;font-size:.86rem;line-height:1.75}
+.anim{background:var(--chip);border:1px solid var(--line);border-radius:16px;padding:8px;text-align:center}
+.anim .afig{max-width:250px;margin:0 auto}
+.anim svg{width:100%;display:block}
+.actl{display:flex;gap:8px;justify-content:center;margin-top:6px;flex-wrap:wrap}
+.abtn{background:var(--pri);color:#fff;border:0;border-radius:20px;padding:6px 14px;min-height:40px;font:inherit;font-size:.76rem;font-weight:700}
+.abtn.vb{background:#9a3412;color:#fff}
+.stp.on{outline:2px solid var(--pri)}
+@media print{body{background:#fff;color:#000}#nav,.top .back,.btn,.x,select{display:none!important}.pcard,.note,.tb{background:#fff;color:#000;border:1px solid #ccc}a{color:#000}.top{position:static;background:#fff;color:#000}h1,h2,h3{color:#000}}
 </style></head><body><div id="view"></div><nav id="nav"></nav>
 <script>window.REFS=[
  {
@@ -2266,7 +2345,7 @@ figure:f('<circle cx="12" cy="4.8" r="1.9"/><path d="M12 7.2v6.2M12 13.4 8.6 20.
 };})();
 
 const NAV=[["#/","الرئيسية","home"],["#/academy","الأكاديمية","book"],["#/exercises","التمارين","dumbbell"],["#/tools","الأدوات","gear"],["#/more","المزيد","menu"]];
-function shell(title,body,back){return `<header class="top">${back?`<a class="back" href="${back}" aria-label="رجوع">${ICO.chev}</a>`:""}<h1>${esc(title)}</h1></header><main>${body}</main>`}
+function shell(title,body,back){return `<header class="top">${back?`<a class="back" href="${back}" aria-label="رجوع">${ICO.chev}</a>`:""}<h1>${esc(title)}</h1>${back?`<a class="home" href="#/" aria-label="الرئيسية">${ICO.home}</a>`:""}</header><main>${body}</main>`}
 function draw(t,b,back){view.innerHTML=shell(t,b,back);window.scrollTo(0,0);const hh=location.hash||"#/";nav.innerHTML=NAV.map(n=>`<a href="${n[0]}" class="${(n[0]=="#/"?hh=="#/":hh.startsWith(n[0]))?"on":""}"><span class="ni">${ICO[n[2]]||""}</span><b>${n[1]}</b></a>`).join("")}
 const card=(href,t,s,ic)=>`<a class="card" href="${href}"><div class="ic">${ICO[ic]||ICO.box}</div><div><b>${esc(t)}</b><small>${esc(s||"")}</small></div></a>`;
 const progress=()=>{const p={};DB.ProgressRecords.forEach(r=>{if(r.kind=="lesson")p[r.id]=r});return p};
@@ -2279,9 +2358,9 @@ R["/"]=()=>{
  draw("القوة والإعداد البدني",`<div class="hero"><small>القوة والسرعة والأداء: إعداد بدني متكامل للاعبي كرة القدم</small><b>مركز قيادة الأداء البدني</b></div>
  <div class="kpis"><div><b>${pl}</b>لاعبون</div><div><b>${DB.PhysicalPrograms.length}</b>برامج محفوظة</div><div><b>${DB.TrainingSessions.length}</b>حصص محفوظة</div><div><b>${done}/${LS.length}</b>دروس مكتملة</div></div>
  <div class="quick"><a href="#/program">+ برنامج</a><a href="#/test-log">+ اختبار</a><a href="#/player-new">+ لاعب</a><a href="#/session">+ حصة</a><a href="#/search">${ICO.search}<span>بحث</span></a></div>
- <h3>الأحمال التدريبية (آخر أسبوع مسجل)</h3>${wk?`<div class="note">الحمل الأسبوعي: <b>${wk.load}</b> وحدة حمل (AU) · الرتابة ${wk.mono} · الجهد ${wk.strain}</div>`:'<div class="note">لا أحمال مسجلة بعد. <a href="#/loads">سجّل حصة</a></div>'}
- <h3>آخر الاختبارات</h3>${lastT.length?lastT.map(r=>{const t=TESTS.find(x=>x.id==r.test),a=DB.Athletes.find(x=>x.id==r.athlete);return `<div class="row"><span>${esc(a?pname(a):"—")} · ${esc(t?t.n:"")}</span><b>${r.value} ${t?t.u:""}</b><small>${r.date}</small></div>`}).join(""):'<div class="note">لا اختبارات بعد.</div>'}
- <h3>آخر الدروس</h3>${LS.filter(l=>lessons[l.id]).slice(-3).map(l=>`<a class="row" href="#/lesson/${l.id}"><span>${esc(l.ar)}</span></a>`).join("")||'<div class="note">لم تكمل أي درس بعد. <a href="#/academy">ابدأ الأكاديمية</a></div>'}
+ <h3>الأحمال التدريبية (آخر أسبوع مسجل)</h3>${wk?`<div class="note">الحمل الأسبوعي: <b>${wk.load}</b> وحدة حمل (AU) · الرتابة ${wk.mono} · الجهد ${wk.strain}</div>`:'<div class="note">لم تُسجَّل أي حصة حمل بعد. الحمل الأسبوعي يُحسب من شدة الحصة كما يقدرها اللاعب (RPE) مضروبة في مدتها. <a href="#/loads">سجّل حصة</a> أو ابدأ من <a href="#/session">مصمم الحصة</a> لتحديد مدتها وأنواع بلوكاتها.</div>'}
+ <h3>آخر الاختبارات</h3>${lastT.length?lastT.map(r=>{const t=TESTS.find(x=>x.id==r.test),a=DB.Athletes.find(x=>x.id==r.athlete);return `<div class="row"><span>${esc(a?pname(a):"—")} · ${esc(t?t.n:"")}</span><b>${r.value} ${t?t.u:""}</b><small>${r.date}</small></div>`}).join(""):'<div class="note">لا نتائج اختبار بعد. أضف لاعباً من <a href="#/players">اللاعبون</a>، اختر اختباراً من <a href="#/tests">مركز الاختبارات</a>، ثم سجّل النتيجة ليظهر هنا آخر ثلاث نتائج.</div>'}
+ <h3>آخر الدروس</h3>${LS.filter(l=>lessons[l.id]).slice(-3).map(l=>`<a class="row" href="#/lesson/${l.id}"><span>${esc(l.ar)}</span></a>`).join("")||'<div class="note">لم تُكمل درساً بعد. ابدأ من <a href="#/academy">المستوى الأول في الأكاديمية</a>؛ في نهاية كل درس زر «أكملت الدرس» يُسجّل تقدمك ويظهر هنا.</div>'}
  <h3>أقسام التطبيق</h3><div class="grid">${card("#/academy","الأكاديمية","4 مستويات",'book')}${card("#/biomotor","القدرات البدنية","7 قدرات",'bolt')}${card("#/football","كرة القدم","المراكز",'ball')}${card("#/exercises","مكتبة التمارين",EX.length+" تمرين",'dumbbell')}${card("#/lab/ST","مختبر القوة","",'barbell')}${card("#/lab/SP","السرعة","",'arrow')}${card("#/lab/PL","البليومتري","",'arrowUp')}${card("#/lab/AG","الرشاقة","",'zigzag')}${card("#/lab/EN","التحمل","",'infinity')}${card("#/youth","الناشئون","5 فئات",'user')}${card("#/tests","الاختبارات",TESTS.length+" اختبار",'clock')}${card("#/loads","الأحمال","شدة الحصة × المدة",'bars')}</div>
  <div class="note warn">الصفحة تعرض بيانات حقيقية فقط: ما سجلته أنت. لا توجد أرقام تجريبية.</div>`)};
 
@@ -2303,7 +2382,7 @@ R["/lesson"]=id=>{const l=LSB[id];if(!l)return R["/academy"]();const p=progress(
  $("#done").onclick=()=>{if(!DB.ProgressRecords.find(r=>r.kind=="lesson"&&r.id==id)){DB.ProgressRecords.push({kind:"lesson",id,date:today()});save()}toast("تم الحفظ");R["/lesson"](id)}};
 const m0=t=>["ST","SP","PL","AG","EN","PR","IN","NU","TS"].includes(t);
 const labPage=(t,title,extra)=>{const ls=LS.filter(l=>l.t==t);draw(title,ls.map(l=>`<a class="row" href="#/lesson/${l.id}"><span>${esc(l.ar)}</span></a>`).join("")+(extra||""),"#/tools")};
-R["/biomotor"]=()=>labPage("BM","مختبر القدرات البدنية",'<div class="note">كل قدرة مرتبطة بمتطلبات كرة القدم الفعلية داخل درسها.</div>');
+R["/biomotor"]=()=>labPage("BM","مختبر القدرات البدنية",'<div class="note">القدرات البدنية في كرة القدم سبع: القوة، السرعة، القدرة الانفجارية، الرشاقة وتغيير الاتجاه، التحمل، المرونة والمدى الحركي، والتوازن والثبات. كل قدرة هنا درس مستقل يشرح من الصفر: ما هي، ولماذا تهم لاعب كرة القدم، وكيف تُدرَّب، وأخطاء شائعة، ومراجع قرأناها. ابدأ بالقوة إن كان اللاعب مبتدئاً، ثم السرعة والقدرة الانفجارية، وأضف التحمل والرشاقة حسب مركزه وموسمه.</div><h3>دروس القدرات</h3>');
 R["/lab"]=t=>{if(!m0(t)){location.replace("#/tools");return}const m={ST:"مختبر القوة",SP:"مركز تطوير السرعة",PL:"مختبر البليومتري",AG:"مختبر الرشاقة",EN:"مختبر التحمل",PR:"التخطيط وإدارة الأحمال",IN:"الوقاية والأداء",NU:"مختبر التغذية والاستشفاء",TS:"مركز الاختبارات"};
  const cmap={ST:["str"],SP:["spd","acc"],PL:["pow"],AG:["agi"],EN:["end"],IN:["prv"]}[t];
  const ex=cmap?EX.filter(e=>e.cats.some(c=>cmap.includes(c))):[];
@@ -2329,7 +2408,7 @@ R["/ex-new"]=()=>{draw("إضافة تمرين",`<form id="f"><input name="ar" pl
  $("#f").onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));DB.Exercises.push({id:uid("x"),ar:d.ar,en:d.en||d.ar,cats:[d.cat],goal:d.goal,how:d.how,dose:[d.sets,d.reps,d.rest,"—"],err:d.err,ref:[],safe:"تنبيه: تمرين أضافه المستخدم ولم يُراجع علمياً.",lv:"—",unfit:"—"});save();toast("تمت الإضافة");location.hash="#/exercises"}};
 
 // اللاعبون
-R["/players"]=()=>draw("اللاعبون",`<a class="btn" href="#/player-new">+ إضافة لاعب</a>`+(DB.Athletes.length?DB.Athletes.map(a=>`<a class="row" href="#/player/${a.id}"><span>${esc(pname(a))}<small>${a.age||"?"} سنة · ${esc(a.pos||"")}</small></span></a>`).join(""):'<div class="note">لا لاعبين بعد.</div>')+`<div class="note">بيانات اللاعبين، خصوصاً الأطفال، محفوظة على هذا الجهاز فقط. فعّل وضع الخصوصية والقفل من الإعدادات.</div>`,"#/tools");
+R["/players"]=()=>draw("اللاعبون",`<a class="btn" href="#/player-new">+ إضافة لاعب</a>`+(DB.Athletes.length?DB.Athletes.map(a=>`<a class="row" href="#/player/${a.id}"><span>${esc(pname(a))}<small>${a.age||"?"} سنة · ${esc(a.pos||"")}</small></span></a>`).join(""):'<div class="note">لا لاعبين بعد. أضف لاعباً واحداً على الأقل ليصبح لكل لاعب ملف يجمع اختباراته وأحماله وحصصه: <a href="#/player-new">إضافة لاعب</a>. الاسم المختصر يكفي، وبيانات اللاعبين تبقى على هذا الجهاز فقط.</div>')+`<div class="note">بيانات اللاعبين، خصوصاً الأطفال، محفوظة على هذا الجهاز فقط. فعّل وضع الخصوصية والقفل من الإعدادات.</div>`,"#/tools");
 R["/player-new"]=()=>{draw("لاعب جديد",`<form id="f"><input name="name" placeholder="الاسم (يمكن استخدام اسم مختصر للأطفال)" required><input name="age" type="number" placeholder="العمر"><select name="pos"><option>حارس مرمى</option><option>قلب دفاع</option><option>ظهير</option><option>وسط</option><option>جناح</option><option>مهاجم</option></select><input name="h" type="number" step="0.1" placeholder="الطول سم (اختياري)"><input name="w" type="number" step="0.1" placeholder="الوزن كجم (اختياري)"><button class="btn">حفظ</button></form>`,"#/players");
  $("#f").onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));d.id=uid("a");d.team="t1";DB.Athletes.push(d);save();toast("تم إنشاء اللاعب");location.hash="#/player/"+d.id}};
 function rankPos(tid,val,dir){const latest={};DB.TestResults.filter(r=>r.test==tid).forEach(r=>{const c=latest[r.athlete];if(!c||String(r.date)>String(c.date))latest[r.athlete]=r});const vals=Object.values(latest).map(r=>r.value).sort((x,y)=>dir=="low"?x-y:y-x);if(vals.length<2)return "—";const pos=vals.indexOf(val)+1;return pos?pos+" / "+vals.length:"—"}
@@ -2347,14 +2426,14 @@ R["/player"]=id=>{const a=DB.Athletes.find(x=>x.id==id);if(!a)return R["/players
 // الاختبارات
 R["/tests"]=()=>{const g={};TESTS.forEach(t=>(g[t.g]=g[t.g]||[]).push(t));draw("مركز الاختبارات البدنية",`<div class="note warn">لا توجد هنا معايير عمرية أو مستويات احترافية جاهزة لأنها غير موثقة. نفسّر النتائج بمقارنة اللاعب بنفسه عبر الزمن. الاختبارات المعلّمة "تحتاج مراجعة" ليس لها مرجع محكم مضمن.</div><a class="btn" href="#/test-log">+ تسجيل نتيجة اختبار</a><a class="btn" href="#/squad">مقارنة الفريق في اختبار</a>`+Object.keys(g).map(k=>`<h3>${k}</h3>`+g[k].map(t=>`<a class="row" href="#/test/${t.id}"><span>${esc(t.n)}${t.review?' <em class="rv">تحتاج مراجعة</em>':""}<small dir="ltr">${esc(t.en)}</small></span></a>`).join("")).join(""),"#/tools")};
 R["/test"]=id=>{const t=TESTS.find(x=>x.id==id);if(!t)return R["/tests"]();draw(t.n,`<div class="note en" dir="ltr">${esc(t.en)}</div><table class="tb v"><tr><th>الهدف</th><td>${esc(t.aim)}</td></tr><tr><th>الأدوات</th><td>${esc(t.eq)}</td></tr><tr><th>خطوات التنفيذ</th><td>${esc(t.steps)}</td></tr><tr><th>تسجيل النتيجة</th><td>${esc(t.rec)} (الوحدة: ${t.u})</td></tr><tr><th>توحيد الظروف</th><td>${esc(t.std)}</td></tr><tr><th>أخطاء محتملة</th><td>${esc(t.err)}</td></tr><tr><th>التفسير</th><td>قارن اللاعب بنتائجه السابقة بنفس البروتوكول. ${t.dir=="low"?"الأقل زمناً أفضل.":"الأعلى قيمة أفضل."} لا معايير عمرية جاهزة.</td></tr></table>${t.review?'<div class="note warn">تحتاج مراجعة: لا مرجع محكم مضمن.</div>':""}<h3>المراجع</h3>${refsHtml(t.ref)}<a class="btn" href="#/test-log/_/${t.id}">تسجيل نتيجة</a>`,"#/tests")};
-R["/test-log"]=(aid,tid)=>{if(!DB.Athletes.length){draw("تسجيل اختبار",'<div class="note">أضف لاعباً أولاً.</div><a class="btn" href="#/player-new">+ لاعب</a>',"#/tests");return}
+R["/test-log"]=(aid,tid)=>{if(!DB.Athletes.length){draw("تسجيل اختبار",'<div class="note">تسجيل النتيجة يحتاج لاعباً واحداً على الأقل، لأن كل نتيجة تُحفظ في ملف لاعب وتُقارن بنتائجه السابقة بنفس البروتوكول، لا بمعايير عمرية جاهزة.</div><ol class="steps"><li>أضف اللاعب من زر «إضافة لاعب» (اسم مختصر يكفي).</li><li>اختر الاختبار من مركز الاختبارات.</li><li>سجّل القيمة والوحدة، وأعد القياس بنفس الأدوات ونفس وقت اليوم.</li></ol><a class="btn" href="#/player-new">+ لاعب</a>',"#/tests");return}
  draw("تسجيل نتيجة",`<form id="f"><select name="athlete">${DB.Athletes.map(a=>`<option value="${a.id}" ${a.id==aid?"selected":""}>${esc(pname(a))}</option>`).join("")}</select><select name="test">${TESTS.map(t=>`<option value="${t.id}" ${t.id==tid?"selected":""}>${t.n} (${t.u})</option>`).join("")}</select><input name="value" type="number" step="0.01" placeholder="القيمة" required><input name="date" type="date" value="${today()}"><input name="note" placeholder="ملاحظات الظروف"><button class="btn">حفظ</button></form><div id="calc"></div>`,"#/tests");
  $("#f").onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));d.value=parseFloat(d.value);d.id=uid("r");DB.TestResults.push(d);save();toast("تم تسجيل النتيجة");location.hash="#/player/"+d.athlete}};
 
 // مقارنة الفريق في اختبار واحد (مقارنة داخلية فقط، بلا معايير خارجية)
 let SQUADTEST=null;
 R["/squad"]=()=>{const ids=[...new Set(DB.TestResults.map(r=>r.test))].filter(x=>TESTS.some(t=>t.id==x));
- if(!ids.length){draw("مقارنة الفريق في اختبار",'<div class="note">لا نتائج مسجلة بعد. سجّل نتائج لاعبين في نفس الاختبار لتظهر المقارنة.</div><a class="btn" href="#/tests">مركز الاختبارات</a>',"#/tests");return}
+ if(!ids.length){draw("مقارنة الفريق في اختبار",'<div class="note">لا نتائج مسجلة بعد. المقارنة تعمل عندما يسجّل لاعبون اثنان أو أكثر نفس الاختبار: أضف اللاعبين من <a href="#/players">اللاعبون</a>، سجّل النتيجة من صفحة الاختبار في <a href="#/tests">مركز الاختبارات</a>، ثم عُد إلى هنا.</div><a class="btn" href="#/tests">مركز الاختبارات</a>',"#/tests");return}
  const tid=ids.indexOf(SQUADTEST)>=0?SQUADTEST:ids[0],t=TESTS.find(x=>x.id==tid);
  const latest={};DB.TestResults.filter(r=>r.test==tid).forEach(r=>{const c=latest[r.athlete];if(!c||String(r.date)>String(c.date))latest[r.athlete]=r});
  const rows=Object.keys(latest).map(k=>({a:k,v:latest[k].value,d:latest[k].date}));
@@ -2410,7 +2489,7 @@ function buildProgram(o){const g=GOALS[o.goal],days=[],age=o.age,rnd=(a,n)=>{let
   days.push({name:"اليوم "+(d+1),ex:items})}
  return days}
 let PG=null;
-R["/program"]=()=>{draw("مصمم البرامج",`<form id="f"><label>العمر<input name="age" type="number" value="14" min="5" max="60"></label><label>الجنس (عند الحاجة العلمية)<select name="sex"><option value="">غير محدد</option><option>ذكر</option><option>أنثى</option></select></label><label>المستوى التدريبي<select name="level"><option value="beg">مبتدئ</option><option value="mid">متوسط</option><option value="adv">متقدم</option></select></label><label>المركز<select name="pos"><option value="">غير محدد</option>${POS.map(p=>`<option>${p[1]}</option>`).join("")}</select></label><label>الهدف<select name="goal">${Object.keys(GOALS).map(k=>`<option value="${k}">${GOALS[k][0]}</option>`).join("")}</select></label><label>أيام التدريب أسبوعياً<input name="days" type="number" min="1" max="6" value="3"></label><label>مدة البرنامج (أسابيع)<input name="weeks" type="number" min="2" max="16" value="6"></label><label>الأدوات المتاحة<select name="eq"><option value="none">بدون أدوات تقريباً</option><option value="gym">أدوات متاحة</option></select></label><label>جدول المباريات (يوم المباراة)<input name="match" placeholder="مثال: السبت"></label><label>تاريخ آخر اختبار<input name="test" type="date"></label><button class="btn">إنشاء البرنامج</button></form><div id="out"></div><h3>برامج محفوظة</h3>${DB.PhysicalPrograms.map(p=>`<a class="row" href="#/prog/${p.id}"><span>${esc(p.title)}<small>${p.date}</small></span></a>`).join("")||'<div class="note">لا برامج محفوظة.</div>'}${DB.PhysicalPrograms.length>1?'<a class="btn" href="#/compare">مقارنة برنامجين</a>':""}`,"#/tools");
+R["/program"]=()=>{draw("مصمم البرامج",`<form id="f"><label>العمر<input name="age" type="number" value="14" min="5" max="60"></label><label>الجنس (عند الحاجة العلمية)<select name="sex"><option value="">غير محدد</option><option>ذكر</option><option>أنثى</option></select></label><label>المستوى التدريبي<select name="level"><option value="beg">مبتدئ</option><option value="mid">متوسط</option><option value="adv">متقدم</option></select></label><label>المركز<select name="pos"><option value="">غير محدد</option>${POS.map(p=>`<option>${p[1]}</option>`).join("")}</select></label><label>الهدف<select name="goal">${Object.keys(GOALS).map(k=>`<option value="${k}">${GOALS[k][0]}</option>`).join("")}</select></label><label>أيام التدريب أسبوعياً<input name="days" type="number" min="1" max="6" value="3"></label><label>مدة البرنامج (أسابيع)<input name="weeks" type="number" min="2" max="16" value="6"></label><label>الأدوات المتاحة<select name="eq"><option value="none">بدون أدوات تقريباً</option><option value="gym">أدوات متاحة</option></select></label><label>جدول المباريات (يوم المباراة)<input name="match" placeholder="مثال: السبت"></label><label>تاريخ آخر اختبار<input name="test" type="date"></label><button class="btn">إنشاء البرنامج</button></form><div id="out"></div><h3>برامج محفوظة</h3>${DB.PhysicalPrograms.map(p=>`<a class="row" href="#/prog/${p.id}"><span>${esc(p.title)}<small>${p.date}</small></span></a>`).join("")||'<div class="note">لا برامج محفوظة بعد. املأ النموذج بالأعلى واضغط «إنشاء البرنامج» ليُحفظ البرنامج هنا، ويمكن بعدها فتحه أو نسخه أو تصديره PDF.</div>'}${DB.PhysicalPrograms.length>1?'<a class="btn" href="#/compare">مقارنة برنامجين</a>':""}`,"#/tools");
  $("#f").onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));d.age=+d.age;d.days=+d.days;d.weeks=+d.weeks;d.seed=1;PG={meta:d,days:buildProgram(d)};showProg()}};
 function progMeta(m){return `العمر ${m.age} · ${({beg:"مبتدئ",mid:"متوسط",adv:"متقدم"})[m.level]} · ${GOALS[m.goal][0]} · ${m.days} أيام/أسبوع · ${m.weeks} أسابيع${m.pos?" · "+m.pos:""}${m.match?" · مباراة: "+m.match:""}`}
 function progHtml(p,edit){const m=p.meta;
@@ -2425,7 +2504,7 @@ function showProg(){const hh=progHtml(PG,true);$("#out").innerHTML=`<h3>البر
 function printPage(){document.body.classList.add("printing");setTimeout(()=>{try{if(window.AndroidBridge&&AndroidBridge.printPage)AndroidBridge.printPage();else window.print()}catch(e){toast("الطباعة غير متاحة")}setTimeout(()=>document.body.classList.remove("printing"),1500)},100)}
 R["/prog"]=id=>{const p=DB.PhysicalPrograms.find(x=>x.id==id);if(!p)return R["/program"]();draw(p.title,progHtml(p,false)+`<button class="btn" id="cp">نسخ البرنامج</button><button class="btn" id="pdf">تصدير PDF / طباعة</button><button class="btn danger" id="del">حذف</button>`,"#/program");
  $("#cp").onclick=()=>{DB.PhysicalPrograms.push(Object.assign(JSON.parse(JSON.stringify(p)),{id:uid("p"),title:p.title+" (نسخة)",date:today()}));save();toast("تم النسخ");location.hash="#/program"};$("#pdf").onclick=printPage;$("#del").onclick=()=>{if(confirm("حذف؟")){DB.PhysicalPrograms=DB.PhysicalPrograms.filter(x=>x.id!=id);save();location.hash="#/program"}}};
-R["/compare"]=()=>{const P=DB.PhysicalPrograms;const opts=P.map(p=>`<option value="${p.id}">${esc(p.title)} (${p.date})</option>`).join("");draw("مقارنة البرامج",`<select id="a">${opts}</select><select id="b">${opts}</select><div id="o"></div>`,"#/program");
+R["/compare"]=()=>{const P=DB.PhysicalPrograms;if(P.length<2){draw("مقارنة البرامج",'<div class="note">تحتاج برنامجين محفوظين على الأقل لعرض المقارنة. أنشئ برنامجاً أولاً من مصمم البرامج، وسيظهر هنا للمقارنة.</div><a class="btn" href="#/program">مصمم البرامج</a>',"#/program");return}const opts=P.map(p=>`<option value="${p.id}">${esc(p.title)} (${p.date})</option>`).join("");draw("مقارنة البرامج",`<select id="a">${opts}</select><select id="b">${opts}</select><div id="o"></div>`,"#/program");
  const go=()=>{const a=P.find(x=>x.id==$("#a").value),b=P.find(x=>x.id==$("#b").value);const sum=p=>{const ids=[].concat(...p.days.map(d=>d.ex));const cats={};ids.forEach(i=>(EXB[i]?EXB[i].cats:[]).forEach(c=>cats[c]=(cats[c]||0)+1));return `<div class="pcard"><b>${esc(p.title)}</b><p>${esc(progMeta(p.meta))}</p><p>عدد التمارين: ${ids.length} · مميزة: ${new Set(ids).size}</p><p>${Object.keys(cats).map(c=>(CATS.find(x=>x[0]==c)||[0,c])[1]+": "+cats[c]).join(" · ")}</p></div>`};$("#o").innerHTML='<div class="two">'+sum(a)+sum(b)+"</div>"};$("#a").onchange=$("#b").onchange=go;if(P.length>1)$("#b").selectedIndex=1;go()};
 
 // مصمم الحصص
@@ -2489,7 +2568,7 @@ R["/week"]=()=>{
   </div>`}).join("");
  draw("خطة الأسبوع",`<label>بداية الأسبوع (الاثنين)<input id="wk" type="date" value="${wk}"></label>
   <div class="note ${total?"":"warn"}">مجموع الأسبوع: <b>${total}</b> دقيقة · ${plan.items.length} حصة. الخطة تخطيطية، وتوزيع الحصص على الأيام قرار المدرب.</div>
-  ${sess.length?"":'<div class="note warn">لا حصص محفوظة بعد. أنشئ حصة من مصمم الحصص ثم أضفها هنا.</div>'}${dayHtml}<button class="btn" id="wpr">طباعة / PDF</button>`,"#/tools");
+  ${sess.length?"":'<div class="note warn">لا حصص محفوظة بعد، لذلك لا يمكن إضافة حصص إلى الأيام. ابدأ من <a href="#/session">مصمم الحصة</a>: اختر قالباً، عدّل الأزمنة حتى يطابق مجموعها زمن الحصة، ثم احفظها لتصبح قابلة للإضافة هنا.</div>'}${dayHtml}<button class="btn" id="wpr">طباعة / PDF</button>`,"#/tools");
  $("#wk").onchange=e=>{WP.week=wkStart(e.target.value||today());R["/week"]()};
  view.querySelectorAll("select[data-add]").forEach(sel=>sel.onchange=e=>{
   if(!e.target.value)return;
