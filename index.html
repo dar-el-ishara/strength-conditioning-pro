@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A1226"><title>القوة والإعداد البدني للمحترفين</title><link rel="stylesheet" href="fonts.css"><style>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f2328"><title>القوة والإعداد البدني للمحترفين</title><link rel="stylesheet" href="fonts.css"><style>
 /* نظام تصميم Testing Pro: كريمي/أحمر/برتقالي/فحمي، بلا ظلال، بلا أخضر */
 :root{
   --bg:#f6f1e7;--card:#fffaf0;--ink:#1f2328;--mut:#5b636b;--pri:#c8102e;--acc:#d97706;
@@ -2322,8 +2322,8 @@ const ICO=(()=>{const w='fill="none" stroke="currentColor" stroke-width="1.9" st
 const f=(inner)=>`<svg viewBox="0 0 24 24" ${w} aria-hidden="true">${inner}</svg>`;
 return {
 home:f('<path d="M3 11.2 12 3.5l9 7.7"/><path d="M5.5 10v9.5h13V10"/><path d="M9.8 19.5v-5h4.4v5"/>'),
-book:f('<path d="M4.5 4.5h6.2a2.3 2.3 0 0 1 2.3 2.3v13a2.3 2.3 0 0 0-2.3-2.3H4.5z"/><path d="M19.5 4.5h-4.2a2.3 2.3 0 0 0-2.3 2.3v13a2.3 2.3 0 0 1 2.3-2.3h4.2z"/>'),
-dumbbell:f('<path d="M6.5 9v6M3.5 10.5v3M17.5 9v6M20.5 10.5v3M6.5 12h11"/>'),
+book:f('<path d="M4.2 5.2h6a2 2 0 0 1 2 2v12"/><path d="M19.8 5.2h-6a2 2 0 0 0-2 2v12"/><path d="M4.2 5.2v13h6M19.8 5.2v13h-6"/>'),
+dumbbell:f('<path d="M7 7.5v9M4 9.5v5M17 7.5v9M20 9.5v5M7 12h10"/>'),
 barbell:f('<path d="M7 7v10M4 9v6M17 7v10M20 9v6M7 12h10"/>'),
 gear:f('<rect x="3.2" y="8.6" width="17.6" height="11" rx="2.2"/><path d="M8.6 8.6V6.9a3.4 3.4 0 0 1 6.8 0v1.7"/><path d="M3.2 13.4h17.6"/><path d="M10.2 13.4v2.2h3.6v-2.2"/>'),
 menu:f('<path d="M4 7h16M4 12h16M4 17h16"/>'),
@@ -2353,6 +2353,7 @@ const progress=()=>{const p={};DB.ProgressRecords.forEach(r=>{if(r.kind=="lesson
 const R={};
 R["/"]=()=>{
  const pl=DB.Athletes.length,lessons=progress(),done=Object.keys(lessons).length;
+ const cnt=t=>LS.filter(l=>l.t==t).length;
  const lastT=DB.TestResults.slice(-3).reverse(),lastL=DB.TrainingLoads.slice(-3).reverse();
  const wk=weekStats(null);
  draw("القوة والإعداد البدني",`<div class="hero"><small>القوة والسرعة والأداء: إعداد بدني متكامل للاعبي كرة القدم</small><b>مركز قيادة الأداء البدني</b></div>
@@ -2361,8 +2362,14 @@ R["/"]=()=>{
  <h3>الأحمال التدريبية (آخر أسبوع مسجل)</h3>${wk?`<div class="note">الحمل الأسبوعي: <b>${wk.load}</b> وحدة حمل (AU) · الرتابة ${wk.mono} · الجهد ${wk.strain}</div>`:'<div class="note">لم تُسجَّل أي حصة حمل بعد. الحمل الأسبوعي يُحسب من شدة الحصة كما يقدرها اللاعب (RPE) مضروبة في مدتها. <a href="#/loads">سجّل حصة</a> أو ابدأ من <a href="#/session">مصمم الحصة</a> لتحديد مدتها وأنواع بلوكاتها.</div>'}
  <h3>آخر الاختبارات</h3>${lastT.length?lastT.map(r=>{const t=TESTS.find(x=>x.id==r.test),a=DB.Athletes.find(x=>x.id==r.athlete);return `<div class="row"><span>${esc(a?pname(a):"—")} · ${esc(t?t.n:"")}</span><b>${r.value} ${t?t.u:""}</b><small>${r.date}</small></div>`}).join(""):'<div class="note">لا نتائج اختبار بعد. أضف لاعباً من <a href="#/players">اللاعبون</a>، اختر اختباراً من <a href="#/tests">مركز الاختبارات</a>، ثم سجّل النتيجة ليظهر هنا آخر ثلاث نتائج.</div>'}
  <h3>آخر الدروس</h3>${LS.filter(l=>lessons[l.id]).slice(-3).map(l=>`<a class="row" href="#/lesson/${l.id}"><span>${esc(l.ar)}</span></a>`).join("")||'<div class="note">لم تُكمل درساً بعد. ابدأ من <a href="#/academy">المستوى الأول في الأكاديمية</a>؛ في نهاية كل درس زر «أكملت الدرس» يُسجّل تقدمك ويظهر هنا.</div>'}
- <h3>أقسام التطبيق</h3><div class="grid">${card("#/academy","الأكاديمية","4 مستويات",'book')}${card("#/biomotor","القدرات البدنية","7 قدرات",'bolt')}${card("#/football","كرة القدم","المراكز",'ball')}${card("#/exercises","مكتبة التمارين",EX.length+" تمرين",'dumbbell')}${card("#/lab/ST","مختبر القوة","",'barbell')}${card("#/lab/SP","السرعة","",'arrow')}${card("#/lab/PL","البليومتري","",'arrowUp')}${card("#/lab/AG","الرشاقة","",'zigzag')}${card("#/lab/EN","التحمل","",'infinity')}${card("#/youth","الناشئون","5 فئات",'user')}${card("#/tests","الاختبارات",TESTS.length+" اختبار",'clock')}${card("#/loads","الأحمال","شدة الحصة × المدة",'bars')}</div>
- <div class="note warn">الصفحة تعرض بيانات حقيقية فقط: ما سجلته أنت. لا توجد أرقام تجريبية.</div>`)};
+ <h3>أقسام التطبيق</h3><div class="grid">${card("#/academy","الأكاديمية","4 مستويات",'book')}${card("#/biomotor","القدرات البدنية","7 قدرات",'bolt')}${card("#/football","كرة القدم","المراكز",'ball')}${card("#/exercises","مكتبة التمارين",EX.length+" تمرين",'dumbbell')}${card("#/lab/ST","مختبر القوة",cnt("ST")+' دروس','barbell')}${card("#/lab/SP","السرعة",cnt("SP")+' دروس','arrow')}${card("#/lab/PL","البليومتري",cnt("PL")+' دروس','arrowUp')}${card("#/lab/AG","الرشاقة",cnt("AG")+' دروس','zigzag')}${card("#/lab/EN","التحمل",cnt("EN")+' دروس','infinity')}${card("#/youth","الناشئون","5 فئات",'user')}${card("#/tests","الاختبارات",TESTS.length+" اختبار",'clock')}${card("#/loads","الأحمال","شدة الحصة × المدة",'bars')}</div>
+ <div class="note warn">الصفحة تعرض بيانات حقيقية فقط: ما سجلته أنت. لا توجد أرقام تجريبية.</div>
+ <h3>ماذا يوجد داخل التطبيق</h3>
+ <div class="note">${LS.length} درساً موثقاً، ${REFS.length} مرجعاً محكماً، مكتبة ${EX.length} تمريناً، ${TESTS.length} اختباراً بدنيّاً، و${VID.length} فيديو تعليمياً. كل درس يشرح من الصفر: مصطلحات بالعربية والإنجليزية، مثال رياضي، تطبيق عملي، أخطاء شائعة، أسئلة مراجعة، ومراجع قرأناها فعلاً مع حدود نتائجها.</div>
+ <a class="row" href="#/academy"><span>ابدأ بالأكاديمية: أربعة مستويات من الأساسيات إلى التخطيط<small>${done}/${LS.length} درساً مكتملاً</small></span>${ICO.chev}</a>
+ <a class="row" href="#/exercises"><span>مكتبة التمارين: بحث وتصفية حسب القدرة<small>${EX.length} تمريناً بصور توضيحية</small></span>${ICO.chev}</a>
+ <a class="row" href="#/refs"><span>المراجع: كل مصدر ببياناته وحدوده<small>${REFS.length} مرجعاً</small></span>${ICO.chev}</a>`)};
+ const _homeTail=1;
 
 // الأكاديمية
 R["/academy"]=()=>{const p=progress();draw("الأكاديمية",`<input id="lq" aria-label="بحث في الدروس" placeholder="ابحث في كل الدروس (عربي أو إنجليزي)..."><div id="lres"></div>`+["L1","L2","L3","L4"].map(k=>{const ls=LS.filter(l=>l.t==k),d=ls.filter(l=>p[l.id]).length;return `<h3>${TRACKS[k][0]} <small>${d}/${ls.length}</small></h3>`+ls.map(l=>`<a class="row" href="#/lesson/${l.id}"><span>${p[l.id]?ICO.check:""}${esc(l.ar)}</span></a>`).join("")}).join("")+'<div class="note">كل درس يحتوي: شرح، مصطلحات بالإنجليزية والعربية والنطق، مثال رياضي، تطبيق عملي، أسئلة، ومراجع مُتحقق منها.</div>');
